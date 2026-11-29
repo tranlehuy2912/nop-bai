@@ -1,13 +1,16 @@
 package vn.huytl.homeworkgate.pin
 
+import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import android.content.IntentFilter
 import android.content.pm.PackageManager
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
 import android.os.Handler
 import android.os.Looper
 import android.util.Log
+import androidx.core.content.ContextCompat
 import rikka.shizuku.Shizuku
 import vn.huytl.homeworkgate.data.DayLog
 import vn.huytl.homeworkgate.dongbo.CaiDatPin
@@ -49,6 +52,13 @@ private const val TAG = "Jokers"
  *  - Jokers khong chay ma tablet co Wi-Fi thi gui [ACTION_CHAY_LAI] cho Jokers (tu ban 1.1): Jokers
  *    tu chay server qua go loi khong day nhu luc khoi dong may. Chua chay lai duoc thi
  *    [NHO_LAI_MS] sau nho lai, toi khi chay. Chi dong nho dau tien cua mot dot chet vao nhat ky.
+ *  - GIU QUYEN TU KHOI DONG CUA JOKERS ([giuTuKhoiDong]). Thu tren tablet sang 30/11/2026: lan nho
+ *    dau tien bi HyperOS chan ("process is not permitted to auto start"), vi quyen MIUIOP(10008) cua
+ *    Jokers da ve "ignore"; cai de Jokers mot lan nua thi quyen lai ve "ignore" ngay, du server van
+ *    chay. Tuc la moi lan cap nhat Jokers, HyperOS tat quyen do, va tu luc do Jokers khong tu chay
+ *    duoc nua (ca luc khoi dong may). Nen app nay nho Jokers bat lai quyen cho chinh no (lenh shell
+ *    `cmd appops set`): ngay khi Jokers vua duoc cap nhat, moi lan Jokers chay lai, va [KIEM_QUYEN_MS]
+ *    mot lan. Bat lai thi ghi nhat ky de biet HyperOS con tat quyen o nhung luc nao khac.
  */
 object Jokers {
     const val GOI = "vn.huytl.jokers"
@@ -69,6 +79,12 @@ object Jokers {
 
     /** Nho chua chay lai duoc (chua co Wi-Fi, hop hoi go loi khong day) thi bao lau nho lai. */
     private const val NHO_LAI_MS = 10 * 60_000L
+
+    /** Bao lau kiem lai quyen tu khoi dong cua Jokers mot lan, phong HyperOS tat vao luc khac. */
+    private const val KIEM_QUYEN_MS = 6 * 60 * 60_000L
+
+    /** Ma quyen tu khoi dong cua HyperOS/MIUI trong appops. May khong phai Xiaomi thi lenh loi, bo qua. */
+    private const val QUYEN_TU_KHOI_DONG = 10008
 
     private val luong = Executors.newSingleThreadExecutor()
     private val khiDoi = CopyOnWriteArrayList<() -> Unit>()
@@ -99,6 +115,16 @@ object Jokers {
         if (daNghe) return
         daNghe = true
         tay.postDelayed(::xetLucDau, CHO_LUC_DAU_MS)
+        tay.postDelayed(kiemQuyen, KIEM_QUYEN_MS)
+        // Jokers vua duoc cap nhat: HyperOS vua tat quyen tu khoi dong cua no, bat lai ngay.
+        val capNhat = IntentFilter(Intent.ACTION_PACKAGE_REPLACED).apply { addDataScheme("package") }
+        runCatching {
+            ContextCompat.registerReceiver(ung!!, object : BroadcastReceiver() {
+                override fun onReceive(c: Context, i: Intent) {
+                    if (i.data?.schemeSpecificPart == GOI) tay.postDelayed({ giuTuKhoiDong() }, 5_000)
+                }
+            }, capNhat, ContextCompat.RECEIVER_NOT_EXPORTED)
+        }.onFailure { Log.w(TAG, "Khong nghe duoc Jokers cap nhat", it) }
         runCatching {
             Shizuku.addBinderReceivedListenerSticky { doi() }
             Shizuku.addBinderDeadListener { doi() }
@@ -130,7 +156,33 @@ object Jokers {
                 henNhoLai(CHO_SAU_CHET_MS)
             }
         }
+        if (nay) giuTuKhoiDong()
         khiDoi.forEach { runCatching { it() } }
+    }
+
+    /** Kiem quyen tu khoi dong dinh ky, [KIEM_QUYEN_MS] mot lan. */
+    private val kiemQuyen: Runnable = object : Runnable {
+        override fun run() {
+            giuTuKhoiDong()
+            tay.postDelayed(this, KIEM_QUYEN_MS)
+        }
+    }
+
+    /**
+     * Quyen tu khoi dong (MIUIOP 10008) cua Jokers ma khong phai "allow" thi nho Jokers bat lai, va
+     * ghi nhat ky. Chi lam duoc khi Jokers dang chay; chay tren luong cua Jokers ([lam]).
+     */
+    private fun giuTuKhoiDong() {
+        val c = ung ?: return
+        if (!conChay()) return
+        lam {
+            val ra = chayLay("cmd appops get $GOI $QUYEN_TU_KHOI_DONG") ?: return@lam
+            if (ra.contains("): allow")) return@lam
+            if (chay("cmd appops set $GOI $QUYEN_TU_KHOI_DONG allow")) {
+                Log.i(TAG, "da bat lai quyen tu khoi dong cua Jokers (truoc: ${ra.trim()})")
+                DayLog.add(c, "HyperOS đã tắt quyền tự khởi động của Jokers, đã bật lại.")
+            }
+        }
     }
 
     /** [CHO_LUC_DAU_MS] sau khi app chay: van chua thay Jokers thi ghi nhat ky va nho no chay. */
