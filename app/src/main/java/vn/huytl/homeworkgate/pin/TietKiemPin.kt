@@ -81,7 +81,7 @@ object TietKiemPin {
         ContextCompat.registerReceiver(app, ManHinhReceiver(), loc, ContextCompat.RECEIVER_NOT_EXPORTED)
         // Jokers vua chay lai (khoi dong may, bat lai go loi) thi mo lai app con tam dung tu truoc,
         // hay tam dung neu man hinh dang tat; va ghi lai tinh trang cho Bang dieu khien.
-        Jokers.batDau {
+        Jokers.batDau(app) {
             apDung(app)
             DongBo.dayCaiDatNeuDoi(app)
         }

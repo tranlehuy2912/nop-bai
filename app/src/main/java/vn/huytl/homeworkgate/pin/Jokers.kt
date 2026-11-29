@@ -3,9 +3,15 @@ package vn.huytl.homeworkgate.pin
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.net.ConnectivityManager
+import android.net.NetworkCapabilities
+import android.os.Handler
+import android.os.Looper
 import android.util.Log
 import rikka.shizuku.Shizuku
+import vn.huytl.homeworkgate.data.DayLog
 import vn.huytl.homeworkgate.dongbo.CaiDatPin
+import vn.huytl.homeworkgate.guard.TruyCapTuXa
 import java.util.concurrent.CopyOnWriteArrayList
 import java.util.concurrent.Executors
 import java.util.concurrent.TimeUnit
@@ -31,11 +37,38 @@ private const val TAG = "Jokers"
  * Jokers khong chay (vua khoi dong may luc khong co Wi-Fi, hay tat ca go loi USB lan go loi khong
  * day: Android dung adbd va giet ca nhom tien trinh cua no, gom Jokers) hay chua cho phep thi
  * [chay] tra false, viec bo qua.
+ *
+ * JOKERS CHET THI GHI NHAT KY VA NHO NO TU CHAY LAI (Ba Huy chot 29/11/2026). Hom do Kien cai ban
+ * moi len tablet thi thay Jokers khong chay, 0 app tam dung, tablet chay lien 6 ngay khong khoi
+ * dong lai; log cua tablet chi con tu toi 28/11 nen khong biet Jokers chet luc nao, vi sao (co the
+ * Jokers chua tu chay duoc sau lan khoi dong 23/11: ban goc chi cho cong go loi khong day 3 giay).
+ * Nen tu nay:
+ *  - Moi lan Jokers chet hay chay lai, va khi app chay xong [CHO_LUC_DAU_MS] ma Jokers chua chay, ghi
+ *    mot dong nhat ky ngay (Ba Huy xem o the Nhat ky), kem Wi-Fi va hai muc go loi luc do, de lan sau
+ *    biet gio va doan nguyen nhan.
+ *  - Jokers khong chay ma tablet co Wi-Fi thi gui [ACTION_CHAY_LAI] cho Jokers (tu ban 1.1): Jokers
+ *    tu chay server qua go loi khong day nhu luc khoi dong may. Chua chay lai duoc thi
+ *    [NHO_LAI_MS] sau nho lai, toi khi chay. Chi dong nho dau tien cua mot dot chet vao nhat ky.
  */
 object Jokers {
     const val GOI = "vn.huytl.jokers"
     const val QUYEN = "vn.huytl.jokers.permission.API_V23"
     private const val MA_XIN = 7
+
+    /** Action Jokers 1.1 nhan de tu chay lai server (BootCompleteReceiver ben Jokers). */
+    private const val ACTION_CHAY_LAI = "vn.huytl.jokers.action.CHAY_LAI"
+
+    /**
+     * App vua chay ma chua thay Jokers thi cho bay lau moi coi la Jokers khong chay: luc khoi dong
+     * may, Jokers tu chay sau khi co Wi-Fi va adbd rao cong, mat vai chuc giay.
+     */
+    private const val CHO_LUC_DAU_MS = 2 * 60_000L
+
+    /** Jokers vua chet thi cho chut roi moi nho: Jokers tu khoi dong lai (giet cu, chay moi) mat vai giay. */
+    private const val CHO_SAU_CHET_MS = 15_000L
+
+    /** Nho chua chay lai duoc (chua co Wi-Fi, hop hoi go loi khong day) thi bao lau nho lai. */
+    private const val NHO_LAI_MS = 10 * 60_000L
 
     private val luong = Executors.newSingleThreadExecutor()
     private val khiDoi = CopyOnWriteArrayList<() -> Unit>()
@@ -43,14 +76,29 @@ object Jokers {
     @Volatile
     private var daNghe = false
 
+    @Volatile
+    private var ung: Context? = null
+
+    /** Lan doi truoc Jokers con chay khong; null la chua biet (app vua chay, chua nhan binder). */
+    @Volatile
+    private var conChayTruoc: Boolean? = null
+
+    /** Dot chet nay da ghi dong "da nho Jokers tu chay lai" vao nhat ky chua. */
+    @Volatile
+    private var daGhiNho = false
+
+    private val tay = Handler(Looper.getMainLooper())
+
     /**
      * Goi mot lan luc app chay. [khiDoiTinhTrang] chay tren luong chinh moi lan Jokers vua chay,
      * vua chet, hay vua tra loi hop hoi. Listener "sticky" goi ngay neu Jokers dang chay san.
      */
-    fun batDau(khiDoiTinhTrang: () -> Unit) {
+    fun batDau(context: Context, khiDoiTinhTrang: () -> Unit) {
+        ung = context.applicationContext
         khiDoi += khiDoiTinhTrang
         if (daNghe) return
         daNghe = true
+        tay.postDelayed(::xetLucDau, CHO_LUC_DAU_MS)
         runCatching {
             Shizuku.addBinderReceivedListenerSticky { doi() }
             Shizuku.addBinderDeadListener { doi() }
@@ -68,9 +116,71 @@ object Jokers {
     }
 
     private fun doi() {
-        Log.i(TAG, "tinh trang doi: con chay=${conChay()}, duoc phep=${duocPhep()}")
+        val nay = conChay()
+        Log.i(TAG, "tinh trang doi: con chay=$nay, duoc phep=${duocPhep()}")
+        val truoc = conChayTruoc
+        conChayTruoc = nay
+        val c = ung
+        if (c != null && truoc != null && truoc != nay) {
+            if (nay) {
+                tay.removeCallbacks(nhoLai)
+                DayLog.add(c, "Jokers chạy lại.")
+            } else {
+                DayLog.add(c, "Jokers ngừng chạy (${moTaMay(c)}).")
+                henNhoLai(CHO_SAU_CHET_MS)
+            }
+        }
         khiDoi.forEach { runCatching { it() } }
     }
+
+    /** [CHO_LUC_DAU_MS] sau khi app chay: van chua thay Jokers thi ghi nhat ky va nho no chay. */
+    private fun xetLucDau() {
+        val c = ung ?: return
+        if (conChayTruoc != null || conChay() || !daCai(c)) return
+        conChayTruoc = false
+        DayLog.add(c, "Jokers chưa chạy (${moTaMay(c)}).")
+        henNhoLai(0)
+    }
+
+    private fun henNhoLai(sau: Long) {
+        tay.removeCallbacks(nhoLai)
+        daGhiNho = false
+        tay.postDelayed(nhoLai, sau)
+    }
+
+    /** Nho Jokers tu chay lai neu co Wi-Fi, roi hen lan sau; Jokers chay roi thi thoi. */
+    private val nhoLai: Runnable = object : Runnable {
+        override fun run() {
+            val c = ung ?: return
+            if (conChay() || !daCai(c)) return
+            if (coWifi(c)) {
+                runCatching { c.sendBroadcast(Intent(ACTION_CHAY_LAI).setPackage(GOI)) }
+                    .onFailure { Log.w(TAG, "Khong gui duoc lenh chay lai", it) }
+                Log.i(TAG, "da nho Jokers tu chay lai")
+                if (!daGhiNho) {
+                    daGhiNho = true
+                    DayLog.add(c, "Đã nhờ Jokers tự chạy lại qua gỡ lỗi không dây.")
+                }
+            }
+            tay.postDelayed(this, NHO_LAI_MS)
+        }
+    }
+
+    /** "Wi-Fi: có, gỡ lỗi USB: bật, gỡ lỗi không dây: tắt" cho dong nhat ky. */
+    private fun moTaMay(c: Context): String =
+        "Wi-Fi: ${if (coWifi(c)) "có" else "không"}, " +
+            "gỡ lỗi USB: ${if (TruyCapTuXa.goLoiUsbDangBat(c)) "bật" else "tắt"}, " +
+            "gỡ lỗi không dây: ${if (TruyCapTuXa.goLoiKhongDayDangBat(c)) "bật" else "tắt"}"
+
+    /**
+     * Tablet dang noi mot mang Wi-Fi. Xet moi mang chu khong chi mang mac dinh: luc Tailscale hay
+     * VPN cat mang cua app dang bat thi mang mac dinh la VPN, Wi-Fi nam ben duoi.
+     */
+    @Suppress("DEPRECATION")
+    private fun coWifi(c: Context): Boolean = runCatching {
+        val cm = c.getSystemService(ConnectivityManager::class.java)
+        cm.allNetworks.any { cm.getNetworkCapabilities(it)?.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) == true }
+    }.getOrDefault(false)
 
     /** Mot trong cac chuoi CaiDatPin.JOKERS_..., ghi vao hop/caidat cho Bang dieu khien. */
     fun tinhTrang(context: Context): String = when {

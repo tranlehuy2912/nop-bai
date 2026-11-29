@@ -157,7 +157,7 @@ object KhoaJokers {
         ContextCompat.registerReceiver(
             ung, tatMay, IntentFilter(Intent.ACTION_SHUTDOWN), ContextCompat.RECEIVER_NOT_EXPORTED
         )
-        Jokers.batDau { dongBo(ung) }
+        Jokers.batDau(ung) { dongBo(ung) }
         dongBo(ung)
     }
 
