@@ -35,6 +35,28 @@ object PhanHoc {
      */
     const val NGU_VAN = "Ngữ văn"
 
+    /**
+     * Lich su va Dia li lam tren may tu 29/11/2026 (Ba Huy chot): mot mon, hai phan nhu Toan,
+     * chi lam tren may nhu Ngu van. Ten mon giu dung chu cua thoi khoa bieu ("Lịch sử - Địa lý",
+     * [vn.huytl.homeworkgate.data.LichMacDinh], [vn.huytl.homeworkgate.data.NhacBai],
+     * [vn.huytl.homeworkgate.ui.MatMon]): man khai bai lay ten mon tu lich, khac mot chu la dong
+     * mon do khong thay sach nao.
+     *
+     * SACH DANH SO BAI HAI LAN: phan Lich su Bai 1-19, phan Dia li lai tu Bai 1 toi Bai 12. Tap
+     * bai da hoc ([HocToi]) la mot tap so cua ca mon, nen Bai N cua Dia li tinh la so 100 + N
+     * ([CONG_SO_BAI], [soBaiCua]). Ten bai trong file van dung chu in ("Bài 1. Vị trí địa lí...").
+     */
+    const val LSDL = "Lịch sử - Địa lý"
+
+    /**
+     * Quyen danh so bai lai tu dau trong cung mot mon: so bai cong them bay nhieu de khong trung
+     * quyen dung truoc. Chi Dia li 8 ([LSDL]).
+     */
+    private val CONG_SO_BAI = mapOf("lsdl8dl" to 100)
+
+    /** So cong them cho so bai in cua quyen [nguon], xem [CONG_SO_BAI]. */
+    fun congSoBai(nguon: String): Int = CONG_SO_BAI[nguon] ?: 0
+
     /** Bo tu vung cua mon Tieng Anh, xem [BoTuVung]. */
     const val BO_TIENG_ANH = "anh8"
 
@@ -93,6 +115,15 @@ object PhanHoc {
         Phan(
             "khtn8sinh", KHTN, "KHTN 8 phần Sinh học", "Sinh", "Sinh học", listOf(30..47),
             listOf("khtn8"), cacChuong = setOf(7, 8)
+        ),
+        // Lich su va Dia li 8 Ket noi tri thuc (29/11/2026). Moi phan mot quyen trong kho; so bai
+        // Dia li cong 100 ([CONG_SO_BAI]). Khong ghi cacChuong: hai phan deu co Chuong 1, 2..., va
+        // muc khong mang so bai (Chu de chung) chi lam o "Làm bài tập trong SGK".
+        Phan(
+            "lsdl8ls", LSDL, "Lịch sử 8", "Sử", "Lịch sử", listOf(1..19), listOf("lsdl8ls")
+        ),
+        Phan(
+            "lsdl8dl", LSDL, "Địa lí 8", "Địa", "Địa lí", listOf(101..112), listOf("lsdl8dl")
         )
     )
 
@@ -124,10 +155,12 @@ object PhanHoc {
     /**
      * So bai cua mot cau, cho moc bai da hoc. Toan, KHTN, Tieng Anh doc tu ten bai; Ngu van doc
      * tu ten chuong vi ten bai la ten van ban, nen muc "Ôn tập học kì I" khong co so va khong vao
-     * Luyen tap, nhu "Ôn tập chương" cua Toan.
+     * Luyen tap, nhu "Ôn tập chương" cua Toan. Dia li 8 cong 100 ([congSoBai]): Bai 1 cua Dia li
+     * la so 101, khong trung Bai 1 cua Lich su.
      */
     fun soBaiCua(cau: CauHoi): Int? =
-        soBai(cau.bai) ?: if (cau.mon == NGU_VAN) soBai(cau.chuong) else null
+        (soBai(cau.bai) ?: if (cau.mon == NGU_VAN) soBai(cau.chuong) else null)
+            ?.let { it + congSoBai(cau.nguon) }
 
     private val SO_BAI = Regex("""^\s*Bài\s+(\d+)\.""")
     private val SO_UNIT = Regex("""^\s*Unit\s+(\d+)\b""")
@@ -154,17 +187,17 @@ object PhanHoc {
      * ôn tập cuối năm" khong thuoc chuong nao).
      */
     fun phanCuaCau(cau: CauHoi): Phan? {
-        soBai(cau.bai)?.let { return cuaBai(cau.mon, it) }
+        soBaiCua(cau)?.let { return cuaBai(cau.mon, it) }
         val ch = soChuong(cau.chuong) ?: return null
         return cuaMon(cau.mon).firstOrNull { ch in it.cacChuong }
     }
 
     /** Ten cac bai cua phan, theo thu tu sach, lay tu SGK trong kho. */
     fun cacBai(context: Context, phan: Phan): List<String> =
-        phan.sgk.flatMap { NganHang.cacBai(context, it) }
-            .map { it.bai }
-            .filter { ten -> soBai(ten)?.let { phan.chua(it) } == true }
-            .distinct()
+        phan.sgk.flatMap { ng ->
+            NganHang.cacBai(context, ng).map { it.bai }
+                .filter { ten -> soBai(ten)?.let { phan.chua(it + congSoBai(ng)) } == true }
+        }.distinct()
 
     /**
      * Cac bai (Tieng Anh: so Unit) lop da hoc cua mot mon, theo dung cac o con danh dau. null
@@ -228,12 +261,16 @@ object PhanHoc {
         val sgk = cuaMon(mon).flatMap { it.sgk }.distinct()
         val ra = mutableListOf<Nhom>()
         val daCo = mutableSetOf<Int>()
-        sgk.flatMap { NganHang.cacBai(context, it) }.forEach { b ->
-            val so = soBai(b.bai) ?: return@forEach
-            if (!daCo.add(so)) return@forEach
-            if (ra.isEmpty() || ra.last().ten != b.chuong) ra += Nhom(b.chuong, emptyList())
-            val cuoi = ra.removeAt(ra.size - 1)
-            ra += cuoi.copy(cacBai = cuoi.cacBai + (so to b.bai))
+        sgk.forEach { ng ->
+            NganHang.cacBai(context, ng).forEach { b ->
+                val so = (soBai(b.bai) ?: return@forEach) + congSoBai(ng)
+                if (!daCo.add(so)) return@forEach
+                // Lich su va Dia li: hai phan deu co "Chương 1", nen ten nhom ghi them ten phan.
+                val ten = if (mon == LSDL) "${cuaBai(mon, so)?.tenDai ?: ""}: ${b.chuong}" else b.chuong
+                if (ra.isEmpty() || ra.last().ten != ten) ra += Nhom(ten, emptyList())
+                val cuoi = ra.removeAt(ra.size - 1)
+                ra += cuoi.copy(cacBai = cuoi.cacBai + (so to b.bai))
+            }
         }
         return ra
     }

@@ -118,7 +118,9 @@ class LamBaiActivity : AppCompatActivity() {
     private fun tenMan(): String = when (loai) {
         LamTrenMay.Loai.ON -> if (mon.isBlank()) "Ôn lại câu đến hẹn" else "Ôn tập ${GiaiDe.tenMon(mon)}"
         LamTrenMay.Loai.LUYEN -> "Luyện chỗ hay vấp"
-        else -> "Luyện tập ${GiaiDe.tenMon(mon)}" + (phan?.let { " ${it.tenDai}" } ?: "")
+        // Lich su va Dia li: ten phan da la ten mon ("Luyện tập Địa lí"), khong ghi them "Sử - Địa".
+        else -> phan?.takeIf { mon == PhanHoc.LSDL }?.let { "Luyện tập ${it.tenDai}" }
+            ?: ("Luyện tập ${GiaiDe.tenMon(mon)}" + (phan?.let { " ${it.tenDai}" } ?: ""))
     }
 
     /**

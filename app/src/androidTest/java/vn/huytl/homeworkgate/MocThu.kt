@@ -14,7 +14,7 @@ import vn.huytl.homeworkgate.kho.PhanHoc
  */
 object MocThu {
 
-    val MON = listOf(PhanHoc.TOAN, PhanHoc.KHTN, PhanHoc.TIENG_ANH, PhanHoc.NGU_VAN)
+    val MON = listOf(PhanHoc.TOAN, PhanHoc.KHTN, PhanHoc.TIENG_ANH, PhanHoc.NGU_VAN, PhanHoc.LSDL)
 
     /** Bai da hoc cua moi mon, de [tra] lai sau khi test xong. */
     fun luu(context: Context): Map<String, Set<Int>?> = MON.associateWith { HocToi.daHoc(context, it) }

@@ -65,7 +65,8 @@ import vn.huytl.homeworkgate.kho.TenBai
  * viet doan, viet bai khong nam o man nay, ke ca trong so cau cua moi bai va moi quyen. Tu
  * 12/10/2026 Van cung khong nop anh nua ([LamTrenMay.CHI_TREN_MAY]): cac cau do van nam trong
  * sach nhung khong nop qua app. Toan, KHTN, Tieng Anh khong con cau phai viet nao (moi cau SGK
- * deu co ghep, soat ngay 11/10/2026), nen giu luat tren. Xem [coHien].
+ * deu co ghep, soat ngay 11/10/2026), nen giu luat tren. Xem [coHien]. Lich su va Dia li (tu
+ * 29/11/2026) theo dung luat cua Van: cau viet doan, suu tam, ve luoc do khong ghep va khong hien.
  *
  * KHOA CAU nhu man khai bai: cau da lam dung, cau dang nam trong bai dang lam, cau dang cho cham,
  * cau dang can sua. Them mot luat cua bai lam tren may: cau vua lam sai het tren may thi 24 gio
@@ -353,7 +354,7 @@ class BaiSgkActivity : AppCompatActivity() {
                     else -> "Chụp bài ($viet câu)"
                 }
                 b.demTich.text = when {
-                    daTich.isEmpty() && mon == PhanHoc.NGU_VAN -> ""
+                    daTich.isEmpty() && chiTrenMay(mon) -> ""
                     daTich.isEmpty() -> "Câu có bàn phím làm ngay trên máy, câu phải viết chụp sau khi nộp."
                     may > 0 && viet > 0 -> "Đã chọn ${daTich.size} câu, $viet câu phải viết chụp sau khi nộp."
                     else -> "Đã chọn ${daTich.size} câu."
@@ -437,10 +438,10 @@ class BaiSgkActivity : AppCompatActivity() {
 
     /**
      * Cac bai cua quyen voi so cau va trang dau tinh tren cac cau hien ([coHien]); bai khong con cau
-     * nao thi bo (muc "Viết" cua Van). Mon khac giu nguyen [KhoBai.cacBaiCua].
+     * nao thi bo (muc "Viết" cua Van). Mon con nop anh giu nguyen [KhoBai.cacBaiCua].
      */
     private fun cacBaiHien(cac: List<TenBai>, cauHien: List<CauHoi>): List<TenBai> {
-        if (mon != PhanHoc.NGU_VAN) return cac
+        if (!chiTrenMay(mon)) return cac
         val theoBai = cauHien.groupBy { it.bai to it.chuong }
         return cac.mapNotNull { t ->
             val cau = theoBai[t.bai to t.chuong] ?: return@mapNotNull null
@@ -477,18 +478,24 @@ class BaiSgkActivity : AppCompatActivity() {
         private const val MOT_NAM = 365L * 24 * 60 * 60_000L
 
         /**
-         * Cau nay co hien o man nay khong. Mon Van chi cau bam duoc tren may (xem KDoc cua lop);
-         * mon khac moi cau, cau chua co ghep la cau phai viet.
+         * Mon chi lam tren may ([LamTrenMay.CHI_TREN_MAY]: Ngu van, Lich su va Dia li): man nay chi
+         * hien cau bam duoc tren may.
+         */
+        fun chiTrenMay(mon: String): Boolean = mon in LamTrenMay.CHI_TREN_MAY
+
+        /**
+         * Cau nay co hien o man nay khong. Mon chi lam tren may thi chi cau bam duoc tren may (xem
+         * KDoc cua lop); mon khac moi cau, cau chua co ghep la cau phai viet.
          */
         fun coHien(mon: String, c: CauHoi): Boolean =
-            mon != PhanHoc.NGU_VAN || (c.lamTrenMay && Ghep.doc(c.ghep) != null)
+            !chiTrenMay(mon) || (c.lamTrenMay && Ghep.doc(c.ghep) != null)
 
         /**
          * "Đã làm x/y câu" cua mot quyen, chi dem cau hien o man nay ([coHien]). Dung chung cho
          * dong "Làm bài tập trong SGK" o trang Luyen tap.
          */
         fun tienBo(ct: Context, mon: String, s: NganHang.Sach): Pair<Int, Int> {
-            if (mon != PhanHoc.NGU_VAN) return NganHang.tienBo(ct, s.nguon)
+            if (!chiTrenMay(mon)) return NganHang.tienBo(ct, s.nguon)
             val kho = KhoBai.get(ct)
             val ids = kho.cacCauCuaNguon(s.nguon).filter { coHien(mon, it) }.map { it.id }
             return kho.daXongTrong(ids, System.currentTimeMillis() - MOT_NAM).size to ids.size

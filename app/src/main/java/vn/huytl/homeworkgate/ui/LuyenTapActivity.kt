@@ -55,6 +55,10 @@ import java.util.Calendar
  * On tap, Lam bai tap trong SGK, mot dong Luyen tap, Cau da lam dung. Van chua co bo the, bo de
  * nen khong co dong Kiem tra va De thi thu.
  *
+ * KHU LICH SU VA DIA LI (Ba Huy chot 29/11/2026): khu thu nam, cung khuon, hai dong Luyen tap
+ * Lich su, Dia li nhu Toan chia Dai so, Hinh hoc. Chua co bo the, bo de nen khong co Kiem tra va
+ * De thi thu.
+ *
  * LAM BAI TAP TRONG SGK (cung ngay, Ba Huy chot sau): dong ngay duoi Kiem tra, tren Luyen tap
  * tung phan, mo [BaiSgkActivity]. Bai SGK lam tren may thay cho lam vo roi chup; mon chua co SGK
  * trong may thi khong co dong nay (Tieng Anh truoc khi nap SGK ngay 2/10/2026).
@@ -477,7 +481,11 @@ class LuyenTapActivity : AppCompatActivity() {
         val sau = cac.drop(1).map { ten ->
             val chung = dau.commonPrefixWith(ten).trimEnd()
             val cat = chung.lastIndexOf(' ') + 1
-            if (cat > 0) ten.substring(cat) else ten
+            val con = if (cat > 0) ten.substring(cat) else ten
+            // Tu chung cuoi la so lop ("SGK Lịch sử và Địa lí 8 chủ đề chung") thi bo luon so do:
+            // khong thi dong ghi "phần Địa lí, 8 chủ đề chung" (29/11/2026).
+            val tuDau = con.substringBefore(' ')
+            if (tuDau.isNotEmpty() && tuDau.all { it.isDigit() } && con.length > tuDau.length) con.substringAfter(' ') else con
         }
         return (listOf(dau) + sau).joinToString(", ")
     }
@@ -571,8 +579,8 @@ class LuyenTapActivity : AppCompatActivity() {
     }.timeInMillis
 
     companion object {
-        /** Cac mon theo thu tu tren hang nut. Ngu van tu 12/10/2026. */
-        private val KHU = listOf(PhanHoc.TOAN, PhanHoc.KHTN, PhanHoc.TIENG_ANH, PhanHoc.NGU_VAN)
+        /** Cac mon theo thu tu tren hang nut. Ngu van tu 12/10/2026, Lich su va Dia li tu 29/11/2026. */
+        private val KHU = listOf(PhanHoc.TOAN, PhanHoc.KHTN, PhanHoc.TIENG_ANH, PhanHoc.NGU_VAN, PhanHoc.LSDL)
 
         private const val KHOA_MON = "mon"
 

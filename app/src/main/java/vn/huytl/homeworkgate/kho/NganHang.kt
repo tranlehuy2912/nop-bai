@@ -271,6 +271,33 @@ object NganHang {
             mon = "Ngữ văn",
             ten = "SGK Ngữ văn 8 tập hai",
             file = "nganhang/van8t2.json"
+        ),
+        /*
+         * SGK Lich su va Dia li 8 Ket noi tri thuc (29/11/2026, Ba Huy chot): mot quyen giay, ba
+         * quyen trong kho vi sach danh so bai lai tu dau o phan Dia li. Ma cau "B3.C2" dem lien
+         * qua moi muc cua bai nhu Ngu van; Chu de chung mang ma "CD1.C4" va khong co so bai, nen
+         * chi lam o "Làm bài tập trong SGK". So bai Dia li cong 100 ([PhanHoc.congSoBai]). Chi lam
+         * tren may nhu Ngu van ([vn.huytl.homeworkgate.data.LamTrenMay.CHI_TREN_MAY]): cau bat
+         * trinh bay, giai thich doi thanh chon y dung nhat; viet doan, suu tam, ve luoc do khong
+         * ghep va khong hien. Cach soan o tools/ghep/DINH_DANG.md, muc SGK Lich su va Dia li.
+         */
+        Sach(
+            nguon = "lsdl8ls",
+            mon = PhanHoc.LSDL,
+            ten = "SGK Lịch sử và Địa lí 8 phần Lịch sử",
+            file = "nganhang/lsdl8ls.json"
+        ),
+        Sach(
+            nguon = "lsdl8dl",
+            mon = PhanHoc.LSDL,
+            ten = "SGK Lịch sử và Địa lí 8 phần Địa lí",
+            file = "nganhang/lsdl8dl.json"
+        ),
+        Sach(
+            nguon = "lsdl8cd",
+            mon = PhanHoc.LSDL,
+            ten = "SGK Lịch sử và Địa lí 8 chủ đề chung",
+            file = "nganhang/lsdl8cd.json"
         )
     )
 

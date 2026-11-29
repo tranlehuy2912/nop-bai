@@ -1,0 +1,1552 @@
+{
+ "nguon": "lsdl8cd",
+ "mon": "Lịch sử - Địa lý",
+ "ten": "SGK Lịch sử và Địa lí 8 chủ đề chung",
+ "ban": 1,
+ "doan_van": {},
+ "cac_bai": [
+  {
+   "chuong": "Chủ đề chung",
+   "bai": "Chủ đề chung 1. Văn minh châu thổ sông Hồng và sông Cửu Long",
+   "cac_cau": [
+    {
+     "ma": "CD1.C1",
+     "trang": 157,
+     "nhom": "Mở đầu",
+     "dang": "CAU_NHO",
+     "de": "Phù sa của hệ thống sông Hồng và hệ thống sông Cửu Long đã bồi đắp nên hai đồng bằng châu thổ lớn nhất nước ta là đồng bằng châu thổ sông Hồng và đồng bằng châu thổ sông Cửu Long. Hai châu thổ được hình thành và phát triển như thế nào? Con người đã khai khẩn và cải tạo châu thổ, chế ngự và thích ứng với chế độ nước của các dòng sông chính trên châu thổ ra sao?",
+     "ghep": {
+      "kieu": "O",
+      "sao": 3,
+      "dong": [
+       {
+        "chu": "Hai châu thổ được hình thành chủ yếu nhờ: {0}",
+        "o": [
+         {
+          "dung": [
+           "phù sa của hệ thống sông bồi đắp"
+          ],
+          "sai": [
+           "đá badan phong hoá tại chỗ",
+           "san hô bồi đắp qua nhiều năm"
+          ]
+         }
+        ]
+       },
+       {
+        "chu": "Ở châu thổ sông Hồng, con người chế ngự nước chủ yếu bằng cách: {0}",
+        "o": [
+         {
+          "dung": [
+           "đắp đê, đào kênh, trị thuỷ"
+          ],
+          "sai": [
+           "sống chung với lũ, làm chợ nổi, nhà nổi",
+           "để nước lũ tràn đồng hằng năm"
+          ]
+         }
+        ]
+       },
+       {
+        "chu": "Ở châu thổ sông Cửu Long, con người chủ yếu: {0}",
+        "o": [
+         {
+          "dung": [
+           "thích ứng với tự nhiên, đào kênh, sống trên sông nước"
+          ],
+          "sai": [
+           "đắp đê dọc hai bên bờ sông Tiền, sông Hậu",
+           "quai đê lấn biển từ thời Lý"
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "ma": "CD1.C2",
+     "trang": 158,
+     "nhom": "1. Quá trình hình thành và phát triển châu thổ sông Hồng. Chế độ nước sông Hồng – a) Quá trình hình thành và phát triển châu thổ sông Hồng",
+     "dang": "CAU_NHO",
+     "de": "Dựa vào thông tin trong mục a, hãy trình bày quá trình hình thành và phát triển châu thổ sông Hồng.",
+     "ghep": {
+      "kieu": "O",
+      "sao": 5,
+      "dong": [
+       {
+        "chu": "Châu thổ rộng khoảng 15 000 km², dạng tam giác, đỉnh ở: {0}",
+        "o": [
+         {
+          "dung": [
+           "Việt Trì (Phú Thọ)"
+          ],
+          "sai": [
+           "Hà Nội",
+           "cửa sông Đáy (Ninh Bình)"
+          ]
+         }
+        ]
+       },
+       {
+        "chu": "Châu thổ được hình thành từ: {0}",
+        "o": [
+         {
+          "dung": [
+           "phù sa sông Hồng bồi đắp, kết hợp thuỷ triều và sóng biển"
+          ],
+          "sai": [
+           "phù sa biển bồi đắp là chính, không cần phù sa sông",
+           "đá vôi phong hoá tại chỗ ở vùng trung du và miền núi"
+          ]
+         }
+        ]
+       },
+       {
+        "chu": "Lượng phù sa của hệ thống sông Hồng: {0}",
+        "o": [
+         {
+          "dung": [
+           "rất phong phú, khoảng 120 triệu tấn/năm"
+          ],
+          "sai": [
+           "rất ít, khoảng 12 triệu tấn/năm",
+           "khoảng 112 tỉ tấn/năm"
+          ]
+         }
+        ]
+       },
+       {
+        "chu": "Theo thời gian, châu thổ: {0}",
+        "o": [
+         {
+          "dung": [
+           "ngày càng tiến ra biển, có nơi hàng chục mét/năm"
+          ],
+          "sai": [
+           "ngày càng lùi vào đất liền vì sóng biển xói lở",
+           "tiến ra biển hàng trăm mét mỗi năm ở bán đảo Cà Mau"
+          ]
+         }
+        ]
+       },
+       {
+        "chu": "Hệ thống đê dọc hai bên bờ sông: {0}",
+        "o": [
+         {
+          "dung": [
+           "giúp mở rộng sản xuất, chống lũ, làm thay đổi bề mặt châu thổ"
+          ],
+          "sai": [
+           "không ảnh hưởng gì tới địa hình bề mặt châu thổ",
+           "giúp nước lũ tràn đồng, bồi phù sa cho ruộng hằng năm"
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "ma": "CD1.C3",
+     "trang": 159,
+     "nhom": "1. Quá trình hình thành và phát triển châu thổ sông Hồng. Chế độ nước sông Hồng – b) Chế độ nước sông Hồng",
+     "dang": "CAU_NHO",
+     "de": "Dựa vào thông tin mục b và hình 1.2, hãy mô tả chế độ nước của sông Hồng.",
+     "hinh": [
+      "lsdl8cd/CD1.C3.webp"
+     ],
+     "ghep": {
+      "kieu": "O",
+      "sao": 7,
+      "dong": [
+       {
+        "chu": "Chế độ nước sông Hồng: {0}",
+        "o": [
+         {
+          "dung": [
+           "tương đối đơn giản, một mùa lũ và một mùa cạn rõ rệt"
+          ],
+          "sai": [
+           "phức tạp, mỗi năm có hai mùa lũ và hai mùa cạn",
+           "điều hoà, lũ lên và rút đều rất chậm"
+          ]
+         }
+        ]
+       },
+       {
+        "chu": "Mùa lũ: {0}",
+        "o": [
+         {
+          "dung": [
+           "5 tháng, từ tháng 6 đến tháng 10, khoảng 75% lưu lượng cả năm"
+          ],
+          "sai": [
+           "5 tháng, từ tháng 7 đến tháng 11, khoảng 80% lưu lượng cả năm",
+           "7 tháng, từ tháng 11 đến tháng 5 năm sau, khoảng 25% lưu lượng cả năm"
+          ]
+         }
+        ]
+       },
+       {
+        "chu": "Các đợt lũ lên: {0}",
+        "o": [
+         {
+          "dung": [
+           "nhanh và đột ngột"
+          ],
+          "sai": [
+           "chậm, nhờ hồ Tôn-lê Sáp điều tiết",
+           "chậm và đều đặn quanh năm"
+          ]
+         }
+        ]
+       },
+       {
+        "chu": "Mùa cạn: {0}",
+        "o": [
+         {
+          "dung": [
+           "7 tháng, từ tháng 11 đến tháng 5 năm sau, khoảng 25% lưu lượng cả năm"
+          ],
+          "sai": [
+           "7 tháng, từ tháng 12 đến tháng 6 năm sau, khoảng 20% lưu lượng cả năm",
+           "5 tháng, từ tháng 6 đến tháng 10, khoảng 75% lưu lượng cả năm"
+          ]
+         }
+        ]
+       },
+       {
+        "chu": "Tháng có lưu lượng lớn nhất ở trạm Sơn Tây (hình 1.2): {0}",
+        "o": [
+         {
+          "dung": [
+           "tháng 7 (7 300 m³/s)"
+          ],
+          "sai": [
+           "tháng 8 (7 266 m³/s)",
+           "tháng 9 (5 181 m³/s)"
+          ]
+         }
+        ]
+       },
+       {
+        "chu": "Tháng có lưu lượng nhỏ nhất ở trạm Sơn Tây: {0}",
+        "o": [
+         {
+          "dung": [
+           "tháng 3 (1 215 m³/s)"
+          ],
+          "sai": [
+           "tháng 2 (1 343 m³/s)",
+           "tháng 12 (1 517 m³/s)"
+          ]
+         }
+        ]
+       },
+       {
+        "chu": "Từ khi có các hồ chứa nước ở thượng lưu: {0}",
+        "o": [
+         {
+          "dung": [
+           "chế độ nước sông trở nên điều hoà hơn"
+          ],
+          "sai": [
+           "lũ lên nhanh và đột ngột hơn trước",
+           "sông cạn nước gần như quanh năm"
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "ma": "CD1.C4",
+     "trang": 160,
+     "nhom": "2. Quá trình hình thành và phát triển châu thổ sông Cửu Long. Chế độ nước sông Cửu Long – a) Quá trình hình thành và phát triển châu thổ sông Cửu Long",
+     "dang": "CAU_NHO",
+     "de": "Dựa vào thông tin trong mục a, hãy trình bày quá trình hình thành và phát triển châu thổ sông Cửu Long.",
+     "ghep": {
+      "kieu": "O",
+      "sao": 5,
+      "dong": [
+       {
+        "chu": "Diện tích châu thổ sông Cửu Long: {0}",
+        "o": [
+         {
+          "dung": [
+           "hơn 40 nghìn km², lớn nhất nước ta"
+          ],
+          "sai": [
+           "khoảng 15 000 km², nhỏ hơn châu thổ sông Hồng",
+           "khoảng 10 000 km², chỉ gồm Đồng Tháp Mười"
+          ]
+         }
+        ]
+       },
+       {
+        "chu": "Sông Cửu Long gồm hai nhánh chính: {0}",
+        "o": [
+         {
+          "dung": [
+           "sông Tiền và sông Hậu"
+          ],
+          "sai": [
+           "sông Đà và sông Lô",
+           "sông Trà Lý và sông Đáy"
+          ]
+         }
+        ]
+       },
+       {
+        "chu": "Tổng lượng dòng chảy rất lớn (507 tỉ m³/năm) nên: {0}",
+        "o": [
+         {
+          "dung": [
+           "hàm lượng phù sa không cao nhưng tổng lượng phù sa vẫn rất lớn"
+          ],
+          "sai": [
+           "hàm lượng phù sa rất cao nhưng tổng lượng phù sa lại nhỏ",
+           "sông hầu như không mang phù sa ra châu thổ"
+          ]
+         }
+        ]
+       },
+       {
+        "chu": "Mùa lũ, do không có đê ven sông: {0}",
+        "o": [
+         {
+          "dung": [
+           "nước tràn ngập khoảng 10 000 km², bồi phù sa cho châu thổ"
+          ],
+          "sai": [
+           "nước dồn trong lòng sông, phù sa trôi hết ra biển",
+           "nước lũ phá vỡ đê ở Đồng Tháp Mười mỗi năm"
+          ]
+         }
+        ]
+       },
+       {
+        "chu": "Hiện nay, ở ven biển của châu thổ: {0}",
+        "o": [
+         {
+          "dung": [
+           "nhiều nơi bị sạt lở do nước biển dâng, phù sa giảm"
+          ],
+          "sai": [
+           "châu thổ tiến ra biển nhanh hơn trước nhiều",
+           "bờ biển không thay đổi so với trước đây"
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "ma": "CD1.C5",
+     "trang": 160,
+     "nhom": "2. Quá trình hình thành và phát triển châu thổ sông Cửu Long. Chế độ nước sông Cửu Long – b) Chế độ nước sông Cửu Long (Mê Công)",
+     "dang": "CAU_NHO",
+     "de": "Dựa vào thông tin mục b và hình 1.4, hãy mô tả chế độ nước của sông Cửu Long.",
+     "hinh": [
+      "lsdl8cd/CD1.C5.webp"
+     ],
+     "ghep": {
+      "kieu": "O",
+      "sao": 6,
+      "dong": [
+       {
+        "chu": "Chế độ nước sông Cửu Long: {0}",
+        "o": [
+         {
+          "dung": [
+           "đơn giản và điều hoà, chia thành hai mùa"
+          ],
+          "sai": [
+           "phức tạp, lũ lên nhanh và đột ngột",
+           "thất thường, không chia mùa rõ rệt"
+          ]
+         }
+        ]
+       },
+       {
+        "chu": "Mùa lũ: {0}",
+        "o": [
+         {
+          "dung": [
+           "5 tháng, từ tháng 7 đến tháng 11, khoảng 80% lưu lượng cả năm"
+          ],
+          "sai": [
+           "5 tháng, từ tháng 6 đến tháng 10, khoảng 75% lưu lượng cả năm",
+           "7 tháng, từ tháng 12 đến tháng 6 năm sau, khoảng 20% lưu lượng cả năm"
+          ]
+         }
+        ]
+       },
+       {
+        "chu": "Lũ lên và rút đều chậm vì: {0}",
+        "o": [
+         {
+          "dung": [
+           "lưu vực dài, dạng lông chim, có hồ Tôn-lê Sáp điều tiết"
+          ],
+          "sai": [
+           "có hệ thống đê dài hàng nghìn ki-lô-mét dọc sông",
+           "lưu vực dạng nan quạt, phụ lưu đổ về cùng lúc"
+          ]
+         }
+        ]
+       },
+       {
+        "chu": "Mùa cạn: {0}",
+        "o": [
+         {
+          "dung": [
+           "7 tháng, từ tháng 12 đến tháng 6 năm sau, khoảng 20% lưu lượng cả năm"
+          ],
+          "sai": [
+           "7 tháng, từ tháng 11 đến tháng 5 năm sau, khoảng 25% lưu lượng cả năm",
+           "5 tháng, từ tháng 7 đến tháng 11, khoảng 80% lưu lượng cả năm"
+          ]
+         }
+        ]
+       },
+       {
+        "chu": "Tháng có lưu lượng lớn nhất ở trạm Mỹ Thuận (hình 1.4): {0}",
+        "o": [
+         {
+          "dung": [
+           "tháng 9 (13 310 m³/s)"
+          ],
+          "sai": [
+           "tháng 10 (12 984 m³/s)",
+           "tháng 7 (7 423 m³/s)"
+          ]
+         }
+        ]
+       },
+       {
+        "chu": "Vùng hạ lưu châu thổ: {0}",
+        "o": [
+         {
+          "dung": [
+           "chịu tác động rất mạnh của thuỷ triều"
+          ],
+          "sai": [
+           "không chịu tác động của thuỷ triều",
+           "được đê ngăn hẳn với thuỷ triều"
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "ma": "CD1.C6",
+     "trang": 162,
+     "nhom": "3. Quá trình con người khai khẩn và cải tạo châu thổ, chế ngự và thích ứng với chế độ nước của sông Hồng và sông Cửu Long – a) Đối với sông Hồng",
+     "dang": "CAU_NHO",
+     "de": "1. Khai thác tư liệu trên giúp em biết được điều gì về vấn đề đê điều dưới triều Nguyễn?",
+     "ghep": {
+      "kieu": "O",
+      "sao": 3,
+      "dong": [
+       {
+        "chu": "Trước thời Nguyễn, ở những huyện ven sông Hồng: {0}",
+        "o": [
+         {
+          "dung": [
+           "đã đắp đê phòng lụt từ trước"
+          ],
+          "sai": [
+           "chưa từng có đê",
+           "chỉ có đê ở vùng sông Cửu Long"
+          ]
+         }
+        ]
+       },
+       {
+        "chu": "Mỗi khi đến mùa lụt: {0}",
+        "o": [
+         {
+          "dung": [
+           "đê vỡ lở, lúa ruộng ngập, người và vật bị hại"
+          ],
+          "sai": [
+           "đê vững chắc, không có thiệt hại gì",
+           "nước lũ bồi phù sa làm lúa tốt hơn"
+          ]
+         }
+        ]
+       },
+       {
+        "chu": "Vua Gia Long: {0}",
+        "o": [
+         {
+          "dung": [
+           "hỏi ý kiến nên đắp đê hay bỏ đê, ai bàn hay được thưởng"
+          ],
+          "sai": [
+           "ra lệnh phá bỏ toàn bộ đê điều ven sông Hồng",
+           "không quan tâm đến chuyện đê điều"
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "ma": "CD1.C7",
+     "trang": 162,
+     "nhom": "3. Quá trình con người khai khẩn và cải tạo châu thổ, chế ngự và thích ứng với chế độ nước của sông Hồng và sông Cửu Long – a) Đối với sông Hồng",
+     "dang": "CAU_NHO",
+     "de": "2. Trình bày những nét chính về quá trình con người khai khẩn và cải tạo châu thổ, chế ngự chế độ nước sông Hồng.",
+     "ghep": {
+      "kieu": "BUOC",
+      "sao": 5,
+      "buoc": [
+       "Thời Hùng Vương: dân tôn ruộng lên cao để chống lũ, gọi là “thổ nhô”",
+       "Thời Lý: đắp đê dọc hầu hết các sông lớn, có đê Cơ Xá (1108)",
+       "Thời Trần: gia cố đê quai vạc, đặt chức quan Hà đê sứ",
+       "Thế kỉ XV, nhà Lê: bắt đầu quai đê lấn biển, khai thác bãi bồi",
+       "Thời Nguyễn: Nguyễn Công Trứ đẩy mạnh quai đê lấn biển ven biển"
+      ],
+      "nhieu": [
+       "Thời Lý: đặt chức quan Hà đê sứ trông coi đê điều",
+       "Thời Trần: bắt đầu quai đê lấn biển ở vùng cửa sông"
+      ]
+     }
+    },
+    {
+     "ma": "CD1.C8",
+     "trang": 163,
+     "nhom": "3. Quá trình con người khai khẩn và cải tạo châu thổ, chế ngự và thích ứng với chế độ nước của sông Hồng và sông Cửu Long – b) Đối với sông Cửu Long",
+     "dang": "CAU_NHO",
+     "de": "Trình bày những nét chính về quá trình con người khai khẩn và cải tạo châu thổ, chế ngự và thích ứng với chế độ nước sông Cửu Long.",
+     "ghep": {
+      "kieu": "O",
+      "sao": 6,
+      "dong": [
+       {
+        "chu": "Thời Vương quốc Phù Nam (thế kỉ I – đầu thế kỉ VII): {0}",
+        "o": [
+         {
+          "dung": [
+           "Nam Bộ trở thành trung tâm nông nghiệp lúa nước"
+          ],
+          "sai": [
+           "Nam Bộ còn hoang vu, chưa có người sinh sống",
+           "người dân đắp đê dọc sông Tiền, sông Hậu"
+          ]
+         }
+        ]
+       },
+       {
+        "chu": "Đến thế kỉ IV: {0}",
+        "o": [
+         {
+          "dung": [
+           "biển tiến, nước mặn dâng, vùng đất thấp bị ngập mặn"
+          ],
+          "sai": [
+           "biển lùi, châu thổ mở rộng rất nhanh",
+           "đào kênh Vĩnh Tế nối Châu Đốc với Hà Tiên"
+          ]
+         }
+        ]
+       },
+       {
+        "chu": "Đến thế kỉ XIII, Nam Bộ: {0}",
+        "o": [
+         {
+          "dung": [
+           "vẫn còn là vùng đất tương đối hoang vu"
+          ],
+          "sai": [
+           "đã là trung tâm kinh tế của đất nước",
+           "đã có hệ thống đê quai vạc dọc hai bờ sông"
+          ]
+         }
+        ]
+       },
+       {
+        "chu": "Từ khoảng thế kỉ XVII: {0}",
+        "o": [
+         {
+          "dung": [
+           "đẩy mạnh khai hoang, đào nhiều kênh lớn, cư dân nhiều nơi cùng khai phá"
+          ],
+          "sai": [
+           "bỏ hoang ruộng đồng vì nước mặn dâng cao",
+           "chỉ cư dân tại chỗ khai phá, không có người từ phía bắc vào"
+          ]
+         }
+        ]
+       },
+       {
+        "chu": "Khai khẩn châu thổ sông Cửu Long chủ yếu là quá trình: {0}",
+        "o": [
+         {
+          "dung": [
+           "thích ứng với tự nhiên"
+          ],
+          "sai": [
+           "đắp đê trị thuỷ"
+          ],
+          "hai": true
+         }
+        ]
+       },
+       {
+        "chu": "Chợ nổi, nhà nổi là: {0}",
+        "o": [
+         {
+          "dung": [
+           "cách thích ứng với môi trường sông nước"
+          ],
+          "sai": [
+           "công trình chế ngự lũ bằng đê",
+           "di tích của văn hoá Óc Eo"
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "ma": "CD1.C9",
+     "trang": 163,
+     "nhom": "Luyện tập",
+     "dang": "CAU_NHO",
+     "de": "1. Chế độ nước của các sông chính ở châu thổ sông Hồng và châu thổ sông Cửu Long khác nhau như thế nào?",
+     "ghep": {
+      "kieu": "O",
+      "sao": 8,
+      "dong": [
+       {
+        "chu": "Mùa lũ: sông Hồng {0}, sông Cửu Long {1}",
+        "o": [
+         {
+          "dung": [
+           "tháng 6 – 10"
+          ],
+          "sai": [
+           "tháng 7 – 11",
+           "tháng 11 – 5"
+          ]
+         },
+         {
+          "dung": [
+           "tháng 7 – 11"
+          ],
+          "sai": [
+           "tháng 6 – 10",
+           "tháng 12 – 6"
+          ]
+         }
+        ]
+       },
+       {
+        "chu": "Lưu lượng mùa lũ so với cả năm: sông Hồng {0}, sông Cửu Long {1}",
+        "o": [
+         {
+          "dung": [
+           "khoảng 75%"
+          ],
+          "sai": [
+           "khoảng 80%",
+           "khoảng 25%"
+          ]
+         },
+         {
+          "dung": [
+           "khoảng 80%"
+          ],
+          "sai": [
+           "khoảng 75%",
+           "khoảng 20%"
+          ]
+         }
+        ]
+       },
+       {
+        "chu": "Lũ lên: sông Hồng {0}, sông Cửu Long {1}",
+        "o": [
+         {
+          "dung": [
+           "nhanh và đột ngột"
+          ],
+          "sai": [
+           "lên và rút chậm"
+          ],
+          "hai": true
+         },
+         {
+          "dung": [
+           "lên và rút chậm"
+          ],
+          "sai": [
+           "nhanh và đột ngột"
+          ],
+          "hai": true
+         }
+        ]
+       },
+       {
+        "chu": "Mùa cạn: sông Hồng {0}, sông Cửu Long {1}",
+        "o": [
+         {
+          "dung": [
+           "tháng 11 – 5 năm sau"
+          ],
+          "sai": [
+           "tháng 12 – 6 năm sau",
+           "tháng 6 – 10"
+          ]
+         },
+         {
+          "dung": [
+           "tháng 12 – 6 năm sau"
+          ],
+          "sai": [
+           "tháng 11 – 5 năm sau",
+           "tháng 7 – 11"
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "ma": "CD1.C10",
+     "trang": 163,
+     "nhom": "Luyện tập",
+     "dang": "CAU_NHO",
+     "de": "2. Theo em, quá trình con người khai thác và cải tạo châu thổ, chế ngự và thích ứng với chế độ nước của sông Hồng và sông Cửu Long có điểm gì giống và khác nhau?",
+     "ghep": {
+      "kieu": "O",
+      "sao": 3,
+      "dong": [
+       {
+        "chu": "Giống nhau: {0}",
+        "o": [
+         {
+          "dung": [
+           "đều khai thác từ rất sớm, chủ yếu để làm nông nghiệp"
+          ],
+          "sai": [
+           "đều chỉ bắt đầu khai thác từ thế kỉ XVII trở đi",
+           "đều gắn liền với việc đắp đê dọc hai bờ sông"
+          ]
+         }
+        ]
+       },
+       {
+        "chu": "Khai khẩn châu thổ sông Hồng gắn liền với: {0}",
+        "o": [
+         {
+          "dung": [
+           "đắp đê trị thuỷ"
+          ],
+          "sai": [
+           "thích ứng với tự nhiên"
+          ],
+          "hai": true
+         }
+        ]
+       },
+       {
+        "chu": "Khai khẩn châu thổ sông Cửu Long là quá trình: {0}",
+        "o": [
+         {
+          "dung": [
+           "thích ứng với tự nhiên"
+          ],
+          "sai": [
+           "đắp đê trị thuỷ"
+          ],
+          "hai": true
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "ma": "CD1.C11",
+     "trang": 163,
+     "nhom": "Vận dụng",
+     "dang": "CAU_NHO",
+     "de": "Chọn và hoàn thành một trong hai nhiệm vụ sau:\n1. Sưu tầm tư liệu, hình ảnh về địa hình, sông ngòi của châu thổ sông Hồng và châu thổ sông Cửu Long."
+    },
+    {
+     "ma": "CD1.C12",
+     "trang": 163,
+     "nhom": "Vận dụng",
+     "dang": "CAU_NHO",
+     "de": "Chọn và hoàn thành một trong hai nhiệm vụ sau:\n2. Tìm hiểu thêm từ sách, báo, internet và cho biết: Hiện nay việc khai thác và cải tạo châu thổ, chế ngự và thích ứng với chế độ nước của sông Hồng và sông Cửu Long có cần thiết không? Vì sao?",
+     "ghep": {
+      "kieu": "O",
+      "sao": 3,
+      "dong": [
+       {
+        "chu": "Hiện nay việc này: {0}",
+        "o": [
+         {
+          "dung": [
+           "vẫn rất cần thiết"
+          ],
+          "sai": [
+           "không còn cần thiết"
+          ],
+          "hai": true
+         }
+        ]
+       },
+       {
+        "chu": "Vì ở châu thổ sông Cửu Long: {0}",
+        "o": [
+         {
+          "dung": [
+           "ven biển bị sạt lở do nước biển dâng, phù sa giảm"
+          ],
+          "sai": [
+           "châu thổ tiến ra biển rất nhanh, không còn bị đe doạ",
+           "đã hết lũ nhờ có đê dọc hai bờ sông"
+          ]
+         }
+        ]
+       },
+       {
+        "chu": "Vì ở châu thổ sông Hồng: {0}",
+        "o": [
+         {
+          "dung": [
+           "vẫn có mùa lũ, cần giữ đê và điều tiết nước"
+          ],
+          "sai": [
+           "không còn mùa lũ nên có thể bỏ đê",
+           "nước sông chảy đều, không đổi quanh năm"
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "chuong": "Chủ đề chung",
+   "bai": "Chủ đề chung 2. Bảo vệ chủ quyền, các quyền và lợi ích hợp pháp của Việt Nam ở Biển Đông",
+   "cac_cau": [
+    {
+     "ma": "CD2.C1",
+     "trang": 164,
+     "nhom": "Mở đầu",
+     "dang": "CAU_NHO",
+     "de": "Cùng với phần đất liền, biển đảo là không gian sinh tồn và phát triển của dân tộc Việt Nam từ bao đời nay. Hiểu biết về biển đảo sẽ góp phần phát triển kinh tế và bảo vệ chủ quyền biển đảo của đất nước. Hãy cho biết những thuận lợi và khó khăn trong phát triển kinh tế và bảo vệ chủ quyền, các quyền và lợi ích hợp pháp của Việt Nam ở Biển Đông.",
+     "ghep": {
+      "kieu": "O",
+      "sao": 6,
+      "dong": [
+       {
+        "chu": "Tài nguyên sinh vật, khoáng sản biển đa dạng, phong phú\nĐây là: {0}",
+        "o": [
+         {
+          "dung": [
+           "thuận lợi"
+          ],
+          "sai": [
+           "khó khăn"
+          ],
+          "hai": true
+         }
+        ]
+       },
+       {
+        "chu": "Vùng biển nhiệt đới nhiều thiên tai, nhất là bão\nĐây là: {0}",
+        "o": [
+         {
+          "dung": [
+           "khó khăn"
+          ],
+          "sai": [
+           "thuận lợi"
+          ],
+          "hai": true
+         }
+        ]
+       },
+       {
+        "chu": "Có Công ước của Liên hợp quốc về Luật Biển 1982 làm cơ sở pháp lí\nĐây là: {0}",
+        "o": [
+         {
+          "dung": [
+           "thuận lợi"
+          ],
+          "sai": [
+           "khó khăn"
+          ],
+          "hai": true
+         }
+        ]
+       },
+       {
+        "chu": "Vùng biển đảo của nhiều quốc gia chồng lấn, gây tranh chấp\nĐây là: {0}",
+        "o": [
+         {
+          "dung": [
+           "khó khăn"
+          ],
+          "sai": [
+           "thuận lợi"
+          ],
+          "hai": true
+         }
+        ]
+       },
+       {
+        "chu": "Nằm gần các tuyến hàng hải quốc tế trên Biển Đông\nĐây là: {0}",
+        "o": [
+         {
+          "dung": [
+           "thuận lợi"
+          ],
+          "sai": [
+           "khó khăn"
+          ],
+          "hai": true
+         }
+        ]
+       },
+       {
+        "chu": "Cơ sở hạ tầng vùng biển đảo còn chưa đầy đủ, đồng bộ\nĐây là: {0}",
+        "o": [
+         {
+          "dung": [
+           "khó khăn"
+          ],
+          "sai": [
+           "thuận lợi"
+          ],
+          "hai": true
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "ma": "CD2.C2",
+     "trang": 165,
+     "nhom": "1. Vị trí, phạm vi các vùng biển và hải đảo Việt Nam",
+     "dang": "CAU_NHO",
+     "de": "Dựa vào hình 11.1, 11.2 bài 11 phần Địa lí (trang 146, 147) và thông tin trong mục 1, hãy xác định vị trí, phạm vi của các vùng biển và hải đảo Việt Nam.",
+     "hinh": [
+      "lsdl8cd/CD2.C2.webp"
+     ],
+     "ghep": {
+      "kieu": "O",
+      "sao": 7,
+      "dong": [
+       {
+        "chu": "Theo Luật Biển Việt Nam năm 2012, vùng biển Việt Nam trong Biển Đông gồm: {0}",
+        "o": [
+         {
+          "dung": [
+           "5 vùng"
+          ],
+          "sai": [
+           "3 vùng",
+           "4 vùng"
+          ]
+         }
+        ]
+       },
+       {
+        "chu": "Vùng biển Việt Nam mở rộng ra tới: {0}",
+        "o": [
+         {
+          "dung": [
+           "ranh giới ngoài của vùng đặc quyền kinh tế và thềm lục địa"
+          ],
+          "sai": [
+           "ranh giới ngoài của lãnh hải, cách đường cơ sở 12 hải lí",
+           "ranh giới ngoài của vùng tiếp giáp lãnh hải"
+          ]
+         }
+        ]
+       },
+       {
+        "chu": "Diện tích vùng biển Việt Nam: {0}",
+        "o": [
+         {
+          "dung": [
+           "khoảng 1 triệu km², gấp hơn ba lần phần đất liền"
+          ],
+          "sai": [
+           "khoảng 3,44 triệu km², bằng cả Biển Đông",
+           "khoảng 1 triệu km², nhỏ hơn phần đất liền"
+          ]
+         }
+        ]
+       },
+       {
+        "chu": "Quần đảo Hoàng Sa và quần đảo Trường Sa nằm: {0}",
+        "o": [
+         {
+          "dung": [
+           "ở giữa Biển Đông"
+          ],
+          "sai": [
+           "sát bờ biển Quảng Ninh",
+           "trong vịnh Thái Lan"
+          ]
+         }
+        ]
+       },
+       {
+        "chu": "Huyện Hoàng Sa trực thuộc: {0}",
+        "o": [
+         {
+          "dung": [
+           "Thành phố Đà Nẵng"
+          ],
+          "sai": [
+           "Tỉnh Khánh Hoà",
+           "Tỉnh Quảng Ngãi"
+          ]
+         }
+        ]
+       },
+       {
+        "chu": "Huyện Trường Sa trực thuộc: {0}",
+        "o": [
+         {
+          "dung": [
+           "Tỉnh Khánh Hoà"
+          ],
+          "sai": [
+           "Thành phố Đà Nẵng",
+           "Tỉnh Bình Thuận"
+          ]
+         }
+        ]
+       },
+       {
+        "chu": "Đơn vị đảo có diện tích đất nổi lớn nhất trong bảng: {0}",
+        "o": [
+         {
+          "dung": [
+           "Thành phố Phú Quốc (589,23 km²)"
+          ],
+          "sai": [
+           "Huyện Vân Đồn (551,30 km²)",
+           "Huyện Trường Sa (496,00 km²)"
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "ma": "CD2.C3",
+     "trang": 166,
+     "nhom": "2. Đặc điểm môi trường và tài nguyên biển đảo Việt Nam",
+     "dang": "CAU_NHO",
+     "de": "Dựa vào thông tin trong mục 2, hãy:\n– Nêu các đặc điểm chính về môi trường biển và hải đảo nước ta.\n– Trình bày các tài nguyên vùng biển đảo Việt Nam.",
+     "ghep": {
+      "kieu": "O",
+      "sao": 6,
+      "dong": [
+       {
+        "chu": "Chất lượng môi trường nước biển: {0}",
+        "o": [
+         {
+          "dung": [
+           "nhìn chung còn khá tốt, đạt tiêu chuẩn cho phép"
+          ],
+          "sai": [
+           "đã ô nhiễm nặng ở hầu hết các vùng biển",
+           "tốt tuyệt đối, không có vùng nào bị ô nhiễm"
+          ]
+         }
+        ]
+       },
+       {
+        "chu": "Xu hướng: {0}",
+        "o": [
+         {
+          "dung": [
+           "suy thoái: rác thải tăng, hải sản và san hô giảm"
+          ],
+          "sai": [
+           "ngày càng trong sạch, hải sản tăng nhanh",
+           "ổn định, không thay đổi gì qua các năm"
+          ]
+         }
+        ]
+       },
+       {
+        "chu": "Biện pháp giúp môi trường biển đảo từng bước cải thiện: {0}",
+        "o": [
+         {
+          "dung": [
+           "trồng, bảo vệ rừng ngập mặn, bảo vệ rạn san hô"
+          ],
+          "sai": [
+           "tăng đánh bắt hải sản ở vùng ven bờ",
+           "đổ rác thải, chất thải ra xa bờ"
+          ]
+         }
+        ]
+       },
+       {
+        "chu": "Hằng năm có thể khai thác: {0}",
+        "o": [
+         {
+          "dung": [
+           "1,6 – 1,7 triệu tấn cá, 60 – 70 nghìn tấn tôm"
+          ],
+          "sai": [
+           "60 – 70 nghìn tấn cá, 1,6 – 1,7 triệu tấn tôm",
+           "16 – 17 triệu tấn cá, 6 – 7 nghìn tấn tôm"
+          ]
+         }
+        ]
+       },
+       {
+        "chu": "Khoáng sản có trữ lượng tương đối lớn: {0}",
+        "o": [
+         {
+          "dung": [
+           "dầu mỏ, khí tự nhiên, cát thuỷ tinh, ti-tan"
+          ],
+          "sai": [
+           "than đá, a-pa-tít, bô-xít, đá vôi",
+           "sắt, crôm, thiếc, đá quý"
+          ]
+         }
+        ]
+       },
+       {
+        "chu": "Tài nguyên du lịch: {0}",
+        "o": [
+         {
+          "dung": [
+           "bãi biển, vịnh đẹp, khu bảo tồn, dự trữ sinh quyển"
+          ],
+          "sai": [
+           "chủ yếu là vùng núi cao mát mẻ quanh năm",
+           "ít bãi biển đẹp, chỉ tập trung ở vịnh Bắc Bộ"
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "ma": "CD2.C4",
+     "trang": 166,
+     "nhom": "3. Những thuận lợi, khó khăn đối với phát triển kinh tế và bảo vệ chủ quyền biển đảo – a) Đối với phát triển kinh tế",
+     "dang": "CAU_NHO",
+     "de": "Dựa vào thông tin trong mục a và các kiến thức đã học, hãy:\n– Nêu một số hoạt động kinh tế ở vùng biển đảo nước ta.\n– Cho biết việc phát triển kinh tế ở vùng biển đảo nước ta có những thuận lợi, khó khăn gì.",
+     "ghep": {
+      "kieu": "O",
+      "sao": 10,
+      "dong": [
+       {
+        "chu": "Khai thác và nuôi trồng thuỷ sản\n{0}",
+        "o": [
+         {
+          "dung": [
+           "là hoạt động kinh tế biển"
+          ],
+          "sai": [
+           "không phải kinh tế biển"
+          ],
+          "hai": true
+         }
+        ]
+       },
+       {
+        "chu": "Trồng cà phê, cao su ở Tây Nguyên\n{0}",
+        "o": [
+         {
+          "dung": [
+           "không phải kinh tế biển"
+          ],
+          "sai": [
+           "là hoạt động kinh tế biển"
+          ],
+          "hai": true
+         }
+        ]
+       },
+       {
+        "chu": "Khai thác dầu khí ở thềm lục địa, làm muối\n{0}",
+        "o": [
+         {
+          "dung": [
+           "là hoạt động kinh tế biển"
+          ],
+          "sai": [
+           "không phải kinh tế biển"
+          ],
+          "hai": true
+         }
+        ]
+       },
+       {
+        "chu": "Du lịch biển đảo\n{0}",
+        "o": [
+         {
+          "dung": [
+           "là hoạt động kinh tế biển"
+          ],
+          "sai": [
+           "không phải kinh tế biển"
+          ],
+          "hai": true
+         }
+        ]
+       },
+       {
+        "chu": "Trồng chè ở trung du và miền núi\n{0}",
+        "o": [
+         {
+          "dung": [
+           "không phải kinh tế biển"
+          ],
+          "sai": [
+           "là hoạt động kinh tế biển"
+          ],
+          "hai": true
+         }
+        ]
+       },
+       {
+        "chu": "Giao thông vận tải biển\n{0}",
+        "o": [
+         {
+          "dung": [
+           "là hoạt động kinh tế biển"
+          ],
+          "sai": [
+           "không phải kinh tế biển"
+          ],
+          "hai": true
+         }
+        ]
+       },
+       {
+        "chu": "Gần tuyến hàng hải quốc tế, nhiều vịnh kín để xây cảng nước sâu\nĐây là: {0}",
+        "o": [
+         {
+          "dung": [
+           "thuận lợi"
+          ],
+          "sai": [
+           "khó khăn"
+          ],
+          "hai": true
+         }
+        ]
+       },
+       {
+        "chu": "Biến đổi khí hậu gây sạt lở bờ biển, nước biển dâng\nĐây là: {0}",
+        "o": [
+         {
+          "dung": [
+           "khó khăn"
+          ],
+          "sai": [
+           "thuận lợi"
+          ],
+          "hai": true
+         }
+        ]
+       },
+       {
+        "chu": "Nhiều bãi biển đẹp, nước biển ấm, chan hoà ánh nắng\nĐây là: {0}",
+        "o": [
+         {
+          "dung": [
+           "thuận lợi"
+          ],
+          "sai": [
+           "khó khăn"
+          ],
+          "hai": true
+         }
+        ]
+       },
+       {
+        "chu": "Cơ sở hạ tầng chưa tương xứng với tiềm năng biển đảo\nĐây là: {0}",
+        "o": [
+         {
+          "dung": [
+           "khó khăn"
+          ],
+          "sai": [
+           "thuận lợi"
+          ],
+          "hai": true
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "ma": "CD2.C5",
+     "trang": 167,
+     "nhom": "3. Những thuận lợi, khó khăn đối với phát triển kinh tế và bảo vệ chủ quyền biển đảo – b) Đối với bảo vệ chủ quyền, các quyền và lợi ích hợp pháp của Việt Nam ở Biển Đông",
+     "dang": "CAU_NHO",
+     "de": "Dựa vào thông tin trong mục b và hiểu biết của em, hãy phân tích những thuận lợi, khó khăn đối với bảo vệ chủ quyền, các quyền và lợi ích hợp pháp của Việt Nam ở Biển Đông.",
+     "ghep": {
+      "kieu": "O",
+      "sao": 7,
+      "dong": [
+       {
+        "chu": "Cơ sở pháp lí quốc tế để các nước bảo vệ chủ quyền trên biển: {0}",
+        "o": [
+         {
+          "dung": [
+           "Công ước của Liên hợp quốc về Luật Biển 1982"
+          ],
+          "sai": [
+           "Hiệp ước Pa-tơ-nốt năm 1884",
+           "Luật Biên giới Quốc gia năm 2003"
+          ]
+         }
+        ]
+       },
+       {
+        "chu": "Việt Nam kí Công ước này vào năm: {0}",
+        "o": [
+         {
+          "dung": [
+           "1982"
+          ],
+          "sai": [
+           "2003",
+           "2012"
+          ]
+         }
+        ]
+       },
+       {
+        "chu": "Luật của Việt Nam làm cơ sở bảo vệ chủ quyền trên Biển Đông: {0}",
+        "o": [
+         {
+          "dung": [
+           "Luật Biển Việt Nam 2012, Luật Biên giới Quốc gia 2003"
+          ],
+          "sai": [
+           "Hiệp ước Pa-tơ-nốt kí giữa triều Nguyễn và Pháp năm 1884",
+           "Bộ Quy tắc ứng xử trên Biển Đông (COC)"
+          ]
+         }
+        ]
+       },
+       {
+        "chu": "Năm 1992, Việt Nam kí thoả thuận khai thác chung thềm lục địa chồng lấn với: {0}",
+        "o": [
+         {
+          "dung": [
+           "Ma-lai-xi-a"
+          ],
+          "sai": [
+           "In-đô-nê-xi-a",
+           "Phi-líp-pin"
+          ]
+         }
+        ]
+       },
+       {
+        "chu": "Tình hình khu vực Đông Nam Á: {0}",
+        "o": [
+         {
+          "dung": [
+           "ngày càng ổn định, các nước ASEAN ngày càng đồng thuận"
+          ],
+          "sai": [
+           "ngày càng bất ổn, các nước ASEAN chia rẽ",
+           "các nước ASEAN không quan tâm đến Biển Đông"
+          ]
+         }
+        ]
+       },
+       {
+        "chu": "Khó khăn lớn nhất hiện nay: {0}",
+        "o": [
+         {
+          "dung": [
+           "vùng biển nhiều nước chồng lấn, dẫn đến tranh chấp"
+          ],
+          "sai": [
+           "Việt Nam chưa có luật nào về biển đảo",
+           "không có cơ sở pháp lí quốc tế nào về biển"
+          ]
+         }
+        ]
+       },
+       {
+        "chu": "Tranh chấp trên Biển Đông cần giải quyết bằng: {0}",
+        "o": [
+         {
+          "dung": [
+           "các biện pháp hoà bình"
+          ],
+          "sai": [
+           "vũ lực",
+           "cách bỏ qua, không cần giải quyết"
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "ma": "CD2.C6",
+     "trang": 170,
+     "nhom": "4. Quá trình xác lập chủ quyền biển đảo trong lịch sử Việt Nam",
+     "dang": "CAU_NHO",
+     "de": "Khai thác tư liệu 1, 2 và thông tin trong mục, hãy trình bày quá trình xác lập chủ quyền biển đảo của Việt Nam trong lịch sử.",
+     "ghep": {
+      "kieu": "BUOC",
+      "sao": 9,
+      "buoc": [
+       "Thời tiền sử: cư dân sống ở hang động ven biển, đánh bắt hải sản",
+       "Thế kỉ VII TCN – thế kỉ X: hoa văn thuyền trên trống đồng Đông Sơn, thương cảng Óc Eo",
+       "Thời Lý – Trần: Vân Đồn trở thành thương cảng quốc tế quan trọng",
+       "Thế kỉ XV: nhà Lê sơ giữ vững chủ quyền cả đất liền, vùng biển, các đảo lớn",
+       "Đầu thế kỉ XVIII: chúa Nguyễn Phúc Chu đánh đuổi quân Anh khỏi đảo Côn Lôn",
+       "Năm 1786: đội Hoàng Sa thời Tây Sơn ra Hoàng Sa thu lượm sản vật",
+       "1802 – 1884: vua Nguyễn khảo sát, vẽ bản đồ, cắm cờ trên quần đảo Hoàng Sa",
+       "1884 – 1945: Pháp đại diện thực thi chủ quyền ở Hoàng Sa, Trường Sa",
+       "Từ 1945 đến nay: Nhà nước Việt Nam kiên quyết đấu tranh thực thi chủ quyền"
+      ],
+      "nhieu": [
+       "Thời Lý – Trần: người Anh đánh chiếm đảo Côn Lôn",
+       "Năm 1786: Pháp kí Hiệp ước Pa-tơ-nốt với triều Tây Sơn"
+      ]
+     }
+    },
+    {
+     "ma": "CD2.C7",
+     "trang": 170,
+     "nhom": "Luyện tập",
+     "dang": "CAU_NHO",
+     "de": "Lập và hoàn thành bảng tổng kết (theo gợi ý dưới đây) về quá trình khai thác và xác lập quyền, chủ quyền biển đảo của Việt Nam trong lịch sử.\nThời gian | Biểu hiện/Bằng chứng | Ý nghĩa\nThời tiền sử | ? | ?\nThế kỉ VII TCN đến thế kỉ X | ? | ?\nThế kỉ X đến thế kỉ XV | ? | ?\nThế kỉ XVI đến cuối thế kỉ XIX | ? | ?",
+     "ghep": {
+      "kieu": "O",
+      "sao": 5,
+      "hoi": "Lập và hoàn thành bảng tổng kết (theo gợi ý dưới đây) về quá trình khai thác và xác lập quyền, chủ quyền biển đảo của Việt Nam trong lịch sử.",
+      "dong": [
+       {
+        "chu": "Thời tiền sử: {0}",
+        "o": [
+         {
+          "dung": [
+           "bộ lạc sống ở hang động ven biển, đánh bắt hải sản"
+          ],
+          "sai": [
+           "hoa văn thuyền trên trống đồng Đông Sơn, thương cảng Óc Eo",
+           "thương cảng Vân Đồn, Hội Triều, Hội Thống, Đại Chiêm",
+           "đội Hoàng Sa, Bắc Hải ra quần đảo Hoàng Sa, Trường Sa"
+          ]
+         }
+        ]
+       },
+       {
+        "chu": "Thế kỉ VII TCN đến thế kỉ X: {0}",
+        "o": [
+         {
+          "dung": [
+           "hoa văn thuyền trên trống đồng Đông Sơn, thương cảng Óc Eo"
+          ],
+          "sai": [
+           "bộ lạc sống ở hang động ven biển, đánh bắt hải sản",
+           "thương cảng Vân Đồn, Hội Triều, Hội Thống, Đại Chiêm",
+           "đội Hoàng Sa, Bắc Hải ra quần đảo Hoàng Sa, Trường Sa"
+          ]
+         }
+        ]
+       },
+       {
+        "chu": "Thế kỉ X đến thế kỉ XV: {0}",
+        "o": [
+         {
+          "dung": [
+           "thương cảng Vân Đồn, Hội Triều, Hội Thống, Đại Chiêm"
+          ],
+          "sai": [
+           "bộ lạc sống ở hang động ven biển, đánh bắt hải sản",
+           "hoa văn thuyền trên trống đồng Đông Sơn, thương cảng Óc Eo",
+           "đội Hoàng Sa, Bắc Hải ra quần đảo Hoàng Sa, Trường Sa"
+          ]
+         }
+        ]
+       },
+       {
+        "chu": "Thế kỉ XVI đến cuối thế kỉ XIX: {0}",
+        "o": [
+         {
+          "dung": [
+           "đội Hoàng Sa, Bắc Hải ra quần đảo Hoàng Sa, Trường Sa"
+          ],
+          "sai": [
+           "bộ lạc sống ở hang động ven biển, đánh bắt hải sản",
+           "hoa văn thuyền trên trống đồng Đông Sơn, thương cảng Óc Eo",
+           "thương cảng Vân Đồn, Hội Triều, Hội Thống, Đại Chiêm"
+          ]
+         }
+        ]
+       },
+       {
+        "chu": "Ý nghĩa chung của các biểu hiện trên: {0}",
+        "o": [
+         {
+          "dung": [
+           "là cơ sở lịch sử vững chắc để bảo vệ chủ quyền biển đảo hiện nay"
+          ],
+          "sai": [
+           "cho thấy người Việt chỉ mới khai thác biển từ thế kỉ XIX",
+           "cho thấy biển đảo không gắn bó với đời sống người Việt"
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "ma": "CD2.C8",
+     "trang": 170,
+     "nhom": "Vận dụng",
+     "dang": "CAU_NHO",
+     "de": "Chọn và hoàn thành một trong hai nhiệm vụ sau:\n1. Đóng vai hướng dẫn viên du lịch, em hãy giới thiệu cho du khách về những giá trị của môi trường, tài nguyên biển đảo và nét chính về quá trình xác lập chủ quyền biển đảo của Việt Nam."
+    },
+    {
+     "ma": "CD2.C9",
+     "trang": 170,
+     "nhom": "Vận dụng",
+     "dang": "CAU_NHO",
+     "de": "Chọn và hoàn thành một trong hai nhiệm vụ sau:\n2. Sưu tầm tư liệu từ sách, báo và internet, em hãy viết một bản tin (khoảng 7 – 10 câu) tuyên truyền về chủ quyền biển đảo của Việt Nam qua tư liệu tìm được."
+    }
+   ]
+  }
+ ]
+}

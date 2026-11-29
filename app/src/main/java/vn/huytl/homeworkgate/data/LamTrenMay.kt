@@ -25,15 +25,20 @@ import vn.huytl.homeworkgate.kho.TraLoi
  */
 object LamTrenMay {
 
-    /** Cac mon co cau lam tren may. Ngu van tu 12/10/2026 (Ba Huy chot), xem [CHI_TREN_MAY]. */
-    val MON = listOf("Toán", "Khoa học tự nhiên", PhanHoc.TIENG_ANH, PhanHoc.NGU_VAN)
+    /**
+     * Cac mon co cau lam tren may. Ngu van tu 12/10/2026, Lich su va Dia li tu 29/11/2026 (Ba Huy
+     * chot ca hai), xem [CHI_TREN_MAY].
+     */
+    val MON = listOf("Toán", "Khoa học tự nhiên", PhanHoc.TIENG_ANH, PhanHoc.NGU_VAN, PhanHoc.LSDL)
 
     /**
-     * Mon chi lam tren may, khong nop anh nua (Ba Huy chot 12/10/2026): man khai bai mo thang
-     * "Làm bài tập trong SGK", khong co dong chup "Bài khác". Cau Van khong co dap an chung (cam
-     * nghi, viet doan, viet bai) khong soan ghep va khong nop qua app.
+     * Mon chi lam tren may, khong nop anh nua (Ba Huy chot 12/10/2026 cho Ngu van, 29/11/2026 cho
+     * Lich su va Dia li): man khai bai mo thang "Làm bài tập trong SGK", khong co dong chup "Bài
+     * khác". Cau khong co dap an chung (cam nghi, viet doan, viet bai, suu tam, ve luoc do) khong
+     * soan ghep, khong hien o man bai SGK ([vn.huytl.homeworkgate.ui.BaiSgkActivity.coHien]) va
+     * khong nop qua app.
      */
-    val CHI_TREN_MAY = setOf(PhanHoc.NGU_VAN)
+    val CHI_TREN_MAY = setOf(PhanHoc.NGU_VAN, PhanHoc.LSDL)
 
     /**
      * Moi bai vua sai dua bay nhieu cau chua lam len dau luot Luyen tap (Ba Huy chot 2/10/2026).

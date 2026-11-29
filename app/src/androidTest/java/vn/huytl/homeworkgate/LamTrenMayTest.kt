@@ -22,6 +22,7 @@ import vn.huytl.homeworkgate.data.Prefs
 import vn.huytl.homeworkgate.data.QuyGio
 import vn.huytl.homeworkgate.data.SoCaiBai
 import vn.huytl.homeworkgate.kho.Ghep
+import vn.huytl.homeworkgate.kho.HocToi
 import vn.huytl.homeworkgate.kho.KhoBai
 import vn.huytl.homeworkgate.kho.NganHang
 import vn.huytl.homeworkgate.kho.PhanHoc
@@ -403,6 +404,45 @@ class LamTrenMayTest {
         assertEquals("on du hai lan thi thoi", null, denHen(t2 + 120 * ngay))
         assertEquals(listOf(10, 30), KhoBai.khoangHen(PhanHoc.NGU_VAN))
         assertEquals(listOf(3, 10, 20, 30), KhoBai.khoangHen(PhanHoc.TOAN))
+    }
+
+    // ------------------------------------------------------------------ Lich su va Dia li
+
+    /**
+     * Ba Huy chot 29/11/2026: Lich su va Dia li lam tren may, hai phan nhu Toan. Sach danh so bai
+     * lai tu dau o phan Dia li, nen Bai 1 Dia li la so 101 trong tap bai da hoc.
+     */
+    @Test
+    fun mon_su_dia_hai_phan_so_bai_dia_li_cong_100() {
+        assertTrue(PhanHoc.LSDL in LamTrenMay.MON)
+        assertTrue(PhanHoc.LSDL in LamTrenMay.CHI_TREN_MAY)
+        val su = kho.cauTheoId("lsdl8ls:B1.C1")!!
+        val dia = kho.cauTheoId("lsdl8dl:B1.C1")!!
+        assertEquals(1, PhanHoc.soBaiCua(su))
+        assertEquals(101, PhanHoc.soBaiCua(dia))
+        assertEquals("lsdl8ls", PhanHoc.phanCuaCau(su)?.ma)
+        assertEquals("lsdl8dl", PhanHoc.phanCuaCau(dia)?.ma)
+        assertEquals("chu de chung khong co so bai", null, PhanHoc.soBaiCua(kho.cauTheoId("lsdl8cd:CD1.C1")!!))
+        assertEquals(setOf("lsdl8ls", "lsdl8dl"), LamTrenMay.demTheoPhan(context, PhanHoc.LSDL).keys)
+
+        // Hop chon bai: Bai 1 Dia li mang so 101, ten nhom ghi ten phan.
+        val nhom = PhanHoc.cacNhom(context, PhanHoc.LSDL)
+        assertTrue(nhom.first().ten.startsWith("Lịch sử: Chương 1."))
+        assertTrue(nhom.any { n -> n.ten.startsWith("Địa lí: ") && n.cacBai.any { it.first == 101 } })
+
+        // Nut Bai da hoc ghi so in trong sach, khong ghi so 106.
+        assertEquals("Sử: Bài 1–3 / Địa: Bài 6, 8", HocToi.moTa(PhanHoc.LSDL, setOf(1, 2, 3, 106, 108)))
+        assertEquals("Địa: Bài 1", HocToi.moTa(PhanHoc.LSDL, setOf(101)))
+
+        // Chi danh dau Bai 1 Dia li: Luyen tap chi ra cau Bai 1 Dia li, phan Lich su rong.
+        MocThu.dat(context, PhanHoc.LSDL, setOf(101))
+        val cac = LamTrenMay.cauLamThem(context, PhanHoc.LSDL)
+        assertTrue("Bai 1 Dia li da co cau lam tren may", cac.isNotEmpty())
+        assertTrue(cac.all { it.cau.nguon == "lsdl8dl" && it.cau.ma.startsWith("B1.") })
+        val phanSu = PhanHoc.theoMa("lsdl8ls")!!
+        assertTrue(LamTrenMay.cauLamThem(context, PhanHoc.LSDL, phan = phanSu).isEmpty())
+        MocThu.dat(context, PhanHoc.LSDL, emptySet())
+        assertTrue(LamTrenMay.cauLamThem(context, PhanHoc.LSDL).isEmpty())
     }
 
     // ------------------------------------------------------------------ phut va quy

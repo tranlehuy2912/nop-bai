@@ -95,10 +95,19 @@ object HocToi {
         ed.commit()
     }
 
-    /** "Bài 1–9, 12", "Unit 1–3", hay "chưa học bài nào". */
+    /**
+     * "Bài 1–9, 12", "Unit 1–3", hay "chưa học bài nào". Lich su va Dia li ghi tung phan theo so
+     * in trong sach, "Sử: Bài 1–3 / Địa: Bài 6, 8": trong tap, Bai 6 Dia li la so 106
+     * ([PhanHoc.congSoBai]), in thang ra thi con doc thay "Bài 106" (thay ngay 29/11/2026).
+     */
     fun moTa(mon: String, cac: Set<Int>): String = when {
         cac.isEmpty() -> if (mon == PhanHoc.TIENG_ANH) "chưa học Unit nào" else "chưa học bài nào"
         mon == PhanHoc.TIENG_ANH -> "Unit " + PhanHoc.gon(cac)
+        mon == PhanHoc.LSDL -> PhanHoc.cuaMon(mon).mapNotNull { p ->
+            val cong = p.sgk.firstOrNull()?.let { PhanHoc.congSoBai(it) } ?: 0
+            cac.filter { p.chua(it) }.map { it - cong }.takeIf { it.isNotEmpty() }
+                ?.let { "${p.tenNgan}: Bài ${PhanHoc.gon(it)}" }
+        }.joinToString(" / ")
         else -> "Bài " + PhanHoc.gon(cac)
     }
 
@@ -150,6 +159,7 @@ object HocToi {
         PhanHoc.KHTN -> "khtn"
         PhanHoc.TIENG_ANH -> "anh"
         PhanHoc.NGU_VAN -> "van"
+        PhanHoc.LSDL -> "lsdl"
         else -> null
     }
 

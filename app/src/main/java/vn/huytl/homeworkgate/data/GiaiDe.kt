@@ -149,8 +149,15 @@ object GiaiDe {
     /** Ba mon co sach bai tap lam tren may. */
     val MON = listOf(LichKiemTra.TOAN, LichKiemTra.KHTN, PhanHoc.TIENG_ANH)
 
-    /** Ten mon cho dong chu ngan: "Toán", "KHTN", "Tiếng Anh". */
-    fun tenMon(mon: String): String = if (mon == LichKiemTra.KHTN) "KHTN" else mon
+    /**
+     * Ten mon cho dong chu ngan: "Toán", "KHTN", "Tiếng Anh", "Sử - Địa". Ten day du "Lịch sử - Địa
+     * lý" khong vua nut mon o trang Luyen tap khi tablet dung doc (nam nut chia nhau 900dp).
+     */
+    fun tenMon(mon: String): String = when (mon) {
+        LichKiemTra.KHTN -> "KHTN"
+        PhanHoc.LSDL -> "Sử - Địa"
+        else -> mon
+    }
 
     /** Moc thu Bay cua tuan chua [bayGio]: thu Bay gan nhat da qua [GIO_MO_DE_TUAN] gio. */
     fun mocTuan(bayGio: Long): LocalDateTime {
