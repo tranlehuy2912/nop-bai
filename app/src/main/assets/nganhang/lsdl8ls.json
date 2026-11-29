@@ -2,7 +2,7 @@
  "nguon": "lsdl8ls",
  "mon": "Lịch sử - Địa lý",
  "ten": "SGK Lịch sử và Địa lí 8 phần Lịch sử",
- "ban": 1,
+ "ban": 2,
  "doan_van": {},
  "cac_bai": [
   {
@@ -2376,7 +2376,7 @@
      "trang": 23,
      "nhom": "Mở đầu",
      "dang": "CAU_NHO",
-     "de": "Di tích thành nhà Mạc (Cao Bằng, Lạng Sơn), Luỹ Thầy (Quảng Bình),... gợi cho em nhớ đến những cuộc xung đột nào trong các thế kỉ XVI – XVII? Những cuộc xung đột đó đã để lại hệ quả như thế nào đối với lịch sử dân tộc?",
+     "de": "Di tích thành nhà Mạc (Cao Bằng, Lạng Sơn), Luỹ Thầy (Quảng Trị),... gợi cho em nhớ đến những cuộc xung đột nào trong các thế kỉ XVI – XVII? Những cuộc xung đột đó đã để lại hệ quả như thế nào đối với lịch sử dân tộc?",
      "ghep": {
       "kieu": "O",
       "sao": 3,
@@ -2519,13 +2519,56 @@
      "trang": 25,
      "nhom": "2. Xung đột Nam – Bắc triều",
      "dang": "CAU_NHO",
-     "de": "2. Hãy tóm tắt nét chính về hệ quả của cuộc xung đột Nam – Bắc triều.",
+     "de": "2. Hãy nêu nét chính về diễn biến, hệ quả của cuộc xung đột Nam – Bắc triều.",
      "ghep": {
       "kieu": "O",
-      "sao": 7,
+      "sao": 9,
       "dong": [
        {
-        "chu": "Đất nước bị chia cắt trong thời gian dài: {0}",
+        "chu": "Diễn biến:\nXung đột Nam – Bắc triều bùng nổ năm {0}.",
+        "o": [
+         {
+          "dung": [
+           "1533"
+          ],
+          "sai": [
+           "1527",
+           "1545",
+           "1627"
+          ]
+         }
+        ]
+       },
+       {
+        "chu": "Từ năm 1533 đến năm 1570: {0}",
+        "o": [
+         {
+          "dung": [
+           "hai bên ở thế cầm cự, Nam triều lấy Thanh – Nghệ làm căn cứ"
+          ],
+          "sai": [
+           "Nam triều tổng phản công, chiếm được Thăng Long",
+           "hai bên lấy sông Gianh làm ranh giới chia đôi đất nước"
+          ]
+         }
+        ]
+       },
+       {
+        "chu": "Năm 1592: {0}",
+        "o": [
+         {
+          "dung": [
+           "Nam triều chiếm Thăng Long, nhà Mạc chạy lên Cao Bằng"
+          ],
+          "sai": [
+           "Mạc Đăng Dung ép vua Lê nhường ngôi, lập ra triều Mạc",
+           "Nguyễn Kim lập lại triều Lê ở vùng Thanh Hoá"
+          ]
+         }
+        ]
+       },
+       {
+        "chu": "Hệ quả:\nĐất nước bị chia cắt trong thời gian dài: {0}",
         "o": [
          {
           "dung": [
@@ -2539,21 +2582,7 @@
         ]
        },
        {
-        "chu": "Vùng Thanh – Nghệ và đồng bằng Bắc Bộ đều là chiến trường: {0}",
-        "o": [
-         {
-          "dung": [
-           "là hệ quả"
-          ],
-          "sai": [
-           "không phải"
-          ],
-          "hai": true
-         }
-        ]
-       },
-       {
-        "chu": "Sản xuất nông nghiệp, thủ công nghiệp bị đình trệ: {0}",
+        "chu": "Làng mạc bị tàn phá, nông nghiệp, thủ công nghiệp bị đình trệ: {0}",
         "o": [
          {
           "dung": [
@@ -2627,7 +2656,7 @@
     },
     {
      "ma": "B5.C5",
-     "trang": 26,
+     "trang": 27,
      "nhom": "3. Xung đột Trịnh – Nguyễn",
      "dang": "CAU_NHO",
      "de": "1. Khai thác tư liệu 2 và thông tin trong mục, hãy giải thích nguyên nhân dẫn đến cuộc xung đột Trịnh – Nguyễn.",
@@ -2712,16 +2741,59 @@
     },
     {
      "ma": "B5.C6",
-     "trang": 26,
+     "trang": 27,
      "nhom": "3. Xung đột Trịnh – Nguyễn",
      "dang": "CAU_NHO",
-     "de": "2. Hãy nêu hệ quả của cuộc xung đột Trịnh – Nguyễn.",
+     "de": "2. Hãy nêu nét chính về diễn biến, hệ quả của cuộc xung đột Trịnh – Nguyễn.",
      "ghep": {
       "kieu": "O",
-      "sao": 7,
+      "sao": 10,
       "dong": [
        {
-        "chu": "Bảy lần giao chiến, vùng Quảng Bình, Hà Tĩnh thành chiến trường ác liệt: {0}",
+        "chu": "Diễn biến:\nTừ năm 1627 đến năm 1672, hai bên giao chiến lớn {0} lần.",
+        "o": [
+         {
+          "dung": [
+           "bảy"
+          ],
+          "sai": [
+           "ba",
+           "năm",
+           "mười"
+          ]
+         }
+        ]
+       },
+       {
+        "chu": "Trong các lần giao chiến: {0}",
+        "o": [
+         {
+          "dung": [
+           "không bên nào giành được thắng lợi quyết định"
+          ],
+          "sai": [
+           "quân Trịnh vượt sông Gianh, tiêu diệt được chúa Nguyễn",
+           "quân Nguyễn tiến ra Bắc, chiếm được Thăng Long"
+          ]
+         }
+        ]
+       },
+       {
+        "chu": "Năm 1672, hai bên: {0}",
+        "o": [
+         {
+          "dung": [
+           "lấy sông Gianh làm giới tuyến, thôi giao chiến lớn"
+          ],
+          "sai": [
+           "Nam triều chiếm Thăng Long, nhà Mạc chạy lên Cao Bằng",
+           "Trịnh Kiểm nắm toàn bộ binh quyền của Nguyễn Kim"
+          ]
+         }
+        ]
+       },
+       {
+        "chu": "Hệ quả:\nĐất nước bị chia cắt thành Đàng Ngoài và Đàng Trong: {0}",
         "o": [
          {
           "dung": [
@@ -2735,7 +2807,7 @@
         ]
        },
        {
-        "chu": "Lấy sông Gianh làm ranh giới, chia ra Đàng Ngoài và Đàng Trong: {0}",
+        "chu": "Ở Đàng Ngoài, vua Lê chỉ còn danh nghĩa, họ Trịnh nắm thực quyền: {0}",
         "o": [
          {
           "dung": [
@@ -2749,7 +2821,7 @@
         ]
        },
        {
-        "chu": "Ở Đàng Ngoài hình thành cục diện “vua Lê – chúa Trịnh”: {0}",
+        "chu": "Sức người, sức của suy kiệt, đồng ruộng, xóm làng bị tàn phá: {0}",
         "o": [
          {
           "dung": [
@@ -2763,7 +2835,7 @@
         ]
        },
        {
-        "chu": "Sức người, sức của suy kiệt, đất nước chậm phát triển: {0}",
+        "chu": "Chúa Nguyễn từng bước mở rộng lãnh thổ về phía Nam: {0}",
         "o": [
          {
           "dung": [
@@ -2823,7 +2895,7 @@
     },
     {
      "ma": "B5.C7",
-     "trang": 26,
+     "trang": 27,
      "nhom": "Luyện tập",
      "dang": "CAU_NHO",
      "de": "Hãy lập và hoàn thành bảng hệ thống (theo gợi ý dưới đây) về các cuộc xung đột Nam – Bắc triều và Trịnh – Nguyễn.",
@@ -2832,7 +2904,7 @@
       "sao": 8,
       "dong": [
        {
-        "chu": "Xung đột Nam – Bắc triều\nNgười đứng đầu hai bên: {0}\nNguyên nhân: {1}\nThời gian: {2}\nHệ quả: {3}",
+        "chu": "Xung đột Nam – Bắc triều\nNgười đứng đầu hai bên: {0}\nNguyên nhân: {1}\nDiễn biến chính: {2}\nHệ quả: {3}",
         "o": [
          {
           "dung": [
@@ -2854,26 +2926,26 @@
          },
          {
           "dung": [
-           "1533 – 1592"
+           "từ 1533 giao tranh nhiều năm, năm 1592 Nam triều chiếm Thăng Long"
           ],
           "sai": [
-           "1627 – 1672",
-           "1771 – 1789"
+           "từ 1627 bảy lần giao chiến, năm 1672 lấy sông Gianh làm giới tuyến",
+           "năm 1527, Mạc Đăng Dung ép vua Lê nhường ngôi"
           ]
          },
          {
           "dung": [
-           "đất nước chia cắt, Thanh – Nghệ và Bắc Bộ thành chiến trường"
+           "đất nước chia cắt, làng mạc bị tàn phá, nhân dân khốn cùng"
           ],
           "sai": [
-           "lấy sông Gianh làm ranh giới, chia ra hai Đàng",
+           "chia đất nước thành Đàng Ngoài và Đàng Trong",
            "đất nước thống nhất, kinh tế phát triển mạnh"
           ]
          }
         ]
        },
        {
-        "chu": "Xung đột Trịnh – Nguyễn\nNgười đứng đầu hai bên: {0}\nNguyên nhân: {1}\nThời gian: {2}\nHệ quả: {3}",
+        "chu": "Xung đột Trịnh – Nguyễn\nNgười đứng đầu hai bên: {0}\nNguyên nhân: {1}\nDiễn biến chính: {2}\nHệ quả: {3}",
         "o": [
          {
           "dung": [
@@ -2895,16 +2967,16 @@
          },
          {
           "dung": [
-           "1627 – 1672"
+           "từ 1627 bảy lần giao chiến, năm 1672 lấy sông Gianh làm giới tuyến"
           ],
           "sai": [
-           "1533 – 1592",
-           "1558 – 1611"
+           "từ 1533 giao tranh nhiều năm, năm 1592 Nam triều chiếm Thăng Long",
+           "năm 1545, Trịnh Kiểm nắm toàn bộ binh quyền"
           ]
          },
          {
           "dung": [
-           "lấy sông Gianh làm ranh giới, chia ra hai Đàng"
+           "chia đất nước thành Đàng Ngoài và Đàng Trong"
           ],
           "sai": [
            "nhà Mạc mất Thăng Long, phải chạy lên Cao Bằng",
@@ -2918,7 +2990,7 @@
     },
     {
      "ma": "B5.C8",
-     "trang": 26,
+     "trang": 27,
      "nhom": "Vận dụng",
      "dang": "CAU_NHO",
      "de": "1. Giả sử là một người dân sống ở thế kỉ XVI – XVII, em hãy đưa ra ít nhất một lí do phản đối các cuộc xung đột Nam – Bắc triều và Trịnh – Nguyễn.",
@@ -3015,10 +3087,10 @@
     },
     {
      "ma": "B5.C9",
-     "trang": 26,
+     "trang": 27,
      "nhom": "Vận dụng",
      "dang": "CAU_NHO",
-     "de": "2. Tìm hiểu thông tin từ sách, báo, internet về di tích Luỹ Thầy và sông Gianh (Quảng Bình), hãy viết đoạn văn ngắn (khoảng 7 – 10 dòng) về cuộc xung đột Trịnh – Nguyễn."
+     "de": "2. Tìm hiểu thông tin từ sách, báo, internet về di tích Luỹ Thầy và sông Gianh (Quảng Trị), hãy viết đoạn văn ngắn (khoảng 7 – 10 dòng) về cuộc xung đột Trịnh – Nguyễn."
     }
    ]
   },
@@ -3028,13 +3100,13 @@
    "cac_cau": [
     {
      "ma": "B6.C1",
-     "trang": 27,
+     "trang": 28,
      "nhom": "Mở đầu",
      "dang": "CAU_NHO",
-     "de": "Đánh giá về chúa Nguyễn Hoàng – người có công rất lớn trong quá trình khai phá, mở mang vùng đất Đàng Trong từ nửa cuối thế kỉ XVI, sử triều Nguyễn có chép: “Chúa vỗ về quân dân, thu dùng hào kiệt… được dân mến phục… Nghiệp đế dựng lên từ đấy” (Quốc sử quán triều Nguyễn, Đại Nam thực lục, Tập I, NXB Giáo dục, 2002, tr. 28). Hãy chia sẻ những hiểu biết của em về chúa Nguyễn Hoàng và công cuộc khai phá vùng đất Đàng Trong cũng như quá trình thực thi chủ quyền biển đảo của các chúa Nguyễn.",
+     "de": "Đánh giá về chúa Nguyễn Hoàng – người có công rất lớn trong quá trình khai phá, mở mang vùng đất Đàng Trong từ nửa cuối thế kỉ XVI, sử Triều Nguyễn có chép: “Chúa vỗ về quân dân, thu dùng hào kiệt… được dân mến phục… Nghiệp đế dựng lên, thực là xây nền từ đấy” (Quốc sử quán Triều Nguyễn, Đại Nam thực lục, Tập một, NXB Giáo dục, 2002, tr. 28). Hãy chia sẻ những hiểu biết của em về chúa Nguyễn Hoàng và công cuộc khai phá vùng đất phía Nam từ thế kỉ XVI đến thế kỉ XVIII.",
      "ghep": {
       "kieu": "O",
-      "sao": 3,
+      "sao": 2,
       "dong": [
        {
         "chu": "Nguyễn Hoàng là: {0}",
@@ -3063,9 +3135,51 @@
           ]
          }
         ]
+       }
+      ]
+     }
+    },
+    {
+     "ma": "B6.C2",
+     "trang": 30,
+     "nhom": "1. Khái quát về quá trình khai phá vùng đất phía Nam của Đại Việt từ thế kỉ XVI đến thế kỉ XVIII",
+     "dang": "CAU_NHO",
+     "de": "Khai thác sơ đồ hình 6.2 và thông tin trong mục, hãy trình bày khái quát công cuộc khai phá vùng đất phía Nam từ thế kỉ XVI đến thế kỉ XVIII.",
+     "ghep": {
+      "kieu": "O",
+      "sao": 3,
+      "dong": [
+       {
+        "chu": "Công cuộc khai phá vùng đất phía Nam do {0} tiến hành.",
+        "o": [
+         {
+          "dung": [
+           "các chúa Nguyễn"
+          ],
+          "sai": [
+           "các chúa Trịnh",
+           "nhà Mạc",
+           "vua Lê ở Thăng Long"
+          ]
+         }
+        ]
        },
        {
-        "chu": "Các chúa Nguyễn thực thi chủ quyền biển đảo thông qua: {0}",
+        "chu": "Các vùng đất mới lần lượt được lập theo thứ tự: {0}",
+        "o": [
+         {
+          "dung": [
+           "phủ Phú Yên, dinh Thái Khang, phủ Gia Định"
+          ],
+          "sai": [
+           "phủ Gia Định, dinh Thái Khang, phủ Phú Yên",
+           "dinh Thái Khang, phủ Gia Định, phủ Phú Yên"
+          ]
+         }
+        ]
+       },
+       {
+        "chu": "Cùng với khai phá đất liền, chủ quyền ở Hoàng Sa, Trường Sa được thực thi thông qua: {0}",
         "o": [
          {
           "dung": [
@@ -3082,35 +3196,21 @@
      }
     },
     {
-     "ma": "B6.C2",
-     "trang": 28,
-     "nhom": "1. Công cuộc khai phá vùng đất phía Nam trong các thế kỉ XVI – XVIII",
+     "ma": "B6.C3",
+     "trang": 30,
+     "nhom": "2. Kết quả, ý nghĩa của công cuộc khai phá vùng đất phía Nam từ thế kỉ XVI đến thế kỉ XVIII",
      "dang": "CAU_NHO",
-     "de": "Khai thác sơ đồ hình 6.2 và thông tin trong mục, hãy trình bày khái quát công cuộc khai phá vùng đất phía Nam trong các thế kỉ XVI – XVIII.",
+     "de": "Khai thác thông tin trong mục, hãy trình bày kết quả, ý nghĩa của công cuộc khai phá vùng đất phía Nam của Đại Việt từ thế kỉ XVI đến thế kỉ XVIII.",
      "ghep": {
       "kieu": "O",
-      "sao": 3,
+      "sao": 7,
       "dong": [
        {
-        "chu": "Các vùng đất mới lần lượt được lập theo thứ tự: {0}",
+        "chu": "Kết quả: đến cuối thế kỉ XVIII, chúa Nguyễn làm chủ vùng đất {0}",
         "o": [
          {
           "dung": [
-           "phủ Phú Yên, dinh Thái Khang, phủ Gia Định"
-          ],
-          "sai": [
-           "phủ Gia Định, dinh Thái Khang, phủ Phú Yên",
-           "dinh Thái Khang, phủ Gia Định, phủ Phú Yên"
-          ]
-         }
-        ]
-       },
-       {
-        "chu": "Đến cuối thế kỉ XVIII, chúa Nguyễn làm chủ vùng đất: {0}",
-        "o": [
-         {
-          "dung": [
-           "từ nam dãy Hoành Sơn đến mũi Cà Mau, gồm cả các đảo"
+           "từ nam dải Hoành Sơn đến mũi Cà Mau, gồm cả các đảo"
           ],
           "sai": [
            "từ sông Gianh trở ra Bắc đến biên giới phía bắc",
@@ -3120,99 +3220,86 @@
         ]
        },
        {
-        "chu": "Cách quản lí vùng đất mới: {0}",
+        "chu": "Ý nghĩa:\nVùng đất phía Nam dần thành lãnh thổ không thể tách rời của Đại Việt: {0}",
         "o": [
          {
           "dung": [
-           "lập đơn vị hành chính, bộ máy cai trị, sổ sách, đặt thuế"
+           "là ý nghĩa"
           ],
           "sai": [
-           "để các làng tự quản, chúa Nguyễn không thu thuế",
-           "giao cho vua Lê ở Thăng Long cử quan vào cai trị"
-          ]
-         }
-        ]
-       }
-      ]
-     }
-    },
-    {
-     "ma": "B6.C3",
-     "trang": 29,
-     "nhom": "2. Quá trình thực thi chủ quyền đối với quần đảo Hoàng Sa và quần đảo Trường Sa của các chúa Nguyễn",
-     "dang": "CAU_NHO",
-     "de": "Khai thác tư liệu 1, 2 và thông tin trong mục, hãy mô tả quá trình thực thi chủ quyền đối với quần đảo Hoàng Sa và quần đảo Trường Sa của người Việt Nam trong các thế kỉ XVII – XVIII. Những việc làm đó có ý nghĩa như thế nào?",
-     "ghep": {
-      "kieu": "O",
-      "sao": 5,
-      "dong": [
-       {
-        "chu": "Đội Hoàng Sa và đội Bắc Hải là: {0}",
-        "o": [
-         {
-          "dung": [
-           "tổ chức dân binh, vừa khai thác biển vừa quản lí biển, đảo"
+           "không phải"
           ],
-          "sai": [
-           "quân chính quy, chỉ làm nhiệm vụ đánh giặc trên biển",
-           "đoàn thương nhân, chỉ đi buôn bán với nước ngoài"
-          ]
+          "hai": true
          }
         ]
        },
        {
-        "chu": "Nhiệm vụ: {0}",
+        "chu": "Khẳng định chủ quyền từ rất sớm, liên tục ở Hoàng Sa, Trường Sa: {0}",
         "o": [
          {
           "dung": [
-           "thu lượm hàng hoá tàu đắm, hải sản quý, xác lập chủ quyền"
+           "là ý nghĩa"
           ],
           "sai": [
-           "thu thuế các thuyền buôn nước ngoài ở cảng Hội An",
-           "đưa dân ra hai quần đảo khai hoang, trồng lúa"
-          ]
+           "không phải"
+          ],
+          "hai": true
          }
         ]
        },
        {
-        "chu": "Hoạt động được thực hiện: {0}",
+        "chu": "Các cộng đồng cư dân chung sống hoà hợp, phát triển văn hoá dân tộc: {0}",
         "o": [
          {
           "dung": [
-           "có tổ chức, hệ thống và liên tục"
+           "là ý nghĩa"
           ],
           "sai": [
-           "tự phát, chỉ vài chuyến rồi thôi",
-           "chỉ khi có lệnh của vua Lê ở Thăng Long"
-          ]
+           "không phải"
+          ],
+          "hai": true
          }
         ]
        },
        {
-        "chu": "Thời Tây Sơn (cuối thế kỉ XVIII), hai đội này: {0}",
+        "chu": "Chấm dứt cuộc xung đột giữa họ Trịnh và họ Nguyễn: {0}",
         "o": [
          {
           "dung": [
-           "tiếp tục duy trì hoạt động"
+           "không phải"
           ],
           "sai": [
-           "bị giải tán hoàn toàn",
-           "chỉ còn hoạt động trên đất liền"
-          ]
+           "là ý nghĩa"
+          ],
+          "hai": true
          }
         ]
        },
        {
-        "chu": "Ý nghĩa: {0}",
+        "chu": "Xoá bỏ tình trạng chia cắt Đàng Trong – Đàng Ngoài: {0}",
         "o": [
          {
           "dung": [
-           "khẳng định chủ quyền của người Việt với hai quần đảo từ rất sớm"
+           "không phải"
           ],
           "sai": [
-           "mở đầu việc buôn bán của Đại Việt với các nước phương Tây",
-           "chấm dứt cuộc xung đột kéo dài giữa họ Trịnh và họ Nguyễn"
-          ]
+           "là ý nghĩa"
+          ],
+          "hai": true
+         }
+        ]
+       },
+       {
+        "chu": "Mở đầu việc buôn bán của Đại Việt với thương nhân phương Tây: {0}",
+        "o": [
+         {
+          "dung": [
+           "không phải"
+          ],
+          "sai": [
+           "là ý nghĩa"
+          ],
+          "hai": true
          }
         ]
        }
@@ -3221,10 +3308,10 @@
     },
     {
      "ma": "B6.C4",
-     "trang": 29,
+     "trang": 30,
      "nhom": "Luyện tập",
      "dang": "CAU_NHO",
-     "de": "Hãy lập bảng tóm tắt về công cuộc khai phá vùng đất phía Nam trong các thế kỉ XVI – XVIII theo các tiêu chí: thời gian, sự kiện chính.",
+     "de": "Hãy lập bảng tóm tắt về công cuộc khai phá vùng đất phía Nam từ thế kỉ XVI đến thế kỉ XVIII theo các tiêu chí: thời gian, sự kiện chính.",
      "ghep": {
       "kieu": "O",
       "sao": 5,
@@ -3304,45 +3391,45 @@
     },
     {
      "ma": "B6.C5",
-     "trang": 29,
+     "trang": 30,
      "nhom": "Vận dụng",
      "dang": "CAU_NHO",
-     "de": "1. Sưu tầm tư liệu từ sách, báo, internet, hãy giới thiệu về công cuộc khai phá vùng đất phía Nam và thực thi chủ quyền đối với quần đảo Hoàng Sa, quần đảo Trường Sa trong các thế kỉ XVI – XVIII."
+     "de": "1. Sưu tầm tư liệu từ sách, báo, internet, hãy giới thiệu về công cuộc khai phá vùng đất phía Nam từ thế kỉ XVI đến thế kỉ XVIII."
     },
     {
      "ma": "B6.C6",
-     "trang": 29,
+     "trang": 30,
      "nhom": "Vận dụng",
      "dang": "CAU_NHO",
-     "de": "2. Tìm hiểu thông tin trên internet, em hãy giới thiệu về nguồn gốc của Lễ Khao lề thế lính trên đảo Lý Sơn. Theo em, việc duy trì tổ chức Lễ Khao lề thế lính trên đảo Lý Sơn ngày nay có ý nghĩa gì?",
+     "de": "2. Tìm thông tin qua sách, báo, internet và cho biết vì sao Thành phố Hồ Chí Minh thường tổ chức lễ dâng hương, dâng hoa tại đền thờ Lễ thành hầu Nguyễn Hữu Cảnh tại Công viên Lịch sử – Văn hoá dân tộc. Việc làm này có ý nghĩa như thế nào?",
      "ghep": {
       "kieu": "O",
       "sao": 2,
       "dong": [
        {
-        "chu": "Nguồn gốc: {0}",
+        "chu": "Vì Nguyễn Hữu Cảnh: {0}",
         "o": [
          {
           "dung": [
-           "lễ cúng tế cho người lính đội Hoàng Sa trước khi ra đảo"
+           "có công lập chính quyền ở Nam Bộ, đặt nền móng cho Sài Gòn – Gia Định"
           ],
           "sai": [
-           "lễ mừng chúa Nguyễn lập được phủ Gia Định",
-           "lễ cầu được mùa lúa của nông dân đồng bằng"
+           "mở đầu việc khai phá Đàng Trong, vào trấn thủ Thuận Hoá năm 1558",
+           "chỉ huy trận Rạch Gầm – Xoài Mút, đánh tan quân Xiêm xâm lược"
           ]
          }
         ]
        },
        {
-        "chu": "Ý nghĩa của việc duy trì lễ ngày nay: {0}",
+        "chu": "Ý nghĩa của việc làm này: {0}",
         "o": [
          {
           "dung": [
-           "tri ân người lính Hoàng Sa, nhắc nhớ chủ quyền biển đảo"
+           "tri ân công lao, thể hiện đạo lí uống nước nhớ nguồn"
           ],
           "sai": [
            "cầu cho việc buôn bán với nước ngoài phát đạt",
-           "kỉ niệm ngày Nguyễn Hoàng vào trấn thủ Thuận Hoá"
+           "cầu mưa thuận gió hoà, mùa màng bội thu"
           ]
          }
         ]
@@ -3358,10 +3445,10 @@
    "cac_cau": [
     {
      "ma": "B7.C1",
-     "trang": 30,
+     "trang": 31,
      "nhom": "Mở đầu",
      "dang": "CAU_NHO",
-     "de": "Vào thế kỉ XVIII, nhiều cuộc khởi nghĩa nông dân ở Đàng Ngoài đã diễn ra, tiêu biểu là các cuộc khởi nghĩa do Nguyễn Danh Phương, Nguyễn Hữu Cầu và Hoàng Công Chất,... lãnh đạo. Theo em, các cuộc khởi nghĩa đó đã có tác động như thế nào đến tình hình Đại Việt?",
+     "de": "Vào thế kỉ XVIII, nhiều cuộc khởi nghĩa nông dân ở Đàng Ngoài đã diễn ra, tiêu biểu là các cuộc khởi nghĩa do Nguyễn Danh Phương, Nguyễn Hữu Cầu và Hoàng Công Chất,... lãnh đạo. Theo em, các cuộc khởi nghĩa đó đã có tác động như thế nào đến tình hình Đại Việt đương thời?",
      "ghep": {
       "kieu": "CHON",
       "sao": 1,
@@ -3376,7 +3463,7 @@
     },
     {
      "ma": "B7.C2",
-     "trang": 31,
+     "trang": 32,
      "nhom": "1. Bối cảnh lịch sử",
      "dang": "CAU_NHO",
      "de": "Khai thác tư liệu 1, 2 và thông tin trong mục, hãy nêu một số nét chính về bối cảnh lịch sử dẫn đến phong trào nông dân Đàng Ngoài.",
@@ -3501,7 +3588,7 @@
     },
     {
      "ma": "B7.C3",
-     "trang": 33,
+     "trang": 34,
      "nhom": "2. Một số cuộc khởi nghĩa lớn của phong trào nông dân Đàng Ngoài",
      "dang": "CAU_NHO",
      "de": "Khai thác lược đồ hình 7.1 và thông tin trong mục, hãy cho biết thời gian bùng nổ, diễn biến chính của một số cuộc khởi nghĩa tiêu biểu trong phong trào nông dân Đàng Ngoài thế kỉ XVIII.",
@@ -3600,7 +3687,7 @@
     },
     {
      "ma": "B7.C4",
-     "trang": 33,
+     "trang": 34,
      "nhom": "3. Kết quả, ý nghĩa lịch sử và tác động của phong trào nông dân ở Đàng Ngoài thế kỉ XVIII",
      "dang": "CAU_NHO",
      "de": "Hãy cho biết kết quả, ý nghĩa và tác động của phong trào nông dân Đàng Ngoài đối với xã hội Đại Việt thế kỉ XVIII.",
@@ -3669,7 +3756,7 @@
     },
     {
      "ma": "B7.C5",
-     "trang": 33,
+     "trang": 34,
      "nhom": "Luyện tập",
      "dang": "CAU_NHO",
      "de": "Lập sơ đồ tư duy về một số cuộc khởi nghĩa lớn trong phong trào nông dân Đàng Ngoài thế kỉ XVIII.",
@@ -3790,7 +3877,7 @@
     },
     {
      "ma": "B7.C6",
-     "trang": 33,
+     "trang": 34,
      "nhom": "Vận dụng",
      "dang": "CAU_NHO",
      "de": "Tìm hiểu thông tin từ sách, báo và internet, hãy viết đoạn văn (khoảng 5 – 7 dòng) giới thiệu về một di tích hoặc lễ hội còn tồn tại đến ngày nay gắn với tên tuổi một thủ lĩnh của cuộc khởi nghĩa nông dân ở Đàng Ngoài thế kỉ XVIII."
@@ -3803,10 +3890,10 @@
    "cac_cau": [
     {
      "ma": "B8.C1",
-     "trang": 34,
+     "trang": 35,
      "nhom": "Mở đầu",
      "dang": "CAU_NHO",
-     "de": "Bảo tàng Quang Trung ở huyện Tây Sơn, tỉnh Bình Định hiện đang lưu trữ nhiều tư liệu, hiện vật xuyên suốt các thời kì phát triển của phong trào Tây Sơn và Hoàng đế Quang Trung. Em biết phong trào Tây Sơn, Hoàng đế Quang Trung đã có những đóng góp gì đối với lịch sử dân tộc? Việc xây dựng Bảo tàng Quang Trung phản ánh điều gì?",
+     "de": "Bảo tàng Quang Trung (tỉnh Gia Lai) hiện đang lưu trữ nhiều tư liệu, hiện vật xuyên suốt các thời kì phát triển của phong trào Tây Sơn và Hoàng đế Quang Trung. Em biết phong trào Tây Sơn, Hoàng đế Quang Trung đã có những đóng góp gì đối với lịch sử dân tộc? Việc xây dựng Bảo tàng Quang Trung phản ánh điều gì?",
      "ghep": {
       "kieu": "O",
       "sao": 2,
@@ -3844,7 +3931,7 @@
     },
     {
      "ma": "B8.C2",
-     "trang": 35,
+     "trang": 36,
      "nhom": "1. Khởi nghĩa Tây Sơn bùng nổ",
      "dang": "CAU_NHO",
      "de": "Khai thác tư liệu 1 và thông tin trong mục, hãy trình bày nguyên nhân bùng nổ khởi nghĩa Tây Sơn.",
@@ -3955,7 +4042,7 @@
     },
     {
      "ma": "B8.C3",
-     "trang": 36,
+     "trang": 37,
      "nhom": "2. Những thắng lợi tiêu biểu của phong trào Tây Sơn – a) Lật đổ chính quyền chúa Nguyễn ở Đàng Trong",
      "dang": "CAU_NHO",
      "de": "Hãy mô tả thắng lợi đầu tiên của nghĩa quân Tây Sơn.",
@@ -3963,7 +4050,7 @@
       "kieu": "BUOC",
       "sao": 5,
       "buoc": [
-       "Năm 1774, nghĩa quân làm chủ vùng đất từ Quảng Nam đến Bình Thuận",
+       "Năm 1774, nghĩa quân làm chủ vùng đất từ Đà Nẵng đến duyên hải Lâm Đồng ngày nay",
        "Quân Trịnh từ Đàng Ngoài đánh vào, chiếm được Phú Xuân",
        "Nguyễn Nhạc tạm hoà hoãn với quân Trịnh để dồn sức đánh quân Nguyễn",
        "Nghĩa quân tiến vào Gia Định đánh quân chúa Nguyễn",
@@ -3977,7 +4064,7 @@
     },
     {
      "ma": "B8.C4",
-     "trang": 36,
+     "trang": 37,
      "nhom": "2. Những thắng lợi tiêu biểu của phong trào Tây Sơn – b) Đánh tan quân Xiêm xâm lược",
      "dang": "CAU_NHO",
      "de": "1. Quan sát lược đồ hình 8.4 và cho biết vì sao Nguyễn Huệ chọn khúc sông từ Rạch Gầm đến Xoài Mút làm trận địa quyết chiến?",
@@ -3998,7 +4085,7 @@
     },
     {
      "ma": "B8.C5",
-     "trang": 36,
+     "trang": 37,
      "nhom": "2. Những thắng lợi tiêu biểu của phong trào Tây Sơn – b) Đánh tan quân Xiêm xâm lược",
      "dang": "CAU_NHO",
      "de": "2. Mô tả những nét chính (thời gian, người lãnh đạo, địa điểm, cách đánh, kết quả) về trận Rạch Gầm – Xoài Mút trên lược đồ. Thắng lợi này có ý nghĩa quan trọng như thế nào?",
@@ -4100,7 +4187,7 @@
     },
     {
      "ma": "B8.C6",
-     "trang": 37,
+     "trang": 38,
      "nhom": "2. Những thắng lợi tiêu biểu của phong trào Tây Sơn – c) Lật đổ chính quyền chúa Trịnh. Triều Lê sụp đổ",
      "dang": "CAU_NHO",
      "de": "Hãy cho biết các cuộc tiến quân của Nguyễn Huệ ra Bắc trong những năm 1786 – 1788 đạt được kết quả như thế nào?",
@@ -4169,7 +4256,7 @@
     },
     {
      "ma": "B8.C7",
-     "trang": 38,
+     "trang": 39,
      "nhom": "2. Những thắng lợi tiêu biểu của phong trào Tây Sơn – d) Đại phá quân Thanh xâm lược",
      "dang": "CAU_NHO",
      "de": "Khai thác hình 8.5, 8.6, hãy mô tả trận đại phá quân Thanh xâm lược năm 1789 của quân Tây Sơn.",
@@ -4194,7 +4281,7 @@
     },
     {
      "ma": "B8.C8",
-     "trang": 39,
+     "trang": 40,
      "nhom": "3. Nguyên nhân thắng lợi và ý nghĩa lịch sử của phong trào Tây Sơn",
      "dang": "CAU_NHO",
      "de": "1. Khai thác tư liệu 3 và thông tin trong mục, hãy cho biết nguyên nhân thắng lợi và ý nghĩa lịch sử của phong trào Tây Sơn.",
@@ -4263,8 +4350,8 @@
     },
     {
      "ma": "B8.C9",
-     "trang": 39,
-     "nhom": "3. Nguyên nhân thắng lợi và ý nghĩa lịch sử của phong trào Tây Sơn",
+     "trang": 40,
+     "nhom": "4. Quang Trung bước đầu xây dựng đất nước",
      "dang": "CAU_NHO",
      "de": "2. Hãy cho biết đánh giá của em về vai trò của Quang Trung – Nguyễn Huệ trong phong trào Tây Sơn và lịch sử dân tộc.",
      "ghep": {
@@ -4281,7 +4368,7 @@
     },
     {
      "ma": "B8.C10",
-     "trang": 39,
+     "trang": 41,
      "nhom": "Luyện tập",
      "dang": "CAU_NHO",
      "de": "1. Hãy lập bảng về những sự kiện chính của phong trào Tây Sơn từ năm 1771 đến năm 1789 theo các tiêu chí: thời gian, thắng lợi tiêu biểu.",
@@ -4378,7 +4465,7 @@
     },
     {
      "ma": "B8.C11",
-     "trang": 39,
+     "trang": 41,
      "nhom": "Luyện tập",
      "dang": "CAU_NHO",
      "de": "2. Có ý kiến cho rằng: Quyết định tiêu diệt quân Thanh vào dịp Tết Kỉ Dậu (1789) thể hiện thiên tài quân sự của vua Quang Trung. Em đồng ý với ý kiến đó không? Vì sao?",
@@ -4419,17 +4506,17 @@
     },
     {
      "ma": "B8.C12",
-     "trang": 39,
+     "trang": 41,
      "nhom": "Vận dụng",
      "dang": "CAU_NHO",
      "de": "1. Tìm hiểu thông tin từ sách, báo và internet, em hãy viết bài giới thiệu (khoảng 7 – 10 câu) về vị anh hùng dân tộc Quang Trung theo gợi ý sau:\n• Vai trò.\n• Điều khiến em ấn tượng nhất về ông.\n• Những con đường, ngôi trường, di tích lịch sử mang tên ông."
     },
     {
      "ma": "B8.C13",
-     "trang": 39,
+     "trang": 41,
      "nhom": "Vận dụng",
      "dang": "CAU_NHO",
-     "de": "2. Nếu được tham gia học tập tại một trong các địa điểm sau: Bảo tàng Quang Trung (Bình Định), di tích Rạch Gầm – Xoài Mút (Tiền Giang), di tích Gò Đống Đa (Hà Nội), em chọn địa điểm nào? Vì sao em chọn địa điểm đó?"
+     "de": "2. Nếu được tham gia học tập tại một trong các địa điểm sau: Bảo tàng Quang Trung (tỉnh Gia Lai), di tích Rạch Gầm – Xoài Mút (tỉnh Đồng Tháp), di tích Gò Đống Đa (Hà Nội), em chọn địa điểm nào? Vì sao em chọn địa điểm đó?"
     }
    ]
   },
@@ -4439,7 +4526,7 @@
    "cac_cau": [
     {
      "ma": "B9.C1",
-     "trang": 40,
+     "trang": 42,
      "nhom": "Mở đầu",
      "dang": "CAU_NHO",
      "de": "Ở các thế kỉ XVI – XVIII, trong dân gian phổ biến những câu sau:\nƯớc gì anh lấy được nàng,\nĐể anh mua gạch Bát Tràng về xây;\nThứ nhất Kinh Kì,\nThứ nhì Phố Hiến.\nNhững câu trên nhắc đến các địa danh nào và phản ánh nội dung gì? Từ đó, hãy chia sẻ thêm những hiểu biết của em về tình hình kinh tế, văn hoá Đại Việt trong các thế kỉ XVI – XVIII.",
@@ -4495,7 +4582,7 @@
     },
     {
      "ma": "B9.C2",
-     "trang": 40,
+     "trang": 42,
      "nhom": "1. Tình hình kinh tế trong các thế kỉ XVI – XVIII – a) Nông nghiệp",
      "dang": "CAU_NHO",
      "de": "Hãy giới thiệu nét chính về tình hình nông nghiệp ở Đàng Ngoài và Đàng Trong trong các thế kỉ XVI – XVIII.",
@@ -4592,7 +4679,7 @@
     },
     {
      "ma": "B9.C3",
-     "trang": 41,
+     "trang": 43,
      "nhom": "1. Tình hình kinh tế trong các thế kỉ XVI – XVIII – b) Thủ công nghiệp",
      "dang": "CAU_NHO",
      "de": "Nêu dẫn chứng thể hiện sự phát triển của thủ công nghiệp Đại Việt trong các thế kỉ XVI – XVIII.",
@@ -4675,7 +4762,7 @@
     },
     {
      "ma": "B9.C4",
-     "trang": 42,
+     "trang": 44,
      "nhom": "1. Tình hình kinh tế trong các thế kỉ XVI – XVIII – c) Thương nghiệp",
      "dang": "CAU_NHO",
      "de": "Khai thác tư liệu 1, 2 và thông tin trong mục, hãy nêu những nét chính về tình hình thương nghiệp của Đại Việt trong các thế kỉ XVI – XVIII.",
@@ -4760,7 +4847,7 @@
     },
     {
      "ma": "B9.C5",
-     "trang": 43,
+     "trang": 45,
      "nhom": "2. Tình hình văn hoá trong các thế kỉ XVI – XVIII",
      "dang": "CAU_NHO",
      "de": "1. Trình bày những nét chính về sự chuyển biến văn hoá, tôn giáo ở Đại Việt trong các thế kỉ XVI – XVIII.",
@@ -4871,7 +4958,7 @@
     },
     {
      "ma": "B9.C6",
-     "trang": 43,
+     "trang": 45,
      "nhom": "2. Tình hình văn hoá trong các thế kỉ XVI – XVIII",
      "dang": "CAU_NHO",
      "de": "2. Hãy nêu nhận xét về sự chuyển biến đó trong các thế kỉ XVI – XVIII. Em ấn tượng với thành tựu nào nhất? Vì sao?",
@@ -4899,7 +4986,7 @@
     },
     {
      "ma": "B9.C7",
-     "trang": 43,
+     "trang": 45,
      "nhom": "Luyện tập",
      "dang": "CAU_NHO",
      "de": "Hãy lập bảng tóm tắt nét chính về tình hình kinh tế, văn hoá, tôn giáo ở Đại Việt trong các thế kỉ XVI – XVIII theo các tiêu chí sau: lĩnh vực, sự chuyển biến.",
@@ -5010,7 +5097,7 @@
     },
     {
      "ma": "B9.C8",
-     "trang": 43,
+     "trang": 45,
      "nhom": "Vận dụng",
      "dang": "CAU_NHO",
      "de": "1. Tìm hiểu thông tin từ sách, báo và internet, em hãy cho biết: Làng thủ công nào ở Việt Nam được hình thành từ các thế kỉ XVI – XVIII và vẫn tồn tại, phát triển đến ngày nay? Hãy đề xuất ít nhất một giải pháp để bảo tồn các làng nghề đó.",
@@ -5080,7 +5167,7 @@
     },
     {
      "ma": "B9.C9",
-     "trang": 43,
+     "trang": 45,
      "nhom": "Vận dụng",
      "dang": "CAU_NHO",
      "de": "2. Em biết những con đường, ngôi trường,... nào mang tên những danh nhân tiêu biểu của Đại Việt trong các thế kỉ XVI – XVIII?",
@@ -5197,7 +5284,7 @@
    "cac_cau": [
     {
      "ma": "B10.C1",
-     "trang": 44,
+     "trang": 46,
      "nhom": "Mở đầu",
      "dang": "CAU_NHO",
      "de": "Sau gần một thế kỉ phát triển mạnh mẽ ở giai đoạn tự do cạnh tranh, vào cuối thế kỉ XIX – đầu thế kỉ XX, chủ nghĩa tư bản chuyển sang giai đoạn đế quốc chủ nghĩa. Em hiểu thế nào về chủ nghĩa đế quốc? Hãy kể tên một số nước đế quốc và chia sẻ những điều em biết về các nước đế quốc đó.",
@@ -5308,7 +5395,7 @@
     },
     {
      "ma": "B10.C2",
-     "trang": 45,
+     "trang": 47,
      "nhom": "1. Những nét chính về quá trình hình thành chủ nghĩa đế quốc",
      "dang": "CAU_NHO",
      "de": "Hãy mô tả nét chính về quá trình hình thành chủ nghĩa đế quốc vào cuối thế kỉ XIX – đầu thế kỉ XX.",
@@ -5341,7 +5428,7 @@
     },
     {
      "ma": "B10.C3",
-     "trang": 45,
+     "trang": 47,
      "nhom": "2. Các nước đế quốc Anh, Pháp, Đức, Mỹ từ cuối thế kỉ XIX đến đầu thế kỉ XX – a) Anh",
      "dang": "CAU_NHO",
      "de": "1. Khai thác tư liệu trên và thông tin trong mục, hãy nêu chuyển biến lớn về kinh tế của đế quốc Anh trong những năm cuối thế kỉ XIX – đầu thế kỉ XX.",
@@ -5410,7 +5497,7 @@
     },
     {
      "ma": "B10.C4",
-     "trang": 45,
+     "trang": 47,
      "nhom": "2. Các nước đế quốc Anh, Pháp, Đức, Mỹ từ cuối thế kỉ XIX đến đầu thế kỉ XX – a) Anh",
      "dang": "CAU_NHO",
      "de": "2. Khai thác biểu đồ hình 10.2 và thông tin trong mục, hãy nêu những chuyển biến về chính sách đối nội, đối ngoại của đế quốc Anh trong những năm cuối thế kỉ XIX – đầu thế kỉ XX.",
@@ -5491,7 +5578,7 @@
     },
     {
      "ma": "B10.C5",
-     "trang": 46,
+     "trang": 48,
      "nhom": "2. Các nước đế quốc Anh, Pháp, Đức, Mỹ từ cuối thế kỉ XIX đến đầu thế kỉ XX – b) Pháp",
      "dang": "CAU_NHO",
      "de": "1. Hãy nêu những chuyển biến về kinh tế của đế quốc Pháp trong những năm cuối thế kỉ XIX – đầu thế kỉ XX.",
@@ -5574,7 +5661,7 @@
     },
     {
      "ma": "B10.C6",
-     "trang": 46,
+     "trang": 48,
      "nhom": "2. Các nước đế quốc Anh, Pháp, Đức, Mỹ từ cuối thế kỉ XIX đến đầu thế kỉ XX – b) Pháp",
      "dang": "CAU_NHO",
      "de": "2. Khai thác biểu đồ hình 10.4 và thông tin trong mục, hãy nêu những chuyển biến lớn về chính sách đối nội, đối ngoại của đế quốc Pháp.",
@@ -5669,7 +5756,7 @@
     },
     {
      "ma": "B10.C7",
-     "trang": 47,
+     "trang": 49,
      "nhom": "2. Các nước đế quốc Anh, Pháp, Đức, Mỹ từ cuối thế kỉ XIX đến đầu thế kỉ XX – c) Đức",
      "dang": "CAU_NHO",
      "de": "Nêu những chuyển biến về kinh tế, chính sách đối nội, đối ngoại của đế quốc Đức trong những năm cuối thế kỉ XIX – đầu thế kỉ XX.",
@@ -5761,7 +5848,7 @@
     },
     {
      "ma": "B10.C8",
-     "trang": 47,
+     "trang": 49,
      "nhom": "2. Các nước đế quốc Anh, Pháp, Đức, Mỹ từ cuối thế kỉ XIX đến đầu thế kỉ XX – d) Mỹ",
      "dang": "CAU_NHO",
      "de": "Trình bày những chuyển biến lớn về kinh tế, chính sách đối nội, đối ngoại của đế quốc Mỹ trong những năm cuối thế kỉ XIX – đầu thế kỉ XX.",
@@ -5867,7 +5954,7 @@
     },
     {
      "ma": "B10.C9",
-     "trang": 47,
+     "trang": 49,
      "nhom": "Luyện tập",
      "dang": "CAU_NHO",
      "de": "1. Chỉ ra những đặc trưng cơ bản của chủ nghĩa đế quốc. Theo em, đặc trưng nào là quan trọng nhất? Vì sao?",
@@ -5964,7 +6051,7 @@
     },
     {
      "ma": "B10.C10",
-     "trang": 47,
+     "trang": 49,
      "nhom": "Luyện tập",
      "dang": "CAU_NHO",
      "de": "2. Hãy lập bảng so sánh (điểm giống và khác nhau) về kinh tế, chính sách đối ngoại nổi bật của các đế quốc Anh, Pháp, Đức, Mỹ.",
@@ -6097,7 +6184,7 @@
     },
     {
      "ma": "B10.C11",
-     "trang": 47,
+     "trang": 49,
      "nhom": "Vận dụng",
      "dang": "CAU_NHO",
      "de": "Tìm hiểu thông tin từ sách, báo và internet, hãy kể tên một số công ti đa quốc gia có phạm vi ảnh hưởng lớn đối với nền kinh tế nhiều nước trên thế giới hiện nay.",
@@ -6200,7 +6287,7 @@
    "cac_cau": [
     {
      "ma": "B11.C1",
-     "trang": 48,
+     "trang": 50,
      "nhom": "Mở đầu",
      "dang": "CAU_NHO",
      "de": "Quan sát hình 1 và hình 2, hãy chia sẻ những hiểu biết của em về các nhân vật cũng như những sự kiện lịch sử liên quan đến nhân vật và tác phẩm đó.",
@@ -6269,7 +6356,7 @@
     },
     {
      "ma": "B11.C2",
-     "trang": 49,
+     "trang": 51,
      "nhom": "1. Sự ra đời của giai cấp công nhân",
      "dang": "CAU_NHO",
      "de": "Hãy cho biết giai cấp công nhân ra đời như thế nào?",
@@ -6338,7 +6425,7 @@
     },
     {
      "ma": "B11.C3",
-     "trang": 49,
+     "trang": 51,
      "nhom": "2. Những hoạt động chính của C. Mác, Ph. Ăng-ghen và sự ra đời của chủ nghĩa xã hội khoa học",
      "dang": "CAU_NHO",
      "de": "Lập trục thời gian thể hiện những hoạt động chính của C. Mác, Ph. Ăng-ghen và sự ra đời của chủ nghĩa xã hội khoa học.",
@@ -6361,7 +6448,7 @@
     },
     {
      "ma": "B11.C4",
-     "trang": 50,
+     "trang": 52,
      "nhom": "3. Công xã Pa-ri (1871)",
      "dang": "CAU_NHO",
      "de": "1. Nêu những nét chính về Công xã Pa-ri (1871).",
@@ -6444,7 +6531,7 @@
     },
     {
      "ma": "B11.C5",
-     "trang": 50,
+     "trang": 52,
      "nhom": "3. Công xã Pa-ri (1871)",
      "dang": "CAU_NHO",
      "de": "2. Khai thác tư liệu trên và thông tin trong mục, hãy cho biết những biểu hiện chứng tỏ Công xã Pa-ri là nhà nước kiểu mới. Ý nghĩa lịch sử của việc thành lập Công xã Pa-ri là gì?",
@@ -6555,7 +6642,7 @@
     },
     {
      "ma": "B11.C6",
-     "trang": 51,
+     "trang": 53,
      "nhom": "4. Một số hoạt động tiêu biểu của phong trào cộng sản và công nhân quốc tế",
      "dang": "CAU_NHO",
      "de": "Mô tả một số hoạt động tiêu biểu của phong trào cộng sản và công nhân quốc tế cuối thế kỉ XIX – đầu thế kỉ XX.",
@@ -6652,7 +6739,7 @@
     },
     {
      "ma": "B11.C7",
-     "trang": 51,
+     "trang": 53,
      "nhom": "Luyện tập",
      "dang": "CAU_NHO",
      "de": "1. Lập và hoàn thành bảng (theo gợi ý dưới đây) về những hoạt động tiêu biểu của phong trào cộng sản và công nhân quốc tế cuối thế kỉ XIX – đầu thế kỉ XX.\nSTT | Thời gian | Địa bàn | Hoạt động tiêu biểu",
@@ -6776,7 +6863,7 @@
     },
     {
      "ma": "B11.C8",
-     "trang": 51,
+     "trang": 53,
      "nhom": "Luyện tập",
      "dang": "CAU_NHO",
      "de": "2. C. Mác và Ph. Ăng-ghen có vai trò như thế nào trong phong trào công nhân và cộng sản quốc tế cuối thế kỉ XIX – đầu thế kỉ XX?",
@@ -6873,7 +6960,7 @@
     },
     {
      "ma": "B11.C9",
-     "trang": 51,
+     "trang": 53,
      "nhom": "Vận dụng",
      "dang": "CAU_NHO",
      "de": "Tìm hiểu thêm về ngày Quốc tế Lao động 1 – 5 và ý nghĩa của sự kiện này trong cuộc sống hiện tại.",
@@ -6934,7 +7021,7 @@
    "cac_cau": [
     {
      "ma": "B12.C1",
-     "trang": 52,
+     "trang": 54,
      "nhom": "Mở đầu",
      "dang": "CAU_NHO",
      "de": "Quan sát và cho biết những hình ảnh trên liên quan đến các sự kiện lịch sử nào của thế giới? Hãy chia sẻ những điều em biết về các sự kiện đó.",
@@ -7003,7 +7090,7 @@
     },
     {
      "ma": "B12.C2",
-     "trang": 53,
+     "trang": 55,
      "nhom": "1. Chiến tranh thế giới thứ nhất (1914 – 1918) – a) Nguyên nhân",
      "dang": "CAU_NHO",
      "de": "Trình bày nguyên nhân sâu xa và nguyên nhân trực tiếp dẫn tới Chiến tranh thế giới thứ nhất.",
@@ -7067,7 +7154,7 @@
     },
     {
      "ma": "B12.C3",
-     "trang": 53,
+     "trang": 55,
      "nhom": "1. Chiến tranh thế giới thứ nhất (1914 – 1918) – b) Hậu quả và tác động",
      "dang": "CAU_NHO",
      "de": "Hãy phân tích hậu quả và tác động của Chiến tranh thế giới thứ nhất đối với lịch sử nhân loại.",
@@ -7159,7 +7246,7 @@
     },
     {
      "ma": "B12.C4",
-     "trang": 54,
+     "trang": 56,
      "nhom": "2. Cách mạng tháng Mười Nga năm 1917 – a) Nguyên nhân và diễn biến chính",
      "dang": "CAU_NHO",
      "de": "1. Trình bày nguyên nhân dẫn tới sự bùng nổ Cách mạng tháng Mười Nga năm 1917.",
@@ -7228,7 +7315,7 @@
     },
     {
      "ma": "B12.C5",
-     "trang": 54,
+     "trang": 56,
      "nhom": "2. Cách mạng tháng Mười Nga năm 1917 – a) Nguyên nhân và diễn biến chính",
      "dang": "CAU_NHO",
      "de": "2. Nêu diễn biến chính của Cách mạng tháng Mười Nga năm 1917.",
@@ -7249,7 +7336,7 @@
     },
     {
      "ma": "B12.C6",
-     "trang": 55,
+     "trang": 57,
      "nhom": "2. Cách mạng tháng Mười Nga năm 1917 – b) Ý nghĩa lịch sử và tác động",
      "dang": "CAU_NHO",
      "de": "1. Hãy trình bày ý nghĩa lịch sử và tác động của Cách mạng tháng Mười Nga đối với lịch sử nhân loại.",
@@ -7332,7 +7419,7 @@
     },
     {
      "ma": "B12.C7",
-     "trang": 55,
+     "trang": 57,
      "nhom": "2. Cách mạng tháng Mười Nga năm 1917 – b) Ý nghĩa lịch sử và tác động",
      "dang": "CAU_NHO",
      "de": "2. Khai thác tư liệu 2 và cho biết Hồ Chí Minh đã đánh giá thế nào về vai trò của Cách mạng tháng Mười Nga?",
@@ -7350,7 +7437,7 @@
     },
     {
      "ma": "B12.C8",
-     "trang": 55,
+     "trang": 57,
      "nhom": "Luyện tập",
      "dang": "CAU_NHO",
      "de": "1. Vì sao nói Chiến tranh thế giới thứ nhất là chiến tranh đế quốc phi nghĩa?",
@@ -7368,7 +7455,7 @@
     },
     {
      "ma": "B12.C9",
-     "trang": 55,
+     "trang": 57,
      "nhom": "Luyện tập",
      "dang": "CAU_NHO",
      "de": "2. Hãy lập và hoàn thành bảng về diễn biến, ý nghĩa và tác động của Cách mạng tháng Mười Nga năm 1917.",
@@ -7465,7 +7552,7 @@
     },
     {
      "ma": "B12.C10",
-     "trang": 55,
+     "trang": 57,
      "nhom": "Vận dụng",
      "dang": "CAU_NHO",
      "de": "Tìm hiểu từ sách, báo, internet và cho biết Cách mạng tháng Mười Nga năm 1917 có ảnh hưởng như thế nào đối với cách mạng Việt Nam?",
@@ -7489,7 +7576,7 @@
    "cac_cau": [
     {
      "ma": "B13.C1",
-     "trang": 56,
+     "trang": 58,
      "nhom": "Mở đầu",
      "dang": "CAU_NHO",
      "de": "Trong các thế kỉ XVIII – XIX, xã hội loài người đã có những thành tựu lớn về khoa học, kĩ thuật và văn học, nghệ thuật. Hình ảnh bên là I. Niu-tơn – người có phát minh khoa học vĩ đại trong thời kì lịch sử này. Theo em, đó là phát minh nào? Hãy chia sẻ những điều em biết về những thành tựu khoa học, kĩ thuật mang dấu ấn thời đại, cũng như tác động của các thành tựu đó đối với đời sống con người.",
@@ -7539,7 +7626,7 @@
     },
     {
      "ma": "B13.C2",
-     "trang": 57,
+     "trang": 59,
      "nhom": "1. Những thành tựu tiêu biểu về khoa học và kĩ thuật – a) Khoa học",
      "dang": "CAU_NHO",
      "de": "Nêu những thành tựu tiêu biểu về khoa học. Phân tích tác động của các thành tựu đó đối với đời sống xã hội loài người trong các thế kỉ XVIII – XIX.",
@@ -7664,7 +7751,7 @@
     },
     {
      "ma": "B13.C3",
-     "trang": 58,
+     "trang": 60,
      "nhom": "1. Những thành tựu tiêu biểu về khoa học và kĩ thuật – b) Kĩ thuật",
      "dang": "CAU_NHO",
      "de": "Nêu những thành tựu chủ yếu về kĩ thuật trong thế kỉ XIX. Phân tích tác động của những thành tựu đó đối với xã hội loài người.",
@@ -7761,7 +7848,7 @@
     },
     {
      "ma": "B13.C4",
-     "trang": 59,
+     "trang": 61,
      "nhom": "2. Sự phát triển của văn học và nghệ thuật",
      "dang": "CAU_NHO",
      "de": "1. Hãy trình bày những thành tựu tiêu biểu về văn học, nghệ thuật trong các thế kỉ XVIII – XIX.",
@@ -7872,7 +7959,7 @@
     },
     {
      "ma": "B13.C5",
-     "trang": 59,
+     "trang": 61,
      "nhom": "2. Sự phát triển của văn học và nghệ thuật",
      "dang": "CAU_NHO",
      "de": "2. Phân tích tác động của những thành tựu văn học, nghệ thuật trong các thế kỉ XVIII – XIX đối với xã hội loài người.",
@@ -7890,7 +7977,7 @@
     },
     {
      "ma": "B13.C6",
-     "trang": 59,
+     "trang": 61,
      "nhom": "Luyện tập",
      "dang": "CAU_NHO",
      "de": "Lập bảng thống kê những thành tựu và tác động chủ yếu của khoa học, kĩ thuật, văn học, nghệ thuật trong các thế kỉ XVIII – XIX.",
@@ -7995,7 +8082,7 @@
     },
     {
      "ma": "B13.C7",
-     "trang": 59,
+     "trang": 61,
      "nhom": "Vận dụng",
      "dang": "CAU_NHO",
      "de": "Sưu tầm tư liệu từ sách, báo và internet, em hãy viết một đoạn văn ngắn (khoảng 7 – 10 câu) giới thiệu về một thành tựu tiêu biểu hoặc một danh nhân văn hoá có nhiều đóng góp trong các thế kỉ XVIII – XIX."
@@ -8008,7 +8095,7 @@
    "cac_cau": [
     {
      "ma": "B14.C1",
-     "trang": 60,
+     "trang": 62,
      "nhom": "Mở đầu",
      "dang": "CAU_NHO",
      "de": "Nếu lịch sử Nhật Bản từ giữa thế kỉ XIX đến đầu thế kỉ XX gắn với Thiên hoàng Minh Trị và cuộc Duy tân (1868) thì lịch sử Trung Quốc thời kì này không thể không nhắc đến nhân vật Tôn Trung Sơn với cuộc Cách mạng Tân Hợi (1911). Em hãy chia sẻ hiểu biết của mình về hai nhân vật lịch sử và hai sự kiện nêu trên.",
@@ -8063,7 +8150,7 @@
     },
     {
      "ma": "B14.C2",
-     "trang": 61,
+     "trang": 63,
      "nhom": "1. Trung Quốc từ nửa sau thế kỉ XIX đến đầu thế kỉ XX – a) Quá trình xâm lược của các nước đế quốc",
      "dang": "CAU_NHO",
      "de": "1. Thực chất của Chiến tranh thuốc phiện (1840 – 1842) là gì?",
@@ -8081,7 +8168,7 @@
     },
     {
      "ma": "B14.C3",
-     "trang": 61,
+     "trang": 63,
      "nhom": "1. Trung Quốc từ nửa sau thế kỉ XIX đến đầu thế kỉ XX – a) Quá trình xâm lược của các nước đế quốc",
      "dang": "CAU_NHO",
      "de": "2. Khai thác lược đồ hình 14.1 và thông tin trong mục, hãy mô tả quá trình các nước đế quốc xâm lược Trung Quốc.",
@@ -8181,7 +8268,7 @@
     },
     {
      "ma": "B14.C4",
-     "trang": 62,
+     "trang": 64,
      "nhom": "1. Trung Quốc từ nửa sau thế kỉ XIX đến đầu thế kỉ XX – b) Cách mạng Tân Hợi (1911)",
      "dang": "CAU_NHO",
      "de": "1. Hãy trình bày diễn biến chính, nguyên nhân thắng lợi của Cách mạng Tân Hợi.",
@@ -8264,7 +8351,7 @@
     },
     {
      "ma": "B14.C5",
-     "trang": 62,
+     "trang": 64,
      "nhom": "1. Trung Quốc từ nửa sau thế kỉ XIX đến đầu thế kỉ XX – b) Cách mạng Tân Hợi (1911)",
      "dang": "CAU_NHO",
      "de": "2. Khai thác tư liệu 1 và thông tin trong mục, em hãy cho biết ý nghĩa lịch sử và một số hạn chế của Cách mạng Tân Hợi.",
@@ -8375,7 +8462,7 @@
     },
     {
      "ma": "B14.C6",
-     "trang": 63,
+     "trang": 65,
      "nhom": "2. Nhật Bản từ nửa sau thế kỉ XIX đến đầu thế kỉ XX – a) Cuộc Duy tân Minh Trị (1868)",
      "dang": "CAU_NHO",
      "de": "1. Hãy trình bày nội dung chính và kết quả của cuộc Duy tân Minh Trị.",
@@ -8458,7 +8545,7 @@
     },
     {
      "ma": "B14.C7",
-     "trang": 63,
+     "trang": 65,
      "nhom": "2. Nhật Bản từ nửa sau thế kỉ XIX đến đầu thế kỉ XX – a) Cuộc Duy tân Minh Trị (1868)",
      "dang": "CAU_NHO",
      "de": "2. Hãy cho biết ý nghĩa của cuộc Duy tân Minh Trị.",
@@ -8476,7 +8563,7 @@
     },
     {
      "ma": "B14.C8",
-     "trang": 64,
+     "trang": 66,
      "nhom": "2. Nhật Bản từ nửa sau thế kỉ XIX đến đầu thế kỉ XX – b) Nhật Bản chuyển sang giai đoạn đế quốc chủ nghĩa",
      "dang": "CAU_NHO",
      "de": "1. Khai thác tư liệu 2 giúp em biết thông tin gì về tình hình Nhật Bản vào cuối thế kỉ XIX – đầu thế kỉ XX?",
@@ -8559,7 +8646,7 @@
     },
     {
      "ma": "B14.C9",
-     "trang": 64,
+     "trang": 66,
      "nhom": "2. Nhật Bản từ nửa sau thế kỉ XIX đến đầu thế kỉ XX – b) Nhật Bản chuyển sang giai đoạn đế quốc chủ nghĩa",
      "dang": "CAU_NHO",
      "de": "2. Hãy trình bày những biểu hiện của sự hình thành chủ nghĩa đế quốc ở Nhật Bản vào cuối thế kỉ XIX – đầu thế kỉ XX.",
@@ -8656,7 +8743,7 @@
     },
     {
      "ma": "B14.C10",
-     "trang": 64,
+     "trang": 66,
      "nhom": "Luyện tập",
      "dang": "CAU_NHO",
      "de": "1. Vì sao nói Cách mạng Tân Hợi (1911) là cuộc cách mạng dân chủ tư sản?",
@@ -8674,7 +8761,7 @@
     },
     {
      "ma": "B14.C11",
-     "trang": 64,
+     "trang": 66,
      "nhom": "Luyện tập",
      "dang": "CAU_NHO",
      "de": "2. Lập và hoàn thành bảng hệ thống (theo gợi ý dưới đây) về những lĩnh vực cải cách trong cuộc Duy tân Minh Trị.\nLĩnh vực cải cách | Nội dung | Ý nghĩa\nChính trị\nKinh tế\nKhoa học, giáo dục\nQuân sự",
@@ -8779,7 +8866,7 @@
     },
     {
      "ma": "B14.C12",
-     "trang": 64,
+     "trang": 66,
      "nhom": "Vận dụng",
      "dang": "CAU_NHO",
      "de": "Tìm hiểu và cho biết cuộc Duy tân Minh Trị và Cách mạng Tân Hợi có ảnh hưởng như thế nào đến tình hình Việt Nam vào cuối thế kỉ XIX – đầu thế kỉ XX?",
@@ -8826,7 +8913,7 @@
    "cac_cau": [
     {
      "ma": "B15.C1",
-     "trang": 65,
+     "trang": 67,
      "nhom": "Mở đầu",
      "dang": "CAU_NHO",
      "de": "Vào nửa sau thế kỉ XIX – đầu thế kỉ XX, Ấn Độ và hầu hết các nước trong khu vực Đông Nam Á đã bị thực dân phương Tây xâm chiếm. Theo em, mục đích các nước phương Tây đến vùng đất này là gì? Phải chăng là để “khai hoá văn minh” và giúp phát triển nền công nghiệp? Nhân dân Ấn Độ và Đông Nam Á đã tỏ thái độ và có hành động như thế nào trước làn sóng xâm lược của các nước phương Tây?",
@@ -8881,7 +8968,7 @@
     },
     {
      "ma": "B15.C2",
-     "trang": 66,
+     "trang": 68,
      "nhom": "1. Ấn Độ nửa sau thế kỉ XIX",
      "dang": "CAU_NHO",
      "de": "Trình bày những nét nổi bật về tình hình chính trị, kinh tế, xã hội ở Ấn Độ nửa sau thế kỉ XIX.",
@@ -8950,7 +9037,7 @@
     },
     {
      "ma": "B15.C3",
-     "trang": 67,
+     "trang": 69,
      "nhom": "2. Phong trào giải phóng dân tộc ở Đông Nam Á từ nửa sau thế kỉ XIX đến đầu thế kỉ XX – a) In-đô-nê-xi-a và Phi-líp-pin",
      "dang": "CAU_NHO",
      "de": "1. Nêu những sự kiện tiêu biểu trong phong trào giải phóng dân tộc ở In-đô-nê-xi-a từ nửa sau thế kỉ XIX đến đầu thế kỉ XX.",
@@ -9075,7 +9162,7 @@
     },
     {
      "ma": "B15.C4",
-     "trang": 67,
+     "trang": 69,
      "nhom": "2. Phong trào giải phóng dân tộc ở Đông Nam Á từ nửa sau thế kỉ XIX đến đầu thế kỉ XX – a) In-đô-nê-xi-a và Phi-líp-pin",
      "dang": "CAU_NHO",
      "de": "2. Phong trào giải phóng dân tộc ở Phi-líp-pin từ nửa sau thế kỉ XIX đến đầu thế kỉ XX có điểm gì nổi bật?",
@@ -9144,7 +9231,7 @@
     },
     {
      "ma": "B15.C5",
-     "trang": 68,
+     "trang": 70,
      "nhom": "2. Phong trào giải phóng dân tộc ở Đông Nam Á từ nửa sau thế kỉ XIX đến đầu thế kỉ XX – b) Ba nước Đông Dương",
      "dang": "CAU_NHO",
      "de": "Hãy nêu những nét chính trong phong trào đấu tranh giành độc lập của ba nước Đông Dương từ nửa sau thế kỉ XIX đến đầu thế kỉ XX.",
@@ -9227,7 +9314,7 @@
     },
     {
      "ma": "B15.C6",
-     "trang": 68,
+     "trang": 70,
      "nhom": "Luyện tập",
      "dang": "CAU_NHO",
      "de": "1. Hãy lập và hoàn thành bảng thống kê (theo gợi ý dưới đây) về một số cuộc đấu tranh tiêu biểu của nhân dân Đông Nam Á chống chủ nghĩa thực dân.",
@@ -9355,7 +9442,7 @@
     },
     {
      "ma": "B15.C7",
-     "trang": 68,
+     "trang": 70,
      "nhom": "Luyện tập",
      "dang": "CAU_NHO",
      "de": "2. Theo em, vì sao liên minh chiến đấu giữa nhân dân ba nước Việt Nam – Lào – Cam-pu-chia được hình thành ngay từ cuối thế kỉ XIX – đầu thế kỉ XX?",
@@ -9373,7 +9460,7 @@
     },
     {
      "ma": "B15.C8",
-     "trang": 68,
+     "trang": 70,
      "nhom": "Vận dụng",
      "dang": "CAU_NHO",
      "de": "Có ý kiến cho rằng: Vào nửa sau thế kỉ XIX, thực dân phương Tây đến Ấn Độ và các nước Đông Nam Á là để “khai hoá văn minh”? Em đồng ý với ý kiến đó không? Vì sao?",
@@ -9434,7 +9521,7 @@
    "cac_cau": [
     {
      "ma": "B16.C1",
-     "trang": 69,
+     "trang": 71,
      "nhom": "Mở đầu",
      "dang": "CAU_NHO",
      "de": "Khu Đại nội Huế thuộc cụm quần thể Di tích Cố đô Huế, nơi lưu giữ nhiều dấu ấn đặc sắc của một vương triều phong kiến trong lịch sử Việt Nam, được UNESCO ghi danh là Di sản văn hoá thế giới (1993). Vương triều nào được đề cập ở trên? Hãy chia sẻ những điều em biết về vương triều đó.",
@@ -9475,7 +9562,7 @@
     },
     {
      "ma": "B16.C2",
-     "trang": 69,
+     "trang": 71,
      "nhom": "1. Nhà Nguyễn thành lập và củng cố quyền thống trị – a) Sự thành lập Vương triều Nguyễn",
      "dang": "CAU_NHO",
      "de": "Hãy cho biết Vương triều Nguyễn được thành lập như thế nào?",
@@ -9496,7 +9583,7 @@
     },
     {
      "ma": "B16.C3",
-     "trang": 71,
+     "trang": 73,
      "nhom": "1. Nhà Nguyễn thành lập và củng cố quyền thống trị – b) Nhà Nguyễn củng cố quyền thống trị",
      "dang": "CAU_NHO",
      "de": "1. Khai thác lược đồ hình 16.3, em có nhận xét gì về đơn vị hành chính thời Nguyễn?",
@@ -9555,7 +9642,7 @@
     },
     {
      "ma": "B16.C4",
-     "trang": 71,
+     "trang": 73,
      "nhom": "1. Nhà Nguyễn thành lập và củng cố quyền thống trị – b) Nhà Nguyễn củng cố quyền thống trị",
      "dang": "CAU_NHO",
      "de": "2. Trình bày nét chính về tình hình chính trị dưới thời Nguyễn.",
@@ -9624,7 +9711,7 @@
     },
     {
      "ma": "B16.C5",
-     "trang": 71,
+     "trang": 73,
      "nhom": "2. Tình hình kinh tế, xã hội Việt Nam nửa đầu thế kỉ XIX – a) Kinh tế",
      "dang": "CAU_NHO",
      "de": "Hãy nêu những nét chính về tình hình kinh tế thời Nguyễn.",
@@ -9716,7 +9803,7 @@
     },
     {
      "ma": "B16.C6",
-     "trang": 71,
+     "trang": 73,
      "nhom": "2. Tình hình kinh tế, xã hội Việt Nam nửa đầu thế kỉ XIX – b) Xã hội",
      "dang": "CAU_NHO",
      "de": "Hãy nêu nét nổi bật về tình hình xã hội thời Nguyễn nửa đầu thế kỉ XIX. Số lượng cuộc khởi nghĩa nổ ra gợi cho em suy nghĩ gì?",
@@ -9757,7 +9844,7 @@
         "o": [
          {
           "dung": [
-           "Thái Bình"
+           "Nam Định, Thái Bình"
           ],
           "sai": [
            "Cao Bằng",
@@ -9813,7 +9900,7 @@
     },
     {
      "ma": "B16.C7",
-     "trang": 73,
+     "trang": 75,
      "nhom": "3. Sự phát triển của văn hoá Việt Nam nửa đầu thế kỉ XIX",
      "dang": "CAU_NHO",
      "de": "Nêu những nét chính về tình hình văn hoá thời Nguyễn. Em có ấn tượng nhất với thành tựu nào? Vì sao?",
@@ -9896,7 +9983,7 @@
     },
     {
      "ma": "B16.C8",
-     "trang": 74,
+     "trang": 76,
      "nhom": "4. Quá trình thực thi chủ quyền đối với quần đảo Hoàng Sa và quần đảo Trường Sa của nhà Nguyễn",
      "dang": "CAU_NHO",
      "de": "1. Khai thác tư liệu 2, 3, hãy nêu những đóng góp của vua Gia Long và vua Minh Mạng trong công cuộc thực thi chủ quyền ở quần đảo Hoàng Sa và quần đảo Trường Sa.",
@@ -9979,7 +10066,7 @@
     },
     {
      "ma": "B16.C9",
-     "trang": 74,
+     "trang": 76,
      "nhom": "4. Quá trình thực thi chủ quyền đối với quần đảo Hoàng Sa và quần đảo Trường Sa của nhà Nguyễn",
      "dang": "CAU_NHO",
      "de": "2. Hãy mô tả quá trình thực thi chủ quyền đối với quần đảo Hoàng Sa và quần đảo Trường Sa của nhà Nguyễn.",
@@ -10008,7 +10095,7 @@
     },
     {
      "ma": "B16.C10",
-     "trang": 74,
+     "trang": 76,
      "nhom": "Luyện tập",
      "dang": "CAU_NHO",
      "de": "1. Lập và hoàn thành bảng hệ thống (theo gợi ý dưới đây) về một số thành tựu tiêu biểu dưới thời Nguyễn.",
@@ -10156,7 +10243,7 @@
     },
     {
      "ma": "B16.C11",
-     "trang": 74,
+     "trang": 76,
      "nhom": "Luyện tập",
      "dang": "CAU_NHO",
      "de": "2. Có quan điểm cho rằng: Nhà Nguyễn đã để lại di sản văn hoá đồ sộ. Em đồng ý với quan điểm đó không? Vì sao?",
@@ -10211,14 +10298,14 @@
     },
     {
      "ma": "B16.C12",
-     "trang": 74,
+     "trang": 76,
      "nhom": "Luyện tập",
      "dang": "CAU_NHO",
      "de": "3. Nêu cảm nghĩ của em về quá trình thực thi chủ quyền của nhà Nguyễn đối với quần đảo Hoàng Sa và quần đảo Trường Sa."
     },
     {
      "ma": "B16.C13",
-     "trang": 74,
+     "trang": 76,
      "nhom": "Vận dụng",
      "dang": "CAU_NHO",
      "de": "Lựa chọn một thành tựu tiêu biểu dưới thời Nguyễn, sưu tầm thêm tư liệu và xây dựng bài giới thiệu ngắn gọn về thành tựu đó theo ý tưởng của em."
@@ -10231,7 +10318,7 @@
    "cac_cau": [
     {
      "ma": "B17.C1",
-     "trang": 75,
+     "trang": 77,
      "nhom": "Mở đầu",
      "dang": "CAU_NHO",
      "de": "Sang thế kỉ XIX, tình hình châu Á và khu vực Đông Nam Á có nhiều biến động trước sự bành trướng của chủ nghĩa thực dân phương Tây. Trong bối cảnh đó, theo em, lịch sử Việt Nam sẽ chịu tác động và diễn ra theo chiều hướng nào? Nhà nước phong kiến có đối sách như thế nào, nhân dân ta có thái độ và hành động ra sao để đương đầu với những thử thách to lớn của lịch sử?",
@@ -10286,31 +10373,44 @@
     },
     {
      "ma": "B17.C2",
-     "trang": 76,
+     "trang": 78,
      "nhom": "1. Cuộc kháng chiến chống thực dân Pháp xâm lược từ năm 1858 đến năm 1874 – a) Cuộc kháng chiến ở Đà Nẵng và Nam Kì (1858 – 1862)",
      "dang": "CAU_NHO",
      "de": "1. Dựa vào sơ đồ hình 17.2, nêu nét chính về quá trình thực dân Pháp xâm lược Việt Nam và cuộc kháng chiến chống Pháp của quân dân ta từ năm 1858 đến năm 1862.",
      "ghep": {
       "kieu": "BUOC",
-      "sao": 7,
+      "sao": 8,
       "buoc": [
        "Ngày 1 – 9 – 1858, liên quân Pháp – Tây Ban Nha mở cuộc tấn công Đà Nẵng",
        "Quân dân Đà Nẵng do Nguyễn Tri Phương chỉ huy làm thất bại bước đầu âm mưu “đánh nhanh thắng nhanh”",
        "Tháng 2 – 1859, quân Pháp kéo vào Nam, chiếm thành Gia Định",
        "Năm 1860, Nguyễn Tri Phương xây dựng Đại đồn Chí Hoà, tổ chức phòng thủ",
-       "Năm 1861, đại quân Pháp tấn công, Đại đồn Chí Hoà thất thủ",
+       "Ngày 24 – 2 – 1861, đại quân Pháp tấn công, Đại đồn Chí Hoà thất thủ",
        "Tháng 12 – 1861, nghĩa quân Nguyễn Trung Trực đốt cháy tàu Ét-pê-răng trên sông Nhật Tảo",
+       "Cuối tháng 3 – 1862, đại quân Pháp chiếm tỉnh Vĩnh Long",
        "Năm 1862, triều đình Nguyễn kí với Pháp Hiệp ước Nhâm Tuất"
       ],
       "nhieu": [
        "Năm 1858, liên quân Pháp – Anh mở cuộc tấn công thành Gia Định",
        "Năm 1862, triều đình Nguyễn kí với Pháp Hiệp ước Giáp Tuất"
+      ],
+      "thu_tu_khac": [
+       [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        6
+       ]
       ]
      }
     },
     {
      "ma": "B17.C3",
-     "trang": 76,
+     "trang": 78,
      "nhom": "1. Cuộc kháng chiến chống thực dân Pháp xâm lược từ năm 1858 đến năm 1874 – a) Cuộc kháng chiến ở Đà Nẵng và Nam Kì (1858 – 1862)",
      "dang": "CAU_NHO",
      "de": "2. Khai thác tư liệu 1, nêu suy luận của em về hậu quả của Hiệp ước Nhâm Tuất đối với nền độc lập dân tộc.",
@@ -10351,7 +10451,7 @@
     },
     {
      "ma": "B17.C4",
-     "trang": 78,
+     "trang": 80,
      "nhom": "1. Cuộc kháng chiến chống thực dân Pháp xâm lược từ năm 1858 đến năm 1874 – b) Nhân dân Nam Kì tiếp tục kháng chiến (1862 – 1874)",
      "dang": "CAU_NHO",
      "de": "1. Khai thác hình 17.4, hãy mô tả không khí buổi lễ suy tôn Trương Định.",
@@ -10372,7 +10472,7 @@
     },
     {
      "ma": "B17.C5",
-     "trang": 78,
+     "trang": 80,
      "nhom": "1. Cuộc kháng chiến chống thực dân Pháp xâm lược từ năm 1858 đến năm 1874 – b) Nhân dân Nam Kì tiếp tục kháng chiến (1862 – 1874)",
      "dang": "CAU_NHO",
      "de": "2. Nêu khái quát cuộc kháng chiến chống Pháp của nhân dân Nam Kì từ năm 1862 đến năm 1874.",
@@ -10469,7 +10569,7 @@
     },
     {
      "ma": "B17.C6",
-     "trang": 79,
+     "trang": 81,
      "nhom": "2. Phong trào kháng chiến chống thực dân Pháp xâm lược lan rộng ra cả nước (1873 – 1884) – a) Cuộc kháng chiến chống Pháp xâm lược Bắc Kì lần thứ nhất (1873 – 1874)",
      "dang": "CAU_NHO",
      "de": "1. Nêu quá trình thực dân Pháp xâm lược Bắc Kì lần thứ nhất và cuộc chiến đấu của quân dân ta.",
@@ -10491,7 +10591,7 @@
     },
     {
      "ma": "B17.C7",
-     "trang": 79,
+     "trang": 81,
      "nhom": "2. Phong trào kháng chiến chống thực dân Pháp xâm lược lan rộng ra cả nước (1873 – 1884) – a) Cuộc kháng chiến chống Pháp xâm lược Bắc Kì lần thứ nhất (1873 – 1874)",
      "dang": "CAU_NHO",
      "de": "2. Khai thác tư liệu 2, em đánh giá thế nào về việc triều đình Huế kí Hiệp ước Giáp Tuất với Pháp?",
@@ -10509,7 +10609,7 @@
     },
     {
      "ma": "B17.C8",
-     "trang": 80,
+     "trang": 82,
      "nhom": "2. Phong trào kháng chiến chống thực dân Pháp xâm lược lan rộng ra cả nước (1873 – 1884) – b) Cuộc kháng chiến chống Pháp xâm lược Bắc Kì lần thứ hai (1882 – 1884)",
      "dang": "CAU_NHO",
      "de": "1. Nêu những sự kiện chính về quá trình Pháp đánh chiếm Bắc Kì lần thứ hai và cuộc kháng chiến chống Pháp của quân dân ta ở Bắc Kì.",
@@ -10532,7 +10632,7 @@
     },
     {
      "ma": "B17.C9",
-     "trang": 80,
+     "trang": 82,
      "nhom": "2. Phong trào kháng chiến chống thực dân Pháp xâm lược lan rộng ra cả nước (1873 – 1884) – b) Cuộc kháng chiến chống Pháp xâm lược Bắc Kì lần thứ hai (1882 – 1884)",
      "dang": "CAU_NHO",
      "de": "2. Qua việc kí kết các hiệp ước Giáp Tuất, Hác-măng và Pa-tơ-nốt, em đánh giá thế nào về thái độ của triều đình nhà Nguyễn trước cuộc tấn công xâm lược của thực dân Pháp?",
@@ -10550,7 +10650,7 @@
     },
     {
      "ma": "B17.C10",
-     "trang": 81,
+     "trang": 83,
      "nhom": "3. Trào lưu cải cách nửa sau thế kỉ XIX",
      "dang": "CAU_NHO",
      "de": "Nêu nguyên nhân đề xuất và nội dung một số bản điều trần, đề nghị cải cách của các quan lại, sĩ phu yêu nước vào nửa cuối thế kỉ XIX.",
@@ -10580,7 +10680,7 @@
            "chấn chỉnh quan lại, phát triển công thương, tài chính, cải tổ giáo dục"
           ],
           "sai": [
-           "mở cửa biển Trà Lý (Nam Định), đẩy mạnh khai hoang, khai mỏ",
+           "mở cửa biển Trà Lý (nay thuộc tỉnh Hưng Yên), đẩy mạnh khai hoang, khai mỏ",
            "chấn hưng dân khí, khai thông dân trí, bảo vệ đất nước"
           ]
          }
@@ -10591,7 +10691,7 @@
         "o": [
          {
           "dung": [
-           "mở cửa biển Trà Lý (Nam Định), đẩy mạnh khai hoang, khai mỏ"
+           "mở cửa biển Trà Lý (nay thuộc tỉnh Hưng Yên), đẩy mạnh khai hoang, khai mỏ"
           ],
           "sai": [
            "mở ba cửa biển ở miền Bắc và miền Trung, phát triển ngoại thương",
@@ -10609,7 +10709,7 @@
           ],
           "sai": [
            "chấn hưng dân khí, khai thông dân trí, bảo vệ đất nước",
-           "mở cửa biển Trà Lý (Nam Định), đẩy mạnh khai hoang, khai mỏ"
+           "mở cửa biển Trà Lý (nay thuộc tỉnh Hưng Yên), đẩy mạnh khai hoang, khai mỏ"
           ]
          }
         ]
@@ -10633,7 +10733,7 @@
     },
     {
      "ma": "B17.C11",
-     "trang": 81,
+     "trang": 83,
      "nhom": "Luyện tập",
      "dang": "CAU_NHO",
      "de": "Lập và hoàn thành bảng hệ thống (theo gợi ý dưới đây) về quá trình thực dân Pháp xâm lược Việt Nam và cuộc kháng chiến chống xâm lược của nhân dân ta (1858 – 1884).",
@@ -10758,7 +10858,7 @@
     },
     {
      "ma": "B17.C12",
-     "trang": 81,
+     "trang": 83,
      "nhom": "Vận dụng",
      "dang": "CAU_NHO",
      "de": "1. Có ý kiến cho rằng: Triều đình nhà Nguyễn phải chịu toàn bộ trách nhiệm trong việc để mất nước. Em đồng ý với ý kiến trên không? Vì sao?",
@@ -10869,7 +10969,7 @@
     },
     {
      "ma": "B17.C13",
-     "trang": 81,
+     "trang": 83,
      "nhom": "Vận dụng",
      "dang": "CAU_NHO",
      "de": "2. Tìm hiểu thông tin từ sách, báo, internet, hãy viết bài giới thiệu hoặc làm thẻ nhớ về một nhân vật lịch sử tiêu biểu trong cuộc kháng chiến chống thực dân Pháp xâm lược của nhân dân Việt Nam (1858 – 1884) mà em yêu thích nhất theo dàn ý sau:\n– Đóng góp/vai trò của nhân vật trong cuộc kháng chiến.\n– Địa danh, công trình hiện nay liên quan đến nhân vật mà em biết.\n– Bài học mà em học được từ nhân vật."
@@ -10882,7 +10982,7 @@
    "cac_cau": [
     {
      "ma": "B18.C1",
-     "trang": 82,
+     "trang": 84,
      "nhom": "Mở đầu",
      "dang": "CAU_NHO",
      "de": "Hiện nay có nhiều con đường, trường học, di tích lịch sử gắn liền với tên tuổi của các nhân vật như: Phan Đình Phùng, Hoàng Hoa Thám,… Hãy chia sẻ những điều em biết về các nhân vật lịch sử này, cũng như các sự kiện liên quan.",
@@ -10923,7 +11023,7 @@
     },
     {
      "ma": "B18.C2",
-     "trang": 82,
+     "trang": 84,
      "nhom": "1. Một số cuộc khởi nghĩa tiêu biểu trong phong trào Cần vương – a) Phong trào Cần vương bùng nổ",
      "dang": "CAU_NHO",
      "de": "Hãy cho biết nguyên nhân bùng nổ của phong trào Cần vương cuối thế kỉ XIX.",
@@ -10945,7 +11045,7 @@
     },
     {
      "ma": "B18.C3",
-     "trang": 84,
+     "trang": 86,
      "nhom": "1. Một số cuộc khởi nghĩa tiêu biểu trong phong trào Cần vương – b) Một số cuộc khởi nghĩa tiêu biểu",
      "dang": "CAU_NHO",
      "de": "1. Quan sát lược đồ hình 18.4, nêu nhận xét của em về phong trào Cần vương chống Pháp cuối thế kỉ XIX.",
@@ -11018,7 +11118,7 @@
     },
     {
      "ma": "B18.C4",
-     "trang": 84,
+     "trang": 86,
      "nhom": "1. Một số cuộc khởi nghĩa tiêu biểu trong phong trào Cần vương – b) Một số cuộc khởi nghĩa tiêu biểu",
      "dang": "CAU_NHO",
      "de": "2. Hãy giới thiệu về một số cuộc khởi nghĩa tiêu biểu trong phong trào Cần vương.",
@@ -11073,7 +11173,7 @@
     },
     {
      "ma": "B18.C5",
-     "trang": 85,
+     "trang": 87,
      "nhom": "2. Khởi nghĩa nông dân Yên Thế (1884 – 1913)",
      "dang": "CAU_NHO",
      "de": "Hãy thể hiện những diễn biến chính của khởi nghĩa nông dân Yên Thế trên trục thời gian và trình bày trước lớp.",
@@ -11081,7 +11181,7 @@
       "kieu": "BUOC",
       "sao": 7,
       "buoc": [
-       "Năm 1884, khởi nghĩa bùng nổ ở Yên Thế (Bắc Giang) dưới sự lãnh đạo của Đề Nắm",
+       "Năm 1884, khởi nghĩa bùng nổ ở vùng Yên Thế dưới sự lãnh đạo của Đề Nắm",
        "Tháng 11 – 1890, nghĩa quân đánh bại trận càn của Pháp ở Cao Thượng",
        "Tháng 12 – 1890, nghĩa quân 3 lần đánh bại quân Pháp ở Hố Chuối",
        "Tháng 10 – 1894 đến tháng 11 – 1895, giảng hoà với Pháp lần thứ nhất",
@@ -11097,7 +11197,7 @@
     },
     {
      "ma": "B18.C6",
-     "trang": 85,
+     "trang": 87,
      "nhom": "Luyện tập",
      "dang": "CAU_NHO",
      "de": "1. Lập và hoàn thành bảng hệ thống (theo gợi ý dưới đây) về các cuộc khởi nghĩa tiêu biểu trong phong trào Cần vương chống Pháp cuối thế kỉ XIX.",
@@ -11122,8 +11222,8 @@
            "vùng Bãi Sậy"
           ],
           "sai": [
-           "huyện Hương Khê (Hà Tĩnh)",
-           "ba làng Mậu Thịnh, Thượng Thọ, Mĩ Khê (Nga Sơn, Thanh Hoá)"
+           "vùng Hương Khê (Hà Tĩnh)",
+           "ba làng Mậu Thịnh, Thượng Thọ, Mĩ Khê (nay thuộc tỉnh Thanh Hoá)"
           ]
          },
          {
@@ -11151,10 +11251,10 @@
          },
          {
           "dung": [
-           "huyện Hương Khê (Hà Tĩnh)"
+           "vùng Hương Khê (Hà Tĩnh)"
           ],
           "sai": [
-           "ba làng Mậu Thịnh, Thượng Thọ, Mĩ Khê (Nga Sơn, Thanh Hoá)",
+           "ba làng Mậu Thịnh, Thượng Thọ, Mĩ Khê (nay thuộc tỉnh Thanh Hoá)",
            "vùng Bãi Sậy"
           ]
          },
@@ -11183,11 +11283,11 @@
          },
          {
           "dung": [
-           "ba làng Mậu Thịnh, Thượng Thọ, Mĩ Khê (Nga Sơn, Thanh Hoá)"
+           "ba làng Mậu Thịnh, Thượng Thọ, Mĩ Khê (nay thuộc tỉnh Thanh Hoá)"
           ],
           "sai": [
            "vùng Bãi Sậy",
-           "huyện Hương Khê (Hà Tĩnh)"
+           "vùng Hương Khê (Hà Tĩnh)"
           ]
          },
          {
@@ -11220,7 +11320,7 @@
     },
     {
      "ma": "B18.C7",
-     "trang": 85,
+     "trang": 87,
      "nhom": "Luyện tập",
      "dang": "CAU_NHO",
      "de": "2. Theo em, cuộc khởi nghĩa nào là tiêu biểu nhất trong phong trào Cần vương? Vì sao?",
@@ -11262,7 +11362,7 @@
     },
     {
      "ma": "B18.C8",
-     "trang": 85,
+     "trang": 87,
      "nhom": "Luyện tập",
      "dang": "CAU_NHO",
      "de": "3. Cuộc khởi nghĩa nông dân Yên Thế có điểm gì giống và khác so với các cuộc khởi nghĩa trong phong trào Cần vương?",
@@ -11349,7 +11449,7 @@
     },
     {
      "ma": "B18.C9",
-     "trang": 85,
+     "trang": 87,
      "nhom": "Vận dụng",
      "dang": "CAU_NHO",
      "de": "Từ sự thất bại của phong trào Cần vương và khởi nghĩa Yên Thế, có thể rút ra bài học gì cho công cuộc đấu tranh giành độc lập sau đó, cũng như công cuộc xây dựng và bảo vệ Tổ quốc hiện nay?",
@@ -11452,7 +11552,7 @@
    "cac_cau": [
     {
      "ma": "B19.C1",
-     "trang": 86,
+     "trang": 88,
      "nhom": "Mở đầu",
      "dang": "CAU_NHO",
      "de": "Năm 1911, người thanh niên yêu nước Nguyễn Tất Thành đã ra đi tìm đường cứu nước. Vậy bối cảnh nào thúc đẩy Người sang phương Tây? Con đường và những hoạt động của Người có gì khác so với các nhà yêu nước tiền bối như Phan Bội Châu, Phan Châu Trinh?",
@@ -11507,7 +11607,7 @@
     },
     {
      "ma": "B19.C2",
-     "trang": 88,
+     "trang": 90,
      "nhom": "1. Tác động của cuộc khai thác thuộc địa lần thứ nhất của thực dân Pháp ở Việt Nam",
      "dang": "CAU_NHO",
      "de": "1. Quan sát hình 19.2 và khai thác tư liệu trên, em biết được điều gì về tình cảnh người lao động Việt Nam trong cuộc khai thác thuộc địa lần thứ nhất của thực dân Pháp?",
@@ -11528,7 +11628,7 @@
     },
     {
      "ma": "B19.C3",
-     "trang": 88,
+     "trang": 90,
      "nhom": "1. Tác động của cuộc khai thác thuộc địa lần thứ nhất của thực dân Pháp ở Việt Nam",
      "dang": "CAU_NHO",
      "de": "2. Hãy nêu tác động của cuộc khai thác thuộc địa lần thứ nhất của thực dân Pháp đối với tình hình Việt Nam đầu thế kỉ XX.",
@@ -11620,7 +11720,7 @@
     },
     {
      "ma": "B19.C4",
-     "trang": 89,
+     "trang": 91,
      "nhom": "2. Hoạt động yêu nước của Phan Bội Châu, Phan Châu Trinh",
      "dang": "CAU_NHO",
      "de": "Phan Bội Châu và Phan Châu Trinh đã có những hoạt động yêu nước nào trong những năm đầu thế kỉ XX?",
@@ -11717,7 +11817,7 @@
     },
     {
      "ma": "B19.C5",
-     "trang": 90,
+     "trang": 92,
      "nhom": "3. Buổi đầu hoạt động cứu nước của Nguyễn Tất Thành",
      "dang": "CAU_NHO",
      "de": "Hãy tóm tắt những hoạt động yêu nước của Nguyễn Tất Thành từ năm 1911 đến năm 1917. Vì sao Nguyễn Tất Thành chọn hướng đi mới, khác với các nhà yêu nước tiền bối?",
@@ -11786,7 +11886,7 @@
     },
     {
      "ma": "B19.C6",
-     "trang": 90,
+     "trang": 92,
      "nhom": "Luyện tập",
      "dang": "CAU_NHO",
      "de": "1. Lập và hoàn thành bảng tóm tắt (theo gợi ý dưới đây) về những tác động của cuộc khai thác thuộc địa lần thứ nhất của thực dân Pháp đối với Việt Nam.",
@@ -11869,7 +11969,7 @@
     },
     {
      "ma": "B19.C7",
-     "trang": 90,
+     "trang": 92,
      "nhom": "Luyện tập",
      "dang": "CAU_NHO",
      "de": "2. Chủ trương cứu nước của Phan Bội Châu và Phan Châu Trinh có điểm gì giống và khác nhau?",
@@ -11924,7 +12024,7 @@
     },
     {
      "ma": "B19.C8",
-     "trang": 90,
+     "trang": 92,
      "nhom": "Vận dụng",
      "dang": "CAU_NHO",
      "de": "Sưu tầm tư liệu (câu chuyện, hình ảnh hoặc con tem, bài thơ, bài hát, câu nói,…) và viết bài thể hiện suy nghĩ của em (khoảng 7 – 10 câu) về một trong ba nhân vật lịch sử trong bài. Em rút ra được bài học gì từ nhân vật đó?"

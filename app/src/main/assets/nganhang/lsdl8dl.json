@@ -2,7 +2,7 @@
  "nguon": "lsdl8dl",
  "mon": "Lịch sử - Địa lý",
  "ten": "SGK Lịch sử và Địa lí 8 phần Địa lí",
- "ban": 1,
+ "ban": 2,
  "doan_van": {},
  "cac_bai": [
   {
@@ -11,7 +11,7 @@
    "cac_cau": [
     {
      "ma": "B1.C1",
-     "trang": 93,
+     "trang": 95,
      "nhom": "Mở đầu",
      "dang": "CAU_NHO",
      "de": "Hãy chia sẻ những hiểu biết của em về vị trí địa lí và phạm vi lãnh thổ của nước ta.",
@@ -70,7 +70,7 @@
           ],
           "sai": [
            "thành phố Đà Nẵng",
-           "tỉnh Kiên Giang"
+           "tỉnh An Giang"
           ]
          }
         ]
@@ -80,13 +80,16 @@
     },
     {
      "ma": "B1.C2",
-     "trang": 94,
+     "trang": 96,
      "nhom": "1. Vị trí địa lí",
      "dang": "CAU_NHO",
      "de": "Quan sát hình 1.1 và dựa vào thông tin mục 1, hãy trình bày đặc điểm vị trí địa lí của Việt Nam.",
+     "hinh": [
+      "lsdl8dl/B1.C2.webp"
+     ],
      "ghep": {
       "kieu": "O",
-      "sao": 6,
+      "sao": 7,
       "dong": [
        {
         "chu": "Nằm ở rìa phía {0} của bán đảo Đông Dương, gần trung tâm khu vực Đông Nam Á.",
@@ -98,6 +101,20 @@
           "sai": [
            "tây",
            "nam"
+          ]
+         }
+        ]
+       },
+       {
+        "chu": "Trên đất liền, có chung đường biên giới với: {0}",
+        "o": [
+         {
+          "dung": [
+           "Trung Quốc, Lào, Cam-pu-chia"
+          ],
+          "sai": [
+           "Trung Quốc, Lào, Thái Lan",
+           "Lào, Cam-pu-chia, Mi-an-ma"
           ]
          }
         ]
@@ -177,99 +194,24 @@
     },
     {
      "ma": "B1.C3",
-     "trang": 95,
+     "trang": 97,
      "nhom": "2. Phạm vi lãnh thổ",
      "dang": "CAU_NHO",
-     "de": "Dựa vào thông tin mục 2 và hình 1.1, hãy:\n1. Cho biết các quốc gia và biển tiếp giáp với phần đất liền của Việt Nam.",
-     "hinh": [
-      "lsdl8dl/B1.C3.webp"
-     ],
+     "de": "Dựa vào thông tin mục 2, bảng 1 và hình 1.1, hãy:\n1. Trình bày phạm vi lãnh thổ của Việt Nam.",
      "ghep": {
       "kieu": "O",
-      "sao": 4,
+      "sao": 6,
       "dong": [
        {
-        "chu": "Phía bắc giáp: {0}",
+        "chu": "Vùng đất gồm phần đất liền và các đảo, quần đảo, tổng diện tích: {0}",
         "o": [
          {
           "dung": [
-           "Trung Quốc"
+           "khoảng 331,3 nghìn km²"
           ],
           "sai": [
-           "Lào",
-           "Thái Lan"
-          ]
-         }
-        ]
-       },
-       {
-        "chu": "Phía tây giáp: {0}",
-        "o": [
-         {
-          "dung": [
-           "Lào"
-          ],
-          "sai": [
-           "Thái Lan",
-           "Mi-an-ma"
-          ]
-         }
-        ]
-       },
-       {
-        "chu": "Phía tây nam giáp: {0}",
-        "o": [
-         {
-          "dung": [
-           "Cam-pu-chia"
-          ],
-          "sai": [
-           "Thái Lan",
-           "Ma-lai-xi-a"
-          ]
-         }
-        ]
-       },
-       {
-        "chu": "Phía đông và phía nam giáp: {0}",
-        "o": [
-         {
-          "dung": [
-           "Biển Đông"
-          ],
-          "sai": [
-           "biển Phi-líp-pin",
-           "biển Gia-va"
-          ]
-         }
-        ]
-       }
-      ]
-     }
-    },
-    {
-     "ma": "B1.C4",
-     "trang": 95,
-     "nhom": "2. Phạm vi lãnh thổ",
-     "dang": "CAU_NHO",
-     "de": "Dựa vào thông tin mục 2 và hình 1.1, hãy:\n2. Mô tả hình dạng lãnh thổ phần đất liền của nước ta.",
-     "hinh": [
-      "lsdl8dl/B1.C3.webp"
-     ],
-     "ghep": {
-      "kieu": "O",
-      "sao": 3,
-      "dong": [
-       {
-        "chu": "Hình dạng: {0}",
-        "o": [
-         {
-          "dung": [
-           "kéo dài theo chiều bắc – nam, hẹp ngang theo chiều đông – tây"
-          ],
-          "sai": [
-           "trải rộng theo chiều đông – tây, ngắn theo chiều bắc – nam",
-           "bề ngang rộng gần như nhau từ phía bắc vào phía nam"
+           "khoảng 1 triệu km²",
+           "khoảng 24,2 nghìn km²"
           ]
          }
         ]
@@ -282,22 +224,124 @@
            "hơn 4 600 km"
           ],
           "sai": [
-           "3 260 km",
+           "khoảng 3 260 km",
            "khoảng 1 400 km"
           ]
          }
         ]
        },
        {
-        "chu": "Đường bờ biển từ Móng Cái đến Hà Tiên dài: {0}",
+        "chu": "Vùng biển có diện tích: {0}",
         "o": [
          {
           "dung": [
-           "3 260 km"
+           "khoảng 1 triệu km²"
           ],
           "sai": [
-           "hơn 4 600 km",
-           "khoảng 1 400 km"
+           "khoảng 331,3 nghìn km²",
+           "khoảng 3 triệu km²"
+          ]
+         }
+        ]
+       },
+       {
+        "chu": "Vùng biển nước ta chiếm: {0}",
+        "o": [
+         {
+          "dung": [
+           "gần 30% diện tích Biển Đông"
+          ],
+          "sai": [
+           "gần 3% diện tích Biển Đông",
+           "hơn 50% diện tích Biển Đông"
+          ]
+         }
+        ]
+       },
+       {
+        "chu": "Đường bờ biển dài khoảng 3 260 km, kéo dài từ: {0}",
+        "o": [
+         {
+          "dung": [
+           "Quảng Ninh đến An Giang"
+          ],
+          "sai": [
+           "Quảng Ninh đến Cà Mau",
+           "Hải Phòng đến An Giang"
+          ]
+         }
+        ]
+       },
+       {
+        "chu": "Vùng trời trên biển được xác định bằng: {0}",
+        "o": [
+         {
+          "dung": [
+           "ranh giới bên ngoài của lãnh hải"
+          ],
+          "sai": [
+           "các đường biên giới trên đất liền",
+           "đường bờ biển của phần đất liền"
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "ma": "B1.C4",
+     "trang": 97,
+     "nhom": "2. Phạm vi lãnh thổ",
+     "dang": "CAU_NHO",
+     "de": "Dựa vào thông tin mục 2, bảng 1 và hình 1.1, hãy:\n2. Cho biết số lượng các tỉnh, thành phố của nước ta. Tỉnh hoặc thành phố nào có diện tích lớn nhất, nhỏ nhất nước ta?",
+     "hinh": [
+      "lsdl8dl/B1.C4.webp"
+     ],
+     "ghep": {
+      "kieu": "O",
+      "sao": 3,
+      "dong": [
+       {
+        "chu": "Số tỉnh, thành phố của nước ta năm 2025: {0}",
+        "o": [
+         {
+          "dung": [
+           "34"
+          ],
+          "sai": [
+           "63",
+           "28"
+          ]
+         }
+        ]
+       },
+       {
+        "chu": "Tỉnh, thành phố có diện tích lớn nhất: {0}",
+        "o": [
+         {
+          "dung": [
+           "Lâm Đồng"
+          ],
+          "sai": [
+           "Gia Lai",
+           "Đắk Lắk",
+           "Nghệ An"
+          ]
+         }
+        ]
+       },
+       {
+        "chu": "Tỉnh, thành phố có diện tích nhỏ nhất: {0}",
+        "o": [
+         {
+          "dung": [
+           "Hưng Yên"
+          ],
+          "sai": [
+           "Hải Phòng",
+           "Hà Nội",
+           "Bắc Ninh"
           ]
          }
         ]
@@ -307,7 +351,7 @@
     },
     {
      "ma": "B1.C5",
-     "trang": 96,
+     "trang": 98,
      "nhom": "3. Ảnh hưởng của vị trí địa lí và phạm vi lãnh thổ đối với sự hình thành đặc điểm địa lí tự nhiên Việt Nam",
      "dang": "CAU_NHO",
      "de": "Dựa vào thông tin mục 3 và hình 1.1, hãy phân tích ảnh hưởng của vị trí địa lí và phạm vi lãnh thổ đối với sự hình thành đặc điểm khí hậu, sinh vật và đất ở nước ta.",
@@ -390,7 +434,7 @@
     },
     {
      "ma": "B1.C6",
-     "trang": 96,
+     "trang": 98,
      "nhom": "Luyện tập",
      "dang": "CAU_NHO",
      "de": "Vẽ sơ đồ thể hiện ảnh hưởng của vị trí địa lí và phạm vi lãnh thổ tới đặc điểm tự nhiên Việt Nam.",
@@ -459,7 +503,7 @@
     },
     {
      "ma": "B1.C7",
-     "trang": 96,
+     "trang": 98,
      "nhom": "Vận dụng",
      "dang": "CAU_NHO",
      "de": "Tìm hiểu về những thuận lợi của vị trí địa lí nước ta trong việc giao lưu với các nước trong khu vực và trên thế giới.",
@@ -562,10 +606,10 @@
    "cac_cau": [
     {
      "ma": "B2.C1",
-     "trang": 97,
+     "trang": 99,
      "nhom": "Mở đầu",
      "dang": "CAU_NHO",
-     "de": "Hãy kể tên một số đỉnh núi cao, đồng bằng lớn ở nước ta mà em biết.",
+     "de": "Địa hình nước ta là kết quả của các quá trình địa chất lâu dài trong môi trường nhiệt đới ẩm gió mùa nên rất đa dạng và phức tạp. Hãy kể tên một số đỉnh núi cao, đồng bằng lớn ở nước ta mà em biết.",
      "ghep": {
       "kieu": "O",
       "sao": 4,
@@ -631,7 +675,7 @@
     },
     {
      "ma": "B2.C2",
-     "trang": 99,
+     "trang": 101,
      "nhom": "1. Đặc điểm chung của địa hình",
      "dang": "CAU_NHO",
      "de": "Dựa vào thông tin mục 1 và hình 2.1, hãy:\n1. Xác định vị trí một số dãy núi có hướng tây bắc – đông nam và hướng vòng cung trên bản đồ.",
@@ -742,7 +786,7 @@
     },
     {
      "ma": "B2.C3",
-     "trang": 99,
+     "trang": 101,
      "nhom": "1. Đặc điểm chung của địa hình",
      "dang": "CAU_NHO",
      "de": "Dựa vào thông tin mục 1 và hình 2.1, hãy:\n2. Trình bày một trong những đặc điểm của địa hình Việt Nam.",
@@ -820,7 +864,7 @@
     },
     {
      "ma": "B2.C4",
-     "trang": 99,
+     "trang": 101,
      "nhom": "1. Đặc điểm chung của địa hình",
      "dang": "CAU_NHO",
      "de": "Dựa vào thông tin mục 1 và hình 2.1, hãy:\n3. Lấy ví dụ thể hiện tác động của con người đến địa hình nước ta.",
@@ -843,7 +887,7 @@
         ]
        },
        {
-        "chu": "Động Phong Nha (Quảng Bình): {0}",
+        "chu": "Động Phong Nha (Quảng Trị): {0}",
         "o": [
          {
           "dung": [
@@ -917,7 +961,7 @@
     },
     {
      "ma": "B2.C5",
-     "trang": 102,
+     "trang": 104,
      "nhom": "2. Các khu vực địa hình – a) Địa hình đồi núi",
      "dang": "CAU_NHO",
      "de": "Đọc thông tin mục a và quan sát hình 2.4, 2.6, hãy:\n1. Xác định phạm vi của các vùng đồi núi ở nước ta trên bản đồ.",
@@ -986,7 +1030,7 @@
     },
     {
      "ma": "B2.C6",
-     "trang": 102,
+     "trang": 104,
      "nhom": "2. Các khu vực địa hình – a) Địa hình đồi núi",
      "dang": "CAU_NHO",
      "de": "Đọc thông tin mục a và quan sát hình 2.4, 2.6, hãy:\n2. Trình bày đặc điểm địa hình của các khu vực đồi núi ở nước ta.",
@@ -1058,7 +1102,7 @@
            "bán bình nguyên Đông Nam Bộ với các thềm phù sa cổ"
           ],
           "sai": [
-           "vùng đồi trung du ở Phú Thọ, Bắc Giang phát triển mở rộng",
+           "vùng đồi trung du ở Phú Thọ phát triển mở rộng",
            "các cánh đồng, thung lũng các-xtơ xen giữa núi đá vôi"
           ]
          }
@@ -1069,10 +1113,10 @@
     },
     {
      "ma": "B2.C7",
-     "trang": 104,
+     "trang": 106,
      "nhom": "2. Các khu vực địa hình – b) Địa hình đồng bằng",
      "dang": "CAU_NHO",
-     "de": "Đọc thông tin mục b và quan sát các hình 2.1 (trang 98), 2.7, 2.8, hãy:\n1. Xác định vị trí và phạm vi của các khu vực địa hình đồng bằng trên bản đồ.",
+     "de": "Đọc thông tin mục b và quan sát các hình 2.1 (trang 100), 2.7, 2.8, hãy:\n1. Xác định vị trí và phạm vi của các khu vực địa hình đồng bằng trên bản đồ.",
      "ghep": {
       "kieu": "O",
       "sao": 6,
@@ -1151,10 +1195,10 @@
     },
     {
      "ma": "B2.C8",
-     "trang": 104,
+     "trang": 106,
      "nhom": "2. Các khu vực địa hình – b) Địa hình đồng bằng",
      "dang": "CAU_NHO",
-     "de": "Đọc thông tin mục b và quan sát các hình 2.1 (trang 98), 2.7, 2.8, hãy:\n2. Trình bày đặc điểm địa hình của một trong các khu vực đồng bằng ở nước ta.",
+     "de": "Đọc thông tin mục b và quan sát các hình 2.1 (trang 100), 2.7, 2.8, hãy:\n2. Trình bày đặc điểm địa hình của một trong các khu vực đồng bằng ở nước ta.",
      "ghep": {
       "kieu": "O",
       "sao": 4,
@@ -1220,7 +1264,7 @@
     },
     {
      "ma": "B2.C9",
-     "trang": 105,
+     "trang": 107,
      "nhom": "2. Các khu vực địa hình – c) Địa hình bờ biển và thềm lục địa",
      "dang": "CAU_NHO",
      "de": "Dựa vào thông tin mục c, hãy:\n1. Trình bày đặc điểm các kiểu địa hình bờ biển của nước ta.",
@@ -1229,7 +1273,7 @@
       "sao": 6,
       "dong": [
        {
-        "chu": "Bờ biển nước ta dài {0}, từ Móng Cái đến Hà Tiên.",
+        "chu": "Bờ biển nước ta dài {0}, kéo dài từ Quảng Ninh đến An Giang.",
         "o": [
          {
           "dung": [
@@ -1250,7 +1294,7 @@
            "các châu thổ sông Hồng, sông Cửu Long"
           ],
           "sai": [
-           "chân núi, hải đảo, như từ Đà Nẵng đến Vũng Tàu"
+           "chân núi, hải đảo, như từ Đà Nẵng đến Thành phố Hồ Chí Minh"
           ],
           "hai": true
          },
@@ -1270,7 +1314,7 @@
         "o": [
          {
           "dung": [
-           "chân núi, hải đảo, như từ Đà Nẵng đến Vũng Tàu"
+           "chân núi, hải đảo, như từ Đà Nẵng đến Thành phố Hồ Chí Minh"
           ],
           "sai": [
            "các châu thổ sông Hồng, sông Cửu Long"
@@ -1307,7 +1351,7 @@
     },
     {
      "ma": "B2.C10",
-     "trang": 105,
+     "trang": 107,
      "nhom": "2. Các khu vực địa hình – c) Địa hình bờ biển và thềm lục địa",
      "dang": "CAU_NHO",
      "de": "Dựa vào thông tin mục c, hãy:\n2. Nêu đặc điểm của thềm lục địa nước ta.",
@@ -1325,7 +1369,7 @@
     },
     {
      "ma": "B2.C11",
-     "trang": 108,
+     "trang": 110,
      "nhom": "3. Ảnh hưởng của sự phân hoá địa hình đối với sự phân hoá tự nhiên và khai thác kinh tế – b) Đối với khai thác kinh tế",
      "dang": "CAU_NHO",
      "de": "Đọc thông tin mục b, hãy lấy ví dụ về ảnh hưởng của địa hình đối với khai thác kinh tế ở một trong những khu vực địa hình của nước ta.",
@@ -1436,7 +1480,7 @@
     },
     {
      "ma": "B2.C12",
-     "trang": 108,
+     "trang": 110,
      "nhom": "Luyện tập",
      "dang": "CAU_NHO",
      "de": "Lựa chọn và so sánh đặc điểm địa hình giữa vùng núi Đông Bắc với vùng núi Tây Bắc hoặc đồng bằng sông Hồng với đồng bằng sông Cửu Long.",
@@ -1519,7 +1563,7 @@
     },
     {
      "ma": "B2.C13",
-     "trang": 108,
+     "trang": 110,
      "nhom": "Vận dụng",
      "dang": "CAU_NHO",
      "de": "Tìm hiểu ảnh hưởng của các dạng địa hình ở địa phương em đến phát triển kinh tế.",
@@ -1595,7 +1639,7 @@
    "cac_cau": [
     {
      "ma": "B3.C1",
-     "trang": 109,
+     "trang": 111,
      "nhom": "Mở đầu",
      "dang": "CAU_NHO",
      "de": "Hãy kể tên một số khoáng sản ở nước ta mà em biết. Các khoáng sản đó phân bố ở đâu trên lãnh thổ nước ta?",
@@ -1618,7 +1662,7 @@
         ]
        },
        {
-        "chu": "Vùng thềm lục địa phía đông nam có: {0}",
+        "chu": "Vùng thềm lục địa có nhiều: {0}",
         "o": [
          {
           "dung": [
@@ -1632,7 +1676,7 @@
         ]
        },
        {
-        "chu": "Tây Nguyên (Đắk Nông, Lâm Đồng) có nhiều: {0}",
+        "chu": "Tây Nguyên (Gia Lai, Lâm Đồng) có nhiều: {0}",
         "o": [
          {
           "dung": [
@@ -1664,7 +1708,7 @@
     },
     {
      "ma": "B3.C2",
-     "trang": 110,
+     "trang": 111,
      "nhom": "1. Đặc điểm chung của khoáng sản Việt Nam",
      "dang": "CAU_NHO",
      "de": "Dựa vào các kiến thức đã học (về vị trí địa lí, địa hình,…), thông tin mục 1 và hình 3.3, hãy trình bày và giải thích đặc điểm chung của tài nguyên khoáng sản ở nước ta.",
@@ -1756,7 +1800,7 @@
     },
     {
      "ma": "B3.C3",
-     "trang": 110,
+     "trang": 112,
      "nhom": "2. Đặc điểm phân bố các loại khoáng sản chủ yếu",
      "dang": "CAU_NHO",
      "de": "Dựa vào thông tin trong mục 2 và hình 3.3, hãy phân tích đặc điểm phân bố các loại khoáng sản chủ yếu của Việt Nam.",
@@ -1772,8 +1816,8 @@
            "bể than Quảng Ninh"
           ],
           "sai": [
-           "Tây Nguyên (Đắk Nông, Lâm Đồng, Gia Lai, Kon Tum)",
-           "thềm lục địa phía đông nam"
+           "Tây Nguyên (Gia Lai, Lâm Đồng)",
+           "vùng thềm lục địa"
           ]
          }
         ]
@@ -1783,7 +1827,7 @@
         "o": [
          {
           "dung": [
-           "thềm lục địa phía đông nam"
+           "vùng thềm lục địa"
           ],
           "sai": [
            "bể than Quảng Ninh",
@@ -1797,11 +1841,11 @@
         "o": [
          {
           "dung": [
-           "Tây Nguyên (Đắk Nông, Lâm Đồng, Gia Lai, Kon Tum)"
+           "Tây Nguyên (Gia Lai, Lâm Đồng)"
           ],
           "sai": [
-           "thềm lục địa phía đông nam",
-           "rải rác ven biển từ Quảng Ninh đến Bà Rịa – Vũng Tàu"
+           "vùng thềm lục địa",
+           "rải rác ven biển từ Quảng Ninh đến Thành phố Hồ Chí Minh"
           ]
          }
         ]
@@ -1811,11 +1855,11 @@
         "o": [
          {
           "dung": [
-           "Đông Bắc (Thái Nguyên, Lào Cai, Hà Giang) và Hà Tĩnh"
+           "Đông Bắc (Thái Nguyên, Lào Cai, Tuyên Quang) và Hà Tĩnh"
           ],
           "sai": [
-           "Tây Nguyên (Đắk Nông, Lâm Đồng, Gia Lai, Kon Tum)",
-           "thềm lục địa phía đông nam"
+           "Tây Nguyên (Gia Lai, Lâm Đồng)",
+           "vùng thềm lục địa"
           ]
          }
         ]
@@ -1828,8 +1872,8 @@
            "tập trung ở Lào Cai"
           ],
           "sai": [
-           "Tây Nguyên (Đắk Nông, Lâm Đồng, Gia Lai, Kon Tum)",
-           "thềm lục địa phía đông nam"
+           "Tây Nguyên (Gia Lai, Lâm Đồng)",
+           "vùng thềm lục địa"
           ]
          }
         ]
@@ -1839,11 +1883,11 @@
         "o": [
          {
           "dung": [
-           "rải rác ven biển từ Quảng Ninh đến Bà Rịa – Vũng Tàu"
+           "rải rác ven biển từ Quảng Ninh đến Thành phố Hồ Chí Minh"
           ],
           "sai": [
-           "Tây Nguyên (Đắk Nông, Lâm Đồng, Gia Lai, Kon Tum)",
-           "thềm lục địa phía đông nam"
+           "Tây Nguyên (Gia Lai, Lâm Đồng)",
+           "vùng thềm lục địa"
           ]
          }
         ]
@@ -1856,8 +1900,8 @@
            "vùng núi phía Bắc và Bắc Trung Bộ"
           ],
           "sai": [
-           "thềm lục địa phía đông nam",
-           "Tây Nguyên (Đắk Nông, Lâm Đồng, Gia Lai, Kon Tum)"
+           "vùng thềm lục địa",
+           "Tây Nguyên (Gia Lai, Lâm Đồng)"
           ]
          }
         ]
@@ -1867,7 +1911,7 @@
     },
     {
      "ma": "B3.C4",
-     "trang": 112,
+     "trang": 114,
      "nhom": "3. Vấn đề sử dụng hợp lí tài nguyên khoáng sản",
      "dang": "CAU_NHO",
      "de": "Dựa vào thông tin mục 3, hãy phân tích vấn đề sử dụng hợp lí tài nguyên khoáng sản ở Việt Nam.",
@@ -1978,7 +2022,7 @@
     },
     {
      "ma": "B3.C5",
-     "trang": 112,
+     "trang": 114,
      "nhom": "Luyện tập",
      "dang": "CAU_NHO",
      "de": "Hãy vẽ sơ đồ thể hiện sự đa dạng của tài nguyên khoáng sản Việt Nam.",
@@ -2111,7 +2155,7 @@
     },
     {
      "ma": "B3.C6",
-     "trang": 112,
+     "trang": 114,
      "nhom": "Vận dụng",
      "dang": "CAU_NHO",
      "de": "Tìm hiểu về một loại khoáng sản chủ yếu ở Việt Nam (ý nghĩa, trữ lượng, phân bố, tình hình khai thác, sử dụng,...).",
@@ -2186,7 +2230,7 @@
    "cac_cau": [
     {
      "ma": "B4.C1",
-     "trang": 113,
+     "trang": 115,
      "nhom": "Mở đầu",
      "dang": "CAU_NHO",
      "de": "Khí hậu Việt Nam mang tính chất nhiệt đới ẩm gió mùa và có sự phân hoá đa dạng. Các tính chất đó được biểu hiện như thế nào? Hãy liên hệ với khí hậu ở địa phương em.",
@@ -2289,7 +2333,7 @@
     },
     {
      "ma": "B4.C2",
-     "trang": 114,
+     "trang": 115,
      "nhom": "1. Khí hậu nhiệt đới ẩm gió mùa – a) Tính chất nhiệt đới",
      "dang": "CAU_NHO",
      "de": "Dựa vào thông tin mục a, bảng 4.1, hãy trình bày tính chất nhiệt đới của khí hậu Việt Nam.",
@@ -2361,7 +2405,7 @@
     },
     {
      "ma": "B4.C3",
-     "trang": 114,
+     "trang": 116,
      "nhom": "1. Khí hậu nhiệt đới ẩm gió mùa – b) Tính chất ẩm",
      "dang": "CAU_NHO",
      "de": "Dựa vào thông tin mục b và bảng 4.2, hãy nêu tính chất ẩm của khí hậu nước ta.",
@@ -2434,7 +2478,7 @@
     },
     {
      "ma": "B4.C4",
-     "trang": 115,
+     "trang": 117,
      "nhom": "1. Khí hậu nhiệt đới ẩm gió mùa – c) Tính chất gió mùa",
      "dang": "CAU_NHO",
      "de": "Dựa vào thông tin mục c và hình 4.1, hãy trình bày đặc điểm gió mùa của khí hậu Việt Nam.",
@@ -2526,7 +2570,7 @@
     },
     {
      "ma": "B4.C5",
-     "trang": 117,
+     "trang": 119,
      "nhom": "2. Sự phân hoá đa dạng của khí hậu Việt Nam",
      "dang": "CAU_NHO",
      "de": "Dựa vào thông tin mục 2 và hình 4.2, hãy:\n1. Trình bày sự phân hoá khí hậu (nhiệt độ, lượng mưa) ở hai trạm khí tượng: Lào Cai, Sa Pa.",
@@ -2612,7 +2656,7 @@
     },
     {
      "ma": "B4.C6",
-     "trang": 117,
+     "trang": 119,
      "nhom": "2. Sự phân hoá đa dạng của khí hậu Việt Nam",
      "dang": "CAU_NHO",
      "de": "Dựa vào thông tin mục 2 và hình 4.2, hãy:\n2. Chứng minh sự phân hoá đa dạng của khí hậu Việt Nam.",
@@ -2695,7 +2739,7 @@
     },
     {
      "ma": "B4.C7",
-     "trang": 117,
+     "trang": 119,
      "nhom": "Luyện tập",
      "dang": "CAU_NHO",
      "de": "Dựa vào bảng 4.1, hãy nhận xét sự khác nhau về chế độ nhiệt (nhiệt độ trung bình năm; nhiệt độ trung bình tháng nóng nhất, lạnh nhất; biên độ nhiệt độ năm) giữa Lạng Sơn và Cà Mau.",
@@ -2817,7 +2861,7 @@
     },
     {
      "ma": "B4.C8",
-     "trang": 117,
+     "trang": 119,
      "nhom": "Vận dụng",
      "dang": "CAU_NHO",
      "de": "Tìm hiểu và cho biết đặc điểm khí hậu ở địa phương em.",
@@ -2889,277 +2933,185 @@
   },
   {
    "chuong": "Chương 2. Khí hậu và thuỷ văn Việt Nam",
-   "bai": "Bài 5. Thực hành: Vẽ và phân tích biểu đồ khí hậu",
+   "bai": "Bài 5. Thực hành: Đọc biểu đồ khí hậu",
    "cac_cau": [
     {
      "ma": "B5.C1",
-     "trang": 118,
-     "nhom": "Trạm Láng",
+     "trang": 120,
+     "nhom": "Câu hỏi",
      "dang": "CAU_NHO",
-     "de": "Cho bảng số liệu sau:\nNhiệt độ, lượng mưa trung bình các tháng trong năm của một số trạm khí tượng ở Việt Nam\nChọn một trong ba trạm khí tượng trên, hãy:\n– Vẽ biểu đồ khí hậu: nhiệt độ trung bình các tháng thể hiện bằng đường, lượng mưa các tháng thể hiện bằng cột.\n– Nhận xét biểu đồ:\n+ Nhiệt độ trung bình năm\n+ Biên độ nhiệt độ trung bình năm\n+ Tổng lượng mưa trung bình năm\n+ Thời gian mùa mưa (mùa mưa là thời gian có 3 tháng liên tục trở lên có lượng mưa trên 100 mm)",
+     "de": "Dựa vào hình 5, hãy:\n– Đọc biểu đồ nhiệt độ, lượng mưa của một số trạm khí tượng.\n– So sánh đặc điểm nhiệt độ, lượng mưa của các địa điểm trên.",
      "hinh": [
-      "lsdl8dl/B5.bang.webp",
-      "lsdl8dl/B5.C1.hinh1-2.webp",
-      "lsdl8dl/B5.C1.hinh3-4.webp"
+      "lsdl8dl/B5.C1.1.webp",
+      "lsdl8dl/B5.C1.2.webp"
      ],
      "ghep": {
       "kieu": "O",
-      "sao": 5,
+      "sao": 13,
       "dong": [
        {
-        "chu": "Biểu đồ khí hậu trạm Láng (TP Hà Nội): {0}",
+        "chu": "Láng (Hà Nội): nhiệt độ trung bình năm {0}, mưa nhiều nhất vào {1}.",
         "o": [
          {
           "dung": [
-           "Hình 3"
+           "23,9 °C"
           ],
           "sai": [
-           "Hình 1",
-           "Hình 2",
-           "Hình 4"
+           "22,6 °C",
+           "28,1 °C"
+          ]
+         },
+         {
+          "dung": [
+           "tháng 8"
+          ],
+          "sai": [
+           "tháng 7",
+           "tháng 6"
           ]
          }
         ]
        },
        {
-        "chu": "Nhiệt độ trung bình năm: {0}",
-        "o": [
-         {
-          "dung": [
-           "24,5 °C"
-          ],
-          "sai": [
-           "23,6 °C",
-           "293,9 °C",
-           "30,0 °C"
-          ]
-         }
-        ]
-       },
-       {
-        "chu": "Biên độ nhiệt độ trung bình năm: {0}",
-        "o": [
-         {
-          "dung": [
-           "12,9 °C"
-          ],
-          "sai": [
-           "12,7 °C",
-           "11,2 °C"
-          ]
-         }
-        ]
-       },
-       {
-        "chu": "Tổng lượng mưa trung bình năm: {0}",
-        "o": [
-         {
-          "dung": [
-           "1 650,2 mm"
-          ],
-          "sai": [
-           "1 624,4 mm",
-           "1 389,2 mm",
-           "137,5 mm"
-          ]
-         }
-        ]
-       },
-       {
-        "chu": "Thời gian mùa mưa: {0}",
-        "o": [
-         {
-          "dung": [
-           "tháng 5 đến tháng 10"
-          ],
-          "sai": [
-           "tháng 6 đến tháng 8",
-           "tháng 4 đến tháng 10",
-           "tháng 5 đến tháng 9"
-          ]
-         }
-        ]
-       }
-      ]
-     }
-    },
-    {
-     "ma": "B5.C2",
-     "trang": 118,
-     "nhom": "Trạm Tân Sơn Hoà",
-     "dang": "CAU_NHO",
-     "de": "Cho bảng số liệu sau:\nNhiệt độ, lượng mưa trung bình các tháng trong năm của một số trạm khí tượng ở Việt Nam\nChọn một trong ba trạm khí tượng trên, hãy:\n– Vẽ biểu đồ khí hậu: nhiệt độ trung bình các tháng thể hiện bằng đường, lượng mưa các tháng thể hiện bằng cột.\n– Nhận xét biểu đồ:\n+ Nhiệt độ trung bình năm\n+ Biên độ nhiệt độ trung bình năm\n+ Tổng lượng mưa trung bình năm\n+ Thời gian mùa mưa (mùa mưa là thời gian có 3 tháng liên tục trở lên có lượng mưa trên 100 mm)",
-     "hinh": [
-      "lsdl8dl/B5.bang.webp",
-      "lsdl8dl/B5.C2.hinh1-2.webp",
-      "lsdl8dl/B5.C2.hinh3-4.webp"
-     ],
-     "ghep": {
-      "kieu": "O",
-      "sao": 5,
-      "dong": [
-       {
-        "chu": "Biểu đồ khí hậu trạm Tân Sơn Hoà (TP Hồ Chí Minh): {0}",
-        "o": [
-         {
-          "dung": [
-           "Hình 1"
-          ],
-          "sai": [
-           "Hình 2",
-           "Hình 3",
-           "Hình 4"
-          ]
-         }
-        ]
-       },
-       {
-        "chu": "Nhiệt độ trung bình năm: {0}",
+        "chu": "Tân Sơn Hoà (Thành phố Hồ Chí Minh): nhiệt độ trung bình năm {0}, mùa mưa từ {1}.",
         "o": [
          {
           "dung": [
            "28,1 °C"
           ],
           "sai": [
-           "28,4 °C",
-           "337,1 °C",
-           "29,8 °C"
+           "23,9 °C",
+           "22,2 °C"
           ]
-         }
-        ]
-       },
-       {
-        "chu": "Biên độ nhiệt độ trung bình năm: {0}",
-        "o": [
-         {
-          "dung": [
-           "2,9 °C"
-          ],
-          "sai": [
-           "2,7 °C",
-           "2,5 °C"
-          ]
-         }
-        ]
-       },
-       {
-        "chu": "Tổng lượng mưa trung bình năm: {0}",
-        "o": [
-         {
-          "dung": [
-           "1 963,6 mm"
-          ],
-          "sai": [
-           "1 917,4 mm",
-           "1 781,0 mm",
-           "163,6 mm"
-          ]
-         }
-        ]
-       },
-       {
-        "chu": "Thời gian mùa mưa: {0}",
-        "o": [
+         },
          {
           "dung": [
            "tháng 5 đến tháng 11"
           ],
           "sai": [
-           "tháng 5 đến tháng 10",
-           "tháng 4 đến tháng 11",
-           "tháng 6 đến tháng 10"
-          ]
-         }
-        ]
-       }
-      ]
-     }
-    },
-    {
-     "ma": "B5.C3",
-     "trang": 118,
-     "nhom": "Trạm Trường Sa",
-     "dang": "CAU_NHO",
-     "de": "Cho bảng số liệu sau:\nNhiệt độ, lượng mưa trung bình các tháng trong năm của một số trạm khí tượng ở Việt Nam\nChọn một trong ba trạm khí tượng trên, hãy:\n– Vẽ biểu đồ khí hậu: nhiệt độ trung bình các tháng thể hiện bằng đường, lượng mưa các tháng thể hiện bằng cột.\n– Nhận xét biểu đồ:\n+ Nhiệt độ trung bình năm\n+ Biên độ nhiệt độ trung bình năm\n+ Tổng lượng mưa trung bình năm\n+ Thời gian mùa mưa (mùa mưa là thời gian có 3 tháng liên tục trở lên có lượng mưa trên 100 mm)",
-     "hinh": [
-      "lsdl8dl/B5.bang.webp",
-      "lsdl8dl/B5.C3.hinh1-2.webp",
-      "lsdl8dl/B5.C3.hinh3-4.webp"
-     ],
-     "ghep": {
-      "kieu": "O",
-      "sao": 5,
-      "dong": [
-       {
-        "chu": "Biểu đồ khí hậu trạm Trường Sa (tỉnh Khánh Hoà): {0}",
-        "o": [
-         {
-          "dung": [
-           "Hình 4"
-          ],
-          "sai": [
-           "Hình 1",
-           "Hình 2",
-           "Hình 3"
+           "tháng 12 đến tháng 4 năm sau",
+           "tháng 9 đến tháng 12"
           ]
          }
         ]
        },
        {
-        "chu": "Nhiệt độ trung bình năm: {0}",
+        "chu": "Móng Cái (Quảng Ninh): tổng lượng mưa năm {0}, mưa nhiều nhất vào {1}.",
         "o": [
          {
           "dung": [
-           "28,2 °C"
+           "2 661 mm"
           ],
           "sai": [
-           "337,8 °C",
-           "29,5 °C",
-           "26,8 °C"
+           "1 964 mm",
+           "1 670 mm"
+          ]
+         },
+         {
+          "dung": [
+           "tháng 7"
+          ],
+          "sai": [
+           "tháng 8",
+           "tháng 6"
           ]
          }
         ]
        },
        {
-        "chu": "Biên độ nhiệt độ trung bình năm: {0}",
+        "chu": "Điện Biên (Điện Biên): nhiệt độ trung bình năm {0}, tổng lượng mưa năm {1}.",
         "o": [
          {
           "dung": [
-           "2,7 °C"
+           "22,2 °C"
           ],
           "sai": [
-           "2,4 °C",
-           "2,3 °C"
+           "22,6 °C",
+           "23,9 °C"
+          ]
+         },
+         {
+          "dung": [
+           "1 560 mm"
+          ],
+          "sai": [
+           "1 670 mm",
+           "2 661 mm"
           ]
          }
         ]
        },
        {
-        "chu": "Tổng lượng mưa trung bình năm: {0}",
+        "chu": "Trạm có nhiệt độ trung bình năm cao nhất: {0}",
         "o": [
          {
           "dung": [
-           "2 747,1 mm"
+           "Tân Sơn Hoà"
           ],
           "sai": [
-           "2 242,1 mm",
-           "2 311,3 mm",
-           "228,9 mm"
+           "Láng",
+           "Móng Cái",
+           "Điện Biên"
           ]
          }
         ]
        },
        {
-        "chu": "Thời gian mùa mưa: {0}",
+        "chu": "Trạm có tổng lượng mưa năm lớn nhất: {0}",
         "o": [
          {
           "dung": [
-           "tháng 5 đến tháng 1 năm sau"
+           "Móng Cái"
           ],
           "sai": [
-           "tháng 7 đến tháng 12",
-           "tháng 3 đến tháng 12",
-           "tháng 10 đến tháng 2 năm sau"
+           "Láng",
+           "Tân Sơn Hoà",
+           "Điện Biên"
+          ]
+         }
+        ]
+       },
+       {
+        "chu": "Trạm có nhiệt độ trung bình năm thấp nhất và tổng lượng mưa năm ít nhất: {0}",
+        "o": [
+         {
+          "dung": [
+           "Điện Biên"
+          ],
+          "sai": [
+           "Láng",
+           "Tân Sơn Hoà",
+           "Móng Cái"
+          ]
+         }
+        ]
+       },
+       {
+        "chu": "Điểm giống nhau của cả bốn trạm: {0}",
+        "o": [
+         {
+          "dung": [
+           "mưa nhiều từ khoảng tháng 5 đến tháng 10"
+          ],
+          "sai": [
+           "mưa nhiều từ khoảng tháng 11 đến tháng 4 năm sau",
+           "lượng mưa các tháng gần bằng nhau",
+           "đều có một mùa đông lạnh"
+          ]
+         }
+        ]
+       },
+       {
+        "chu": "Khác với ba trạm còn lại, Tân Sơn Hoà: {0}",
+        "o": [
+         {
+          "dung": [
+           "nóng quanh năm, biên độ nhiệt độ năm nhỏ"
+          ],
+          "sai": [
+           "có mùa đông lạnh, biên độ nhiệt độ năm lớn",
+           "có tổng lượng mưa năm lớn nhất",
+           "có nhiệt độ trung bình năm thấp nhất"
           ]
          }
         ]
@@ -3175,10 +3127,10 @@
    "cac_cau": [
     {
      "ma": "B6.C1",
-     "trang": 119,
+     "trang": 121,
      "nhom": "Mở đầu",
      "dang": "CAU_NHO",
-     "de": "Hãy kể tên một số sông, hồ, đầm ở nước ta mà em biết.",
+     "de": "Nước ta có hệ thống sông, hồ, đầm, nước ngầm phong phú với nguồn nước dồi dào. Đây là tài nguyên có ý nghĩa quan trọng đối với đời sống và sản xuất. Hãy kể tên một số sông, hồ, đầm ở nước ta mà em biết.",
      "ghep": {
       "kieu": "O",
       "sao": 6,
@@ -3272,7 +3224,7 @@
     },
     {
      "ma": "B6.C2",
-     "trang": 119,
+     "trang": 121,
      "nhom": "1. Sông ngòi – a) Đặc điểm chung",
      "dang": "CAU_NHO",
      "de": "Đọc thông tin mục a và quan sát hình 6.1, hãy:\n1. Xác định phạm vi lưu vực của ba hệ thống sông: Hồng, Thu Bồn, Mê Công ở lãnh thổ Việt Nam trên bản đồ.",
@@ -3293,7 +3245,7 @@
            "vùng núi phía Bắc và đồng bằng sông Hồng"
           ],
           "sai": [
-           "chủ yếu ở tỉnh Quảng Nam, miền Trung",
+           "chủ yếu ở duyên hải miền Trung",
            "Tây Nguyên và đồng bằng sông Cửu Long",
            "Đông Nam Bộ và phía nam Tây Nguyên"
           ]
@@ -3305,7 +3257,7 @@
         "o": [
          {
           "dung": [
-           "chủ yếu ở tỉnh Quảng Nam, miền Trung"
+           "chủ yếu ở duyên hải miền Trung"
           ],
           "sai": [
            "vùng núi phía Bắc và đồng bằng sông Hồng",
@@ -3324,7 +3276,7 @@
           ],
           "sai": [
            "vùng núi phía Bắc và đồng bằng sông Hồng",
-           "chủ yếu ở tỉnh Quảng Nam, miền Trung",
+           "chủ yếu ở duyên hải miền Trung",
            "Đông Nam Bộ và phía nam Tây Nguyên"
           ]
          }
@@ -3335,7 +3287,7 @@
     },
     {
      "ma": "B6.C3",
-     "trang": 119,
+     "trang": 121,
      "nhom": "1. Sông ngòi – a) Đặc điểm chung",
      "dang": "CAU_NHO",
      "de": "Đọc thông tin mục a và quan sát hình 6.1, hãy:\n2. Trình bày đặc điểm mạng lưới sông ngòi nước ta.",
@@ -3404,7 +3356,7 @@
     },
     {
      "ma": "B6.C4",
-     "trang": 124,
+     "trang": 126,
      "nhom": "1. Sông ngòi – b) Một số hệ thống sông lớn",
      "dang": "CAU_NHO",
      "de": "Dựa vào thông tin và hình 6.3, 6.5, 6.7 trong mục b, hãy phân tích đặc điểm mạng lưới và chế độ nước của một trong ba hệ thống sông.",
@@ -3514,7 +3466,7 @@
     },
     {
      "ma": "B6.C5",
-     "trang": 125,
+     "trang": 127,
      "nhom": "2. Hồ, đầm",
      "dang": "CAU_NHO",
      "de": "Dựa vào thông tin và hình 6.8, 6.9 trong mục 2, hãy phân tích vai trò của hồ, đầm đối với sản xuất và sinh hoạt ở nước ta.",
@@ -3632,7 +3584,7 @@
     },
     {
      "ma": "B6.C6",
-     "trang": 125,
+     "trang": 127,
      "nhom": "3. Nước ngầm",
      "dang": "CAU_NHO",
      "de": "Dựa vào thông tin mục 3, hãy phân tích vai trò của nước ngầm đối với sản xuất và sinh hoạt ở nước ta.",
@@ -3701,7 +3653,7 @@
     },
     {
      "ma": "B6.C7",
-     "trang": 125,
+     "trang": 127,
      "nhom": "Luyện tập",
      "dang": "CAU_NHO",
      "de": "1. Cho biết thời gian mùa lũ, mùa cạn của ba hệ thống sông: Hồng, Thu Bồn, Mê Công, theo bảng mẫu dưới đây vào vở:",
@@ -3783,7 +3735,7 @@
     },
     {
      "ma": "B6.C8",
-     "trang": 125,
+     "trang": 127,
      "nhom": "Luyện tập",
      "dang": "CAU_NHO",
      "de": "2. Xác định vị trí của một số sông, hồ của nước ta trên bản đồ hình 6.1.",
@@ -3843,11 +3795,11 @@
         "o": [
          {
           "dung": [
-           "Bắc Kạn"
+           "Thái Nguyên"
           ],
           "sai": [
            "Gia Lai",
-           "Thừa Thiên Huế"
+           "Lâm Đồng"
           ]
          }
         ]
@@ -3860,7 +3812,7 @@
            "Gia Lai"
           ],
           "sai": [
-           "Bắc Kạn",
+           "Thái Nguyên",
            "Lâm Đồng"
           ]
          }
@@ -3871,7 +3823,7 @@
     },
     {
      "ma": "B6.C9",
-     "trang": 125,
+     "trang": 127,
      "nhom": "Vận dụng",
      "dang": "CAU_NHO",
      "de": "Tìm hiểu về vai trò của một dòng sông hoặc hồ ở nước ta đối với sinh hoạt và sản xuất.",
@@ -3974,7 +3926,7 @@
    "cac_cau": [
     {
      "ma": "B7.C1",
-     "trang": 126,
+     "trang": 128,
      "nhom": "Mở đầu",
      "dang": "CAU_NHO",
      "de": "Khí hậu và nguồn nước là những yếu tố có ảnh hưởng lớn tới hoạt động sản xuất và sinh hoạt của con người. Hãy lấy ví dụ về ảnh hưởng của khí hậu và nguồn nước đối với hoạt động sản xuất ở nước ta.",
@@ -4071,7 +4023,7 @@
     },
     {
      "ma": "B7.C2",
-     "trang": 127,
+     "trang": 129,
      "nhom": "1. Ảnh hưởng của khí hậu đối với sản xuất nông nghiệp",
      "dang": "CAU_NHO",
      "de": "Dựa vào thông tin và các hình 7.1, 7.2 trong mục 1, hãy phân tích ảnh hưởng của khí hậu đối với sản xuất nông nghiệp.",
@@ -4136,7 +4088,7 @@
         ]
        },
        {
-        "chu": "Sầu riêng ở Cai Lậy, Tiền Giang (hình 7.2) cho thấy: {0}",
+        "chu": "Cây sầu riêng ở hình 7.2 cho thấy: {0}",
         "o": [
          {
           "dung": [
@@ -4168,7 +4120,7 @@
     },
     {
      "ma": "B7.C3",
-     "trang": 128,
+     "trang": 130,
      "nhom": "2. Ảnh hưởng của khí hậu đối với hoạt động du lịch",
      "dang": "CAU_NHO",
      "de": "Dựa vào thông tin mục 2, các hình 7.3, 7.4 và hiểu biết cá nhân, hãy lấy ví dụ để phân tích vai trò của khí hậu đối với sự phát triển du lịch ở một số điểm du lịch nổi tiếng ở nước ta.",
@@ -4251,7 +4203,7 @@
     },
     {
      "ma": "B7.C4",
-     "trang": 129,
+     "trang": 131,
      "nhom": "3. Tầm quan trọng của việc sử dụng tổng hợp tài nguyên nước ở một lưu vực sông",
      "dang": "CAU_NHO",
      "de": "Dựa vào thông tin mục 3, hãy lấy ví dụ chứng minh được tầm quan trọng của việc sử dụng tổng hợp tài nguyên nước ở một lưu vực sông.",
@@ -4320,7 +4272,7 @@
     },
     {
      "ma": "B7.C5",
-     "trang": 129,
+     "trang": 131,
      "nhom": "Luyện tập",
      "dang": "CAU_NHO",
      "de": "Sự phân hoá khí hậu ở nước ta có ảnh hưởng như thế nào đến hoạt động du lịch.",
@@ -4375,7 +4327,7 @@
     },
     {
      "ma": "B7.C6",
-     "trang": 129,
+     "trang": 131,
      "nhom": "Vận dụng",
      "dang": "CAU_NHO",
      "de": "Tìm hiểu việc sử dụng tổng hợp tài nguyên nước ở một lưu vực sông của nước ta."
@@ -4388,79 +4340,93 @@
    "cac_cau": [
     {
      "ma": "B8.C1",
-     "trang": 130,
+     "trang": 132,
      "nhom": "Mở đầu",
      "dang": "CAU_NHO",
-     "de": "Việt Nam là quốc gia chịu nhiều tác động của biến đổi khí hậu. Biến đổi khí hậu có tác động trực tiếp đến khí hậu, thuỷ văn, từ đó tác động đến đời sống và các hoạt động sản xuất. Theo em, các yếu tố nào của khí hậu, thuỷ văn chịu tác động của biến đổi khí hậu?",
+     "de": "Theo em, các yếu tố nào của tự nhiên chịu tác động của biến đổi khí hậu?",
      "ghep": {
       "kieu": "O",
-      "sao": 5,
+      "sao": 6,
       "dong": [
        {
-        "chu": "Nhiệt độ trung bình năm\nLà: {0}",
+        "chu": "Khí hậu: {0}",
         "o": [
          {
           "dung": [
-           "yếu tố khí hậu"
+           "chịu tác động"
           ],
           "sai": [
-           "yếu tố thuỷ văn"
+           "không chịu tác động"
           ],
           "hai": true
          }
         ]
        },
        {
-        "chu": "Lưu lượng nước sông\nLà: {0}",
+        "chu": "Thuỷ văn: {0}",
         "o": [
          {
           "dung": [
-           "yếu tố thuỷ văn"
+           "chịu tác động"
           ],
           "sai": [
-           "yếu tố khí hậu"
+           "không chịu tác động"
           ],
           "hai": true
          }
         ]
        },
        {
-        "chu": "Tổng lượng mưa năm\nLà: {0}",
+        "chu": "Thổ nhưỡng: {0}",
         "o": [
          {
           "dung": [
-           "yếu tố khí hậu"
+           "chịu tác động"
           ],
           "sai": [
-           "yếu tố thuỷ văn"
+           "không chịu tác động"
           ],
           "hai": true
          }
         ]
        },
        {
-        "chu": "Chênh lệch lưu lượng nước giữa mùa lũ và mùa cạn\nLà: {0}",
+        "chu": "Sinh vật: {0}",
         "o": [
          {
           "dung": [
-           "yếu tố thuỷ văn"
+           "chịu tác động"
           ],
           "sai": [
-           "yếu tố khí hậu"
+           "không chịu tác động"
           ],
           "hai": true
          }
         ]
        },
        {
-        "chu": "Số cơn bão mạnh, số ngày nắng nóng\nLà: {0}",
+        "chu": "Vị trí địa lí: {0}",
         "o": [
          {
           "dung": [
-           "yếu tố khí hậu"
+           "không chịu tác động"
           ],
           "sai": [
-           "yếu tố thuỷ văn"
+           "chịu tác động"
+          ],
+          "hai": true
+         }
+        ]
+       },
+       {
+        "chu": "Hình dạng lãnh thổ: {0}",
+        "o": [
+         {
+          "dung": [
+           "không chịu tác động"
+          ],
+          "sai": [
+           "chịu tác động"
           ],
           "hai": true
          }
@@ -4471,8 +4437,8 @@
     },
     {
      "ma": "B8.C2",
-     "trang": 131,
-     "nhom": "1. Tác động của biến đổi khí hậu đối với khí hậu",
+     "trang": 133,
+     "nhom": "1. Biểu hiện của biến đổi khí hậu",
      "dang": "CAU_NHO",
      "de": "Đọc thông tin mục 1 và bảng 8.1, 8.2, hãy phân tích tác động của biến đổi khí hậu đối với khí hậu nước ta.",
      "hinh": [
@@ -4544,10 +4510,10 @@
     },
     {
      "ma": "B8.C3",
-     "trang": 131,
-     "nhom": "2. Tác động của biến đổi khí hậu đối với thuỷ văn",
+     "trang": 133,
+     "nhom": "2. Tác động của biến đổi khí hậu đối với một số yếu tố tự nhiên",
      "dang": "CAU_NHO",
-     "de": "Dựa vào thông tin mục 2, hãy phân tích tác động của biến đổi khí hậu đối với thuỷ văn nước ta.",
+     "de": "Dựa vào thông tin mục a, hãy phân tích tác động của biến đổi khí hậu đối với thuỷ văn nước ta.",
      "ghep": {
       "kieu": "O",
       "sao": 4,
@@ -4613,7 +4579,131 @@
     },
     {
      "ma": "B8.C4",
-     "trang": 133,
+     "trang": 134,
+     "nhom": "2. Tác động của biến đổi khí hậu đối với một số yếu tố tự nhiên",
+     "dang": "CAU_NHO",
+     "de": "Dựa vào thông tin trong mục b, hãy phân tích tác động của biến đổi khí hậu đối với thổ nhưỡng nước ta.",
+     "ghep": {
+      "kieu": "O",
+      "sao": 4,
+      "dong": [
+       {
+        "chu": "Nhiệt độ tăng, hạn hán kéo dài: {0}",
+        "o": [
+         {
+          "dung": [
+           "đất bị khô hạn, hoang mạc hoá, giảm độ phì"
+          ],
+          "sai": [
+           "đất ẩm hơn, tơi xốp và giàu mùn hơn",
+           "đất được bồi thêm nhiều phù sa"
+          ]
+         }
+        ]
+       },
+       {
+        "chu": "Mưa lớn ở vùng đồi núi: {0}",
+        "o": [
+         {
+          "dung": [
+           "gây xói mòn, rửa trôi đất"
+          ],
+          "sai": [
+           "bồi thêm phù sa, làm đất màu mỡ hơn",
+           "làm đất bị nhiễm mặn"
+          ]
+         }
+        ]
+       },
+       {
+        "chu": "Nước biển dâng: {0}",
+        "o": [
+         {
+          "dung": [
+           "gây xâm nhập mặn ở các đồng bằng"
+          ],
+          "sai": [
+           "gây xói mòn, rửa trôi đất ở vùng núi",
+           "làm đất ở đồng bằng bớt mặn hơn"
+          ]
+         }
+        ]
+       },
+       {
+        "chu": "Diện tích đất tự nhiên và đất nông nghiệp ven biển: {0}",
+        "o": [
+         {
+          "dung": [
+           "bị thu hẹp"
+          ],
+          "sai": [
+           "được mở rộng thêm",
+           "không thay đổi"
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "ma": "B8.C5",
+     "trang": 134,
+     "nhom": "2. Tác động của biến đổi khí hậu đối với một số yếu tố tự nhiên",
+     "dang": "CAU_NHO",
+     "de": "Dựa vào thông tin trong mục c, hãy phân tích tác động của biến đổi khí hậu đối với sinh vật nước ta.",
+     "ghep": {
+      "kieu": "O",
+      "sao": 3,
+      "dong": [
+       {
+        "chu": "Các loài ưa lạnh: {0}",
+        "o": [
+         {
+          "dung": [
+           "bị thu hẹp phạm vi phân bố"
+          ],
+          "sai": [
+           "được mở rộng phạm vi phân bố",
+           "không bị ảnh hưởng"
+          ]
+         }
+        ]
+       },
+       {
+        "chu": "Các loài ưa nóng: {0}",
+        "o": [
+         {
+          "dung": [
+           "được mở rộng phạm vi phân bố"
+          ],
+          "sai": [
+           "bị thu hẹp phạm vi phân bố",
+           "không bị ảnh hưởng"
+          ]
+         }
+        ]
+       },
+       {
+        "chu": "Rừng ngập mặn, rạn san hô, hệ sinh thái biển: {0}",
+        "o": [
+         {
+          "dung": [
+           "bị suy thoái, thu hẹp"
+          ],
+          "sai": [
+           "được mở rộng, phát triển mạnh hơn",
+           "không chịu tác động"
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "ma": "B8.C6",
+     "trang": 135,
      "nhom": "3. Giải pháp ứng phó với biến đổi khí hậu",
      "dang": "CAU_NHO",
      "de": "Đọc thông tin mục 3 và kết hợp hiểu biết cá nhân, hãy lấy ví dụ cụ thể một số giải pháp ứng phó với biến đổi khí hậu.",
@@ -4737,101 +4827,71 @@
      }
     },
     {
-     "ma": "B8.C5",
-     "trang": 133,
+     "ma": "B8.C7",
+     "trang": 135,
      "nhom": "Luyện tập",
      "dang": "CAU_NHO",
-     "de": "Dựa vào bảng 8.1, hãy nhận xét sự thay đổi nhiệt độ trung bình năm giai đoạn 1958 – 2018 của ba trạm khí tượng.",
-     "hinh": [
-      "lsdl8dl/B8.C2.bang1.webp"
-     ],
+     "de": "Vẽ sơ đồ thể hiện tác động của biến đổi khí hậu đến một số yếu tố tự nhiên của Việt Nam.",
      "ghep": {
       "kieu": "O",
-      "sao": 6,
+      "sao": 4,
       "dong": [
        {
-        "chu": "Xu hướng chung ở cả ba trạm: {0}",
+        "chu": "Tác động đến khí hậu: {0}",
         "o": [
          {
           "dung": [
-           "nhiệt độ có xu thế tăng"
+           "nhiệt độ tăng, mưa biến động, thời tiết cực đoan tăng"
           ],
           "sai": [
-           "nhiệt độ có xu thế giảm",
-           "nhiệt độ không thay đổi"
+           "lưu lượng nước biến động, lũ lụt, thiếu nước mùa cạn",
+           "đất khô hạn, xói mòn, nhiễm mặn, diện tích bị thu hẹp",
+           "loài thay đổi phân bố, hệ sinh thái bị suy thoái"
           ]
          }
         ]
        },
        {
-        "chu": "Láng (Hà Nội), giai đoạn 2011 – 2018 so với 1958 – 1960: {0}",
+        "chu": "Tác động đến thuỷ văn: {0}",
         "o": [
          {
           "dung": [
-           "tăng 1,1°C"
+           "lưu lượng nước biến động, lũ lụt, thiếu nước mùa cạn"
           ],
           "sai": [
-           "tăng 0,4°C",
-           "tăng 1,2°C",
-           "giảm 1,1°C"
+           "nhiệt độ tăng, mưa biến động, thời tiết cực đoan tăng",
+           "đất khô hạn, xói mòn, nhiễm mặn, diện tích bị thu hẹp",
+           "loài thay đổi phân bố, hệ sinh thái bị suy thoái"
           ]
          }
         ]
        },
        {
-        "chu": "Đà Nẵng, giai đoạn 2011 – 2018 so với 1958 – 1960: {0}",
+        "chu": "Tác động đến thổ nhưỡng: {0}",
         "o": [
          {
           "dung": [
-           "tăng 0,4°C"
+           "đất khô hạn, xói mòn, nhiễm mặn, diện tích bị thu hẹp"
           ],
           "sai": [
-           "tăng 1,1°C",
-           "tăng 1,2°C",
-           "giảm 0,4°C"
+           "nhiệt độ tăng, mưa biến động, thời tiết cực đoan tăng",
+           "lưu lượng nước biến động, lũ lụt, thiếu nước mùa cạn",
+           "loài thay đổi phân bố, hệ sinh thái bị suy thoái"
           ]
          }
         ]
        },
        {
-        "chu": "Tân Sơn Hoà (Thành phố Hồ Chí Minh), giai đoạn 2011 – 2018 so với 1958 – 1960: {0}",
+        "chu": "Tác động đến sinh vật: {0}",
         "o": [
          {
           "dung": [
-           "tăng 1,2°C"
+           "loài thay đổi phân bố, hệ sinh thái bị suy thoái"
           ],
           "sai": [
-           "tăng 1,1°C",
-           "tăng 0,4°C",
-           "giảm 1,2°C"
-          ]
-         }
-        ]
-       },
-       {
-        "chu": "Trạm có nhiệt độ tăng nhiều nhất: {0}",
-        "o": [
-         {
-          "dung": [
-           "Tân Sơn Hoà"
-          ],
-          "sai": [
-           "Láng",
-           "Đà Nẵng"
-          ]
-         }
-        ]
-       },
-       {
-        "chu": "Qua các giai đoạn, nhiệt độ ở mỗi trạm: {0}",
-        "o": [
-         {
-          "dung": [
-           "có giai đoạn giảm nhẹ, sau đó tăng lên"
-          ],
-          "sai": [
-           "tăng liên tục, không có giai đoạn nào giảm",
-           "giảm liên tục qua mọi giai đoạn"
+           "nhiệt độ tăng, mưa biến động, thời tiết cực đoan tăng",
+           "lưu lượng nước biến động, lũ lụt, thiếu nước mùa cạn",
+           "đất khô hạn, xói mòn, nhiễm mặn, diện tích bị thu hẹp"
           ]
          }
         ]
@@ -4840,8 +4900,8 @@
      }
     },
     {
-     "ma": "B8.C6",
-     "trang": 133,
+     "ma": "B8.C8",
+     "trang": 135,
      "nhom": "Vận dụng",
      "dang": "CAU_NHO",
      "de": "Hãy nêu một số hành động cụ thể em có thể làm để ứng phó với biến đổi khí hậu.",
@@ -4972,7 +5032,7 @@
    "cac_cau": [
     {
      "ma": "B9.C1",
-     "trang": 134,
+     "trang": 136,
      "nhom": "Mở đầu",
      "dang": "CAU_NHO",
      "de": "Khí hậu nhiệt đới gió mùa đã tác động mạnh mẽ đến quá trình hình thành và đặc điểm thổ nhưỡng Việt Nam. Bên cạnh đó, sự đa dạng của các nhân tố hình thành đất đã khiến cho nước ta có nhiều nhóm đất khác nhau. Các nhóm đất có tính chất riêng biệt và phù hợp với các hoạt động sản xuất nông nghiệp, lâm nghiệp, thuỷ sản nhất định.\nDựa vào hiểu biết của bản thân, hãy kể tên một số loại đất ở nước ta mà em biết.",
@@ -5069,7 +5129,7 @@
     },
     {
      "ma": "B9.C2",
-     "trang": 135,
+     "trang": 137,
      "nhom": "1. Tính chất nhiệt đới gió mùa của lớp phủ thổ nhưỡng",
      "dang": "CAU_NHO",
      "de": "Đọc thông tin mục 1, hãy chứng minh tính chất nhiệt đới gió mùa của lớp phủ thổ nhưỡng nước ta.",
@@ -5152,7 +5212,7 @@
     },
     {
      "ma": "B9.C3",
-     "trang": 138,
+     "trang": 140,
      "nhom": "2. Ba nhóm đất chính",
      "dang": "CAU_NHO",
      "de": "Đọc thông tin mục 2 và quan sát hình 9.3, hãy:\n1. Trình bày đặc điểm phân bố của ba nhóm đất chính ở nước ta.",
@@ -5252,13 +5312,13 @@
     },
     {
      "ma": "B9.C4",
-     "trang": 138,
+     "trang": 140,
      "nhom": "2. Ba nhóm đất chính",
      "dang": "CAU_NHO",
      "de": "Đọc thông tin mục 2 và quan sát hình 9.3, hãy:\n2. Phân tích đặc điểm và giá trị sử dụng của nhóm đất feralit trong sản xuất nông, lâm nghiệp.",
      "ghep": {
       "kieu": "O",
-      "sao": 4,
+      "sao": 5,
       "dong": [
        {
         "chu": "Màu của đất feralit: {0}",
@@ -5284,6 +5344,20 @@
           "sai": [
            "tầng đất mỏng, giàu mùn, hình thành ở nơi nhiệt độ thấp",
            "ít chua, tơi xốp, rất giàu chất dinh dưỡng, được bồi phù sa"
+          ]
+         }
+        ]
+       },
+       {
+        "chu": "Đất feralit có độ phì cao nhất là loại hình thành trên: {0}",
+        "o": [
+         {
+          "dung": [
+           "đá badan và đá vôi"
+          ],
+          "sai": [
+           "phù sa sông và phù sa biển",
+           "các bãi cát ven biển"
           ]
          }
         ]
@@ -5321,7 +5395,7 @@
     },
     {
      "ma": "B9.C5",
-     "trang": 138,
+     "trang": 140,
      "nhom": "2. Ba nhóm đất chính",
      "dang": "CAU_NHO",
      "de": "Đọc thông tin mục 2 và quan sát hình 9.3, hãy:\n3. Phân tích đặc điểm và giá trị sử dụng của nhóm đất phù sa trong sản xuất nông nghiệp, thuỷ sản.",
@@ -5404,7 +5478,7 @@
     },
     {
      "ma": "B9.C6",
-     "trang": 140,
+     "trang": 142,
      "nhom": "3. Tính cấp thiết của vấn đề chống thoái hoá đất",
      "dang": "CAU_NHO",
      "de": "Đọc thông tin mục 3, hãy:\n1. Chứng minh tính cấp thiết của vấn đề chống thoái hoá đất.",
@@ -5501,7 +5575,7 @@
     },
     {
      "ma": "B9.C7",
-     "trang": 140,
+     "trang": 142,
      "nhom": "3. Tính cấp thiết của vấn đề chống thoái hoá đất",
      "dang": "CAU_NHO",
      "de": "Đọc thông tin mục 3, hãy:\n2. Nêu một số giải pháp được sử dụng để chống thoái hoá đất.",
@@ -5598,7 +5672,7 @@
     },
     {
      "ma": "B9.C8",
-     "trang": 140,
+     "trang": 142,
      "nhom": "Luyện tập",
      "dang": "CAU_NHO",
      "de": "Hoàn thành bảng theo mẫu sau vào vở:\nGIÁ TRỊ SỬ DỤNG CỦA ĐẤT FERALIT VÀ ĐẤT PHÙ SA Ở NƯỚC TA\nNhóm đất | Giá trị sử dụng\nĐất feralit | ?\nĐất phù sa | ?",
@@ -5668,7 +5742,7 @@
     },
     {
      "ma": "B9.C9",
-     "trang": 140,
+     "trang": 142,
      "nhom": "Vận dụng",
      "dang": "CAU_NHO",
      "de": "Tìm hiểu về tài nguyên đất ở địa phương (tỉnh/thành phố) nơi em sinh sống và viết một báo cáo ngắn về một trong hai nội dung dưới đây:\nNội dung 1: Nhóm đất chủ yếu ở địa phương và giá trị sử dụng.\nNội dung 2: Hiện tượng thoái hoá đất ở địa phương và biện pháp cải tạo."
@@ -5681,7 +5755,7 @@
    "cac_cau": [
     {
      "ma": "B10.C1",
-     "trang": 141,
+     "trang": 143,
      "nhom": "Mở đầu",
      "dang": "CAU_NHO",
      "de": "Việt Nam là quốc gia có tính đa dạng sinh học cao trên thế giới. Giới sinh vật Việt Nam đa dạng và phong phú với nhiều loài động, thực vật và các hệ sinh thái khác nhau. Hãy chia sẻ một số hiểu biết của em về sinh vật ở nước ta.",
@@ -5778,7 +5852,7 @@
     },
     {
      "ma": "B10.C2",
-     "trang": 143,
+     "trang": 145,
      "nhom": "1. Sự đa dạng của sinh vật ở Việt Nam",
      "dang": "CAU_NHO",
      "de": "Dựa vào thông tin và các hình ảnh trong mục 1, hãy chứng minh sự đa dạng của sinh vật ở Việt Nam.",
@@ -5889,7 +5963,7 @@
     },
     {
      "ma": "B10.C3",
-     "trang": 144,
+     "trang": 146,
      "nhom": "2. Tính cấp thiết của vấn đề bảo tồn đa dạng sinh học ở Việt Nam",
      "dang": "CAU_NHO",
      "de": "Đọc thông tin và quan sát hình ảnh trong mục 2, hãy chứng minh tính cấp thiết của vấn đề bảo tồn đa dạng sinh học ở Việt Nam.",
@@ -5958,10 +6032,10 @@
     },
     {
      "ma": "B10.C4",
-     "trang": 144,
+     "trang": 146,
      "nhom": "Luyện tập",
      "dang": "CAU_NHO",
-     "de": "Cho bảng số liệu sau:\nDIỆN TÍCH RỪNG TỰ NHIÊN CỦA VIỆT NAM GIAI ĐOẠN 1943 – 2020\nNăm 1943: 14,3 triệu ha\nNăm 1983: 6,8 triệu ha\nNăm 2020: 10,3 triệu ha\n(Nguồn: Niên giám thống kê Việt Nam các năm)\nHãy nhận xét sự biến động diện tích rừng tự nhiên của Việt Nam giai đoạn 1943 – 2020.",
+     "de": "Cho bảng số liệu sau:\nDIỆN TÍCH RỪNG TỰ NHIÊN CỦA VIỆT NAM GIAI ĐOẠN 1943 – 2024\nNăm 1943: 14,3 triệu ha\nNăm 1983: 6,8 triệu ha\nNăm 2024: 10,1 triệu ha\n(Nguồn: Niên giám thống kê Việt Nam các năm)\nHãy nhận xét sự biến động diện tích rừng tự nhiên của Việt Nam giai đoạn 1943 – 2024.",
      "ghep": {
       "kieu": "O",
       "sao": 4,
@@ -5975,36 +6049,36 @@
           ],
           "sai": [
            "tăng 7,5 triệu ha",
-           "giảm 3,5 triệu ha",
-           "giảm 4 triệu ha"
+           "giảm 3,3 triệu ha",
+           "giảm 4,2 triệu ha"
           ]
          }
         ]
        },
        {
-        "chu": "Giai đoạn 1983 – 2020: {0}",
+        "chu": "Giai đoạn 1983 – 2024: {0}",
         "o": [
          {
           "dung": [
-           "tăng 3,5 triệu ha"
+           "tăng 3,3 triệu ha"
           ],
           "sai": [
-           "giảm 3,5 triệu ha",
+           "giảm 3,3 triệu ha",
            "tăng 7,5 triệu ha",
-           "tăng 4 triệu ha"
+           "tăng 4,2 triệu ha"
           ]
          }
         ]
        },
        {
-        "chu": "Năm 2020 so với năm 1943: {0}",
+        "chu": "Năm 2024 so với năm 1943: {0}",
         "o": [
          {
           "dung": [
-           "vẫn thấp hơn 4 triệu ha"
+           "vẫn thấp hơn 4,2 triệu ha"
           ],
           "sai": [
-           "đã cao hơn 4 triệu ha",
+           "đã cao hơn 4,2 triệu ha",
            "đã bằng năm 1943",
            "vẫn thấp hơn 7,5 triệu ha"
           ]
@@ -6019,8 +6093,8 @@
            "giảm mạnh rồi tăng lại, nhưng chưa bằng năm 1943"
           ],
           "sai": [
-           "tăng liên tục, năm 2020 cao hơn năm 1943",
-           "giảm liên tục, năm 2020 thấp nhất trong ba năm"
+           "tăng liên tục, năm 2024 cao hơn năm 1943",
+           "giảm liên tục, năm 2024 thấp nhất trong ba năm"
           ]
          }
         ]
@@ -6030,7 +6104,7 @@
     },
     {
      "ma": "B10.C5",
-     "trang": 144,
+     "trang": 146,
      "nhom": "Vận dụng",
      "dang": "CAU_NHO",
      "de": "Tìm hiểu và viết báo cáo ngắn (15 – 20 dòng) về một vườn quốc gia ở Việt Nam."
@@ -6043,7 +6117,7 @@
    "cac_cau": [
     {
      "ma": "B11.C1",
-     "trang": 145,
+     "trang": 147,
      "nhom": "Mở đầu",
      "dang": "CAU_NHO",
      "de": "Việt Nam là một quốc gia biển, từ bao đời, cuộc sống của dân tộc Việt Nam đã gắn bó với biển. Em hãy nêu một số hiểu biết của mình về vùng biển Việt Nam.",
@@ -6140,7 +6214,7 @@
     },
     {
      "ma": "B11.C2",
-     "trang": 145,
+     "trang": 147,
      "nhom": "1. Khái quát về phạm vi Biển Đông",
      "dang": "CAU_NHO",
      "de": "Xác định trên hình 11.1: phạm vi của Biển Đông, các nước có chung Biển Đông với Việt Nam.",
@@ -6227,125 +6301,10 @@
     },
     {
      "ma": "B11.C3",
-     "trang": 150,
-     "nhom": "2. Các vùng biển của Việt Nam ở Biển Đông",
+     "trang": 149,
+     "nhom": "2. Vùng biển Việt Nam",
      "dang": "CAU_NHO",
-     "de": "1. Quan sát các hình 11.3, 11.4 và bảng 11.1, 11.2, hãy xác định:\n– Các mốc để xác định đường cơ sở tính chiều rộng của lãnh hải của lục địa nước ta.\n– Các mốc đường phân định lãnh hải, vùng đặc quyền kinh tế và thềm lục địa giữa Việt Nam và Trung Quốc trong vịnh Bắc Bộ.",
-     "hinh": [
-      "lsdl8dl/B11.C3.1.webp",
-      "lsdl8dl/B11.C3.2.webp"
-     ],
-     "ghep": {
-      "kieu": "O",
-      "sao": 7,
-      "dong": [
-       {
-        "chu": "Đường cơ sở là đường gãy khúc nối liền: {0}",
-        "o": [
-         {
-          "dung": [
-           "12 điểm, từ điểm 0 đến điểm A11"
-          ],
-          "sai": [
-           "21 điểm, từ điểm số 1 đến điểm số 21",
-           "11 điểm, từ điểm A1 đến điểm A11"
-          ]
-         }
-        ]
-       },
-       {
-        "chu": "Điểm A1: {0}",
-        "o": [
-         {
-          "dung": [
-           "Hòn Nhạn, quần đảo Thổ Chu, Kiên Giang"
-          ],
-          "sai": [
-           "Hòn Đá Lẻ, Đông Nam Hòn Khoai, Cà Mau",
-           "đảo Cồn Cỏ, Quảng Trị"
-          ]
-         }
-        ]
-       },
-       {
-        "chu": "Ba điểm A3, A4, A5: {0}",
-        "o": [
-         {
-          "dung": [
-           "đều ở Côn Đảo"
-          ],
-          "sai": [
-           "đều ở quần đảo Thổ Chu",
-           "đều ở nhóm đảo Phú Quý"
-          ]
-         }
-        ]
-       },
-       {
-        "chu": "Điểm A8: {0}",
-        "o": [
-         {
-          "dung": [
-           "mũi Đại Lãnh, Phú Yên"
-          ],
-          "sai": [
-           "Hòn Đôi, Khánh Hoà",
-           "Hòn Ông Căn, Bình Định"
-          ]
-         }
-        ]
-       },
-       {
-        "chu": "Điểm A11: {0}",
-        "o": [
-         {
-          "dung": [
-           "đảo Cồn Cỏ, Quảng Trị"
-          ],
-          "sai": [
-           "đảo Lý Sơn, Quảng Ngãi",
-           "Hòn Nhạn, Kiên Giang"
-          ]
-         }
-        ]
-       },
-       {
-        "chu": "Đường phân định trong vịnh Bắc Bộ được xác định qua: {0}",
-        "o": [
-         {
-          "dung": [
-           "21 điểm nối tuần tự bằng các đoạn thẳng"
-          ],
-          "sai": [
-           "12 điểm, từ điểm 0 đến điểm A11",
-           "11 điểm nối tuần tự bằng các đoạn thẳng"
-          ]
-         }
-        ]
-       },
-       {
-        "chu": "Năm Việt Nam và Trung Quốc kí Hiệp định Phân định vịnh Bắc Bộ: {0}",
-        "o": [
-         {
-          "dung": [
-           "2000"
-          ],
-          "sai": [
-           "1982",
-           "2012"
-          ]
-         }
-        ]
-       }
-      ]
-     }
-    },
-    {
-     "ma": "B11.C4",
-     "trang": 150,
-     "nhom": "2. Các vùng biển của Việt Nam ở Biển Đông",
-     "dang": "CAU_NHO",
-     "de": "2. Quan sát hình 11.2 và dựa vào thông tin trong mục 2, hãy trình bày các khái niệm nội thuỷ, lãnh hải, vùng tiếp giáp lãnh hải, vùng đặc quyền kinh tế và thềm lục địa của Việt Nam theo Luật Biển Việt Nam năm 2012.",
+     "de": "Quan sát các hình 11.1, 11.2 và dựa vào thông tin trong mục 2, hãy trình bày các khái niệm nội thuỷ, lãnh hải, vùng tiếp giáp lãnh hải, vùng đặc quyền kinh tế và thềm lục địa của Việt Nam theo Luật Biển Việt Nam năm 2012.",
      "ghep": {
       "kieu": "O",
       "sao": 6,
@@ -6438,13 +6397,13 @@
      }
     },
     {
-     "ma": "B11.C5",
-     "trang": 153,
+     "ma": "B11.C4",
+     "trang": 151,
      "nhom": "3. Đặc điểm tự nhiên của vùng biển đảo Việt Nam",
      "dang": "CAU_NHO",
      "de": "Dựa vào thông tin mục 3, hình 11.5 và kiến thức đã học, em hãy trình bày đặc điểm địa hình, khí hậu và hải văn ở vùng biển đảo nước ta.",
      "hinh": [
-      "lsdl8dl/B11.C5.webp"
+      "lsdl8dl/B11.C4.webp"
      ],
      "ghep": {
       "kieu": "O",
@@ -6566,13 +6525,13 @@
      }
     },
     {
-     "ma": "B11.C6",
-     "trang": 153,
+     "ma": "B11.C5",
+     "trang": 151,
      "nhom": "Luyện tập",
      "dang": "CAU_NHO",
      "de": "Dựa vào hình 11.5, hãy cho biết sự khác nhau về hướng chảy của dòng biển mùa đông và dòng biển mùa hạ trên Biển Đông.",
      "hinh": [
-      "lsdl8dl/B11.C5.webp"
+      "lsdl8dl/B11.C4.webp"
      ],
      "ghep": {
       "kieu": "O",
@@ -6624,11 +6583,14 @@
      }
     },
     {
-     "ma": "B11.C7",
-     "trang": 153,
+     "ma": "B11.C6",
+     "trang": 151,
      "nhom": "Vận dụng",
      "dang": "CAU_NHO",
      "de": "Tìm hiểu về vị trí địa lí, đặc điểm tự nhiên của một trong các khu vực biển và hải đảo sau: vịnh Bắc Bộ; vịnh Thái Lan; quần đảo Hoàng Sa; quần đảo Trường Sa.",
+     "hinh": [
+      "lsdl8dl/B11.C2.webp"
+     ],
      "ghep": {
       "kieu": "O",
       "sao": 5,
@@ -6684,7 +6646,7 @@
           ],
           "sai": [
            "thành phố Đà Nẵng",
-           "tỉnh Kiên Giang"
+           "tỉnh An Giang"
           ]
          }
         ]
@@ -6714,7 +6676,7 @@
    "cac_cau": [
     {
      "ma": "B12.C1",
-     "trang": 154,
+     "trang": 152,
      "nhom": "Mở đầu",
      "dang": "CAU_NHO",
      "de": "Việt Nam là quốc gia có tiềm năng lớn về tài nguyên biển. Biển đảo chứa đựng nhiều tài nguyên có giá trị để phát triển kinh tế – xã hội của đất nước. Hãy nêu một số tài nguyên biển Việt Nam mà em biết.",
@@ -6765,7 +6727,7 @@
         ]
        },
        {
-        "chu": "Sâm Ngọc Linh ở Quảng Nam\n{0}",
+        "chu": "Sâm Ngọc Linh trên núi Ngọc Linh\n{0}",
         "o": [
          {
           "dung": [
@@ -6811,7 +6773,7 @@
     },
     {
      "ma": "B12.C2",
-     "trang": 155,
+     "trang": 153,
      "nhom": "1. Môi trường biển đảo Việt Nam",
      "dang": "CAU_NHO",
      "de": "Dựa vào thông tin trong mục 1, hãy:\n1. Nêu đặc điểm môi trường biển đảo Việt Nam.",
@@ -6866,7 +6828,7 @@
     },
     {
      "ma": "B12.C3",
-     "trang": 155,
+     "trang": 153,
      "nhom": "1. Môi trường biển đảo Việt Nam",
      "dang": "CAU_NHO",
      "de": "Dựa vào thông tin trong mục 1, hãy:\n2. Trình bày vấn đề bảo vệ môi trường biển đảo Việt Nam. Bản thân em có thể làm gì để góp phần bảo vệ môi trường biển đảo?",
@@ -6991,7 +6953,7 @@
     },
     {
      "ma": "B12.C4",
-     "trang": 156,
+     "trang": 154,
      "nhom": "2. Tài nguyên biển và thềm lục địa Việt Nam",
      "dang": "CAU_NHO",
      "de": "Đọc thông tin mục 2, hãy trình bày các tài nguyên biển và thềm lục địa Việt Nam.",
@@ -7088,7 +7050,7 @@
     },
     {
      "ma": "B12.C5",
-     "trang": 156,
+     "trang": 154,
      "nhom": "Luyện tập",
      "dang": "CAU_NHO",
      "de": "Lập sơ đồ thể hiện các tài nguyên ở vùng biển và thềm lục địa Việt Nam.",
@@ -7191,7 +7153,7 @@
     },
     {
      "ma": "B12.C6",
-     "trang": 156,
+     "trang": 154,
      "nhom": "Vận dụng",
      "dang": "CAU_NHO",
      "de": "Sưu tầm thông tin và hình ảnh về môi trường biển đảo Việt Nam."
