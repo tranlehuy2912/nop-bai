@@ -35,6 +35,9 @@ class DeThiToanKhtnTest {
 
     private fun cua(mon: String): List<DeThi.De> = DeThi.tatCa(context).filter { it.mon == mon }
 
+    /** De in gio lam bai khac muc mac dinh (truong phut trong file de). */
+    private val IN_GIO = mapOf("TV10-77" to 90, "TV10-97" to 90, "TV10-98" to 90)
+
     /** Rieng mot lop (3/12/2026): tu khi co bo de lop 9, [cua] ra ca hai lop. */
     private fun cua(mon: String, lop: Int): List<DeThi.De> = cua(mon).filter { it.lop == lop }
 
@@ -63,7 +66,10 @@ class DeThiToanKhtnTest {
         )
         assertEquals(
             (1..5).map { "T9GK1-$it" } + (1..5).map { "T9CK1-$it" } + (1..2).map { "T9CK1-DC$it" } +
-                (1..5).map { "T9GK2-$it" } + (1..5).map { "T9CK2-$it" } + (1..4).map { "TV10-$it" },
+                (1..5).map { "T9GK2-$it" } + (1..5).map { "T9CK2-$it" } +
+                // De vao 10: 4 de cua So, 48 de tham khao 16 cum (2026), 15 de Tan Phu, 19 de Cu Chi,
+                // 12 de Quan 7 (2025). Moi tuyen tap mot dai ma rieng nen co cho trong (68, 69, 89).
+                ((1..67) + (70..88) + (90..101)).map { "TV10-$it" },
             cua(LichKiemTra.TOAN, Lop.LOP_9).map { it.ma }
         )
         assertTrue("de thi khong hien o man chon sach", NganHang.sachCua(LichKiemTra.TOAN).none { it.deThi })
@@ -79,8 +85,8 @@ class DeThiToanKhtnTest {
                     assertEquals("${de.ma}: phan $ma thuoc mon", mon, phan?.mon)
                     assertTrue("${de.ma}: Bai $bai thuoc phan $ma", phan!!.chua(bai))
                 }
-                // Theo ma de (3/12/2026): de vao 10 Toan 120 phut.
-                assertEquals("${de.ma}: de khong in gio", DeThi.phutMacDinh(mon, de.ma), de.phut)
+                // Theo ma de (3/12/2026): de vao 10 Toan 120 phut. Ba de tham khao in 90 phut tren to de.
+                assertEquals("${de.ma}: gio lam bai", IN_GIO[de.ma] ?: DeThi.phutMacDinh(mon, de.ma), de.phut)
                 assertTrue("${de.ma}: it nhat 3 cau lam tren may", de.cauIds.size >= 3)
                 assertTrue("${de.ma}: moi cau co nhan", de.cacMuc.all { it.nhan.isNotBlank() })
                 val trongKho = kho.cacCauTheoId(de.cauIds).associateBy { it.id }

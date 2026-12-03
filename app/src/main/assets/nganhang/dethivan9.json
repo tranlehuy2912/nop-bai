@@ -2,7 +2,7 @@
  "nguon": "dethivan9",
  "mon": "Ngữ văn",
  "ten": "Đề thi Ngữ văn 9",
- "ban": 1,
+ "ban": 2,
  "doan_van": {
   "VV10-1.D1": "Từ “Khóc”\n\nCâu chuyện này vẫn còn chưa xảy ra nhưng chắc chắn mai đây nó sẽ xảy ra. Chuyện thế này...\nỞ tương lai xa xăm, có một bà giáo già đưa đám học trò của mình đi thăm Bảo tàng của Thời Xa Xưa, nơi trưng bày tất cả những đồ vật của một thời và giờ không còn dùng tới nữa, như vương miện của nhà vua, đuôi áo của hoàng hậu, tàu điện ở Monza, ...\nTrong một chiếc tủ kính nhỏ phủ một lớp bụi mờ có từ “Khóc”.\nĐám học trò thời tương lai đọc biển giải thích mà vẫn không hiểu.\n- Thưa cô, từ đó nghĩa là gì ạ?\n- Đó là đồ trang sức cổ ạ?\n- Nó thuộc về thời người Etrusca phải không ạ?\nBà giáo già liền giải thích rằng một thời đó là từ được dùng rất thường xuyên và gây ra rất nhiều đau khổ. Bà chỉ một chiếc bình bên trong có chứa những giọt nước mắt: có lẽ đó là nước mắt của một nô lệ bị chủ đánh đập, cũng có thể đó là của một đứa bé không nhà.\n- Trông như nước ấy nhỉ! – một cậu học trò nói.\n- Nhưng lại nóng hổi đấy! – bà giáo đáp.\n- Chắc tại người ta đem đun lên trước khi dùng chăng?\nĐám học trò vẫn không thể tưởng tượng ra được “khóc” là gì, “nước mắt” là gì. Chúng thực sự không hiểu và bắt đầu thấy chán. Vì vậy bà giáo đành đưa chúng đi thăm những khu khác của Bảo tàng, nơi có những thứ dễ hiểu hơn như song sắt nhà tù, một chú chó giữ nhà, tàu điện ở Monza,... Tất cả đều là những thứ mà ở thế giới hạnh phúc của tương lai đều không tồn tại.\n\n(Theo Gianni Rodari, Chuyện kể trên điện thoại, Bùi Thị Thái Dương dịch, NXB Kim Đồng, 2021)",
   "VV10-1.D2": "Khi Neil Armstrong trở thành người đầu tiên đặt chân lên Mặt Trăng (năm 1969) thì chúng ta đã hiểu rằng nó là kết quả của một khát vọng ngàn năm, bắt đầu từ những tưởng tượng về cung Trăng với những câu chuyện khác nhau của từng dân tộc, mà gần gũi nhất với chúng ta là câu chuyện chị Hằng – chú Cuội. Khi anh em nhà Wright làm nên một động cơ có thể bay cách mặt đất dẫu chỉ vài trăm mét (năm 1903) thì chúng ta hiểu những tưởng tượng về một ngày con người có thể bay lên không trung rốt cuộc đã thành sự thật. Những tưởng tượng ấy có từ thuở xa xưa với hình ảnh những vị thần được lắp vào đôi cánh trong thần thoại phương Tây hay một Tề Thiên Đại Thánh với khả năng bay lộn trên mây (cân đẩu vân) trong văn hóa phương Đông. Và khi những chiếc tàu ngầm hiện đại nhất với những tính năng ưu việt nhất chính thức xuất hiện thì chúng ta trầm trồ: sao nó có nhiều nét giống với con tàu Nautilus của thuyền trưởng Nemo trong những trang văn viễn tưởng cuối thế kỉ 19 của Jules Verne đến vậy? Có rất nhiều phát minh khoa học vĩ đại được chắp cánh từ sự tưởng tượng. Cho nên có rất nhiều nhà khoa học lỗi lạc coi tưởng tượng là điều quan trọng bậc nhất giúp nhân loại có thể vững vàng tiến về phía trước.\n\n(Theo Phan Đăng, 39 câu hỏi cho người trẻ, NXB Kim Đồng, 2023, trang 63-65)",
@@ -178,6 +178,146 @@
      "bo_may": "viết đoạn văn"
     },
     {
+     "ma": "VV10-1.I-2-y",
+     "nhan": "Câu 2: chọn ý",
+     "phan": "Chủ đề: TƯỞNG TƯỢNG...\nLogic đưa chúng ta từ điểm A đến điểm B, còn trí tưởng tượng sẽ đưa chúng ta đến mọi nơi. (Albert Einstein)\n\nI. Đọc hiểu văn bản văn học và viết đoạn văn nghị luận văn học (5,0 điểm)",
+     "nhom": "Câu 2: Viết đoạn văn (khoảng 200 chữ) phân tích nội dung chủ đề của tác phẩm Từ “Khóc” (Gianni Rodari).",
+     "de": "Câu 2: Viết đoạn văn (khoảng 200 chữ) phân tích nội dung chủ đề của tác phẩm Từ “Khóc” (Gianni Rodari).\nLập dàn ý cho đề viết đoạn văn ở trên, bước 1: chọn ý. Mỗi ý dưới đây dùng được cho đoạn văn hay lạc đề?",
+     "dang": "CAU_NHO",
+     "bai_sgk": 4,
+     "ghep": {
+      "kieu": "O",
+      "sao": 7,
+      "hoi": "Câu 2: Viết đoạn văn (khoảng 200 chữ) phân tích nội dung chủ đề của tác phẩm Từ “Khóc” (Gianni Rodari).\nLập dàn ý cho đề viết đoạn văn ở trên, bước 1: chọn ý. Mỗi ý dưới đây dùng được cho đoạn văn hay lạc đề?",
+      "dong": [
+       {
+        "chu": "Học trò tương lai đi thăm Bảo tàng của Thời Xa Xưa mà không hiểu từ “Khóc” là gì\n{0}",
+        "o": [
+         {
+          "dung": [
+           "dùng được"
+          ],
+          "sai": [
+           "lạc đề"
+          ],
+          "hai": true
+         }
+        ]
+       },
+       {
+        "chu": "Truyện thể hiện ước mơ về một tương lai hạnh phúc, không còn nước mắt, khổ đau\n{0}",
+        "o": [
+         {
+          "dung": [
+           "dùng được"
+          ],
+          "sai": [
+           "lạc đề"
+          ],
+          "hai": true
+         }
+        ]
+       },
+       {
+        "chu": "Chiếc bình đựng nước mắt của người nô lệ, đứa bé không nhà gợi nỗi khổ đau thời xưa\n{0}",
+        "o": [
+         {
+          "dung": [
+           "dùng được"
+          ],
+          "sai": [
+           "lạc đề"
+          ],
+          "hai": true
+         }
+        ]
+       },
+       {
+        "chu": "Song sắt nhà tù, chó giữ nhà cũng chỉ còn trong bảo tàng, vì tương lai không còn chúng\n{0}",
+        "o": [
+         {
+          "dung": [
+           "dùng được"
+          ],
+          "sai": [
+           "lạc đề"
+          ],
+          "hai": true
+         }
+        ]
+       },
+       {
+        "chu": "Lịch sử ra đời và cách trưng bày hiện vật của các bảo tàng lớn trên thế giới\n{0}",
+        "o": [
+         {
+          "dung": [
+           "lạc đề"
+          ],
+          "sai": [
+           "dùng được"
+          ],
+          "hai": true
+         }
+        ]
+       },
+       {
+        "chu": "Nỗi oan của Vũ Nương trong Chuyện người con gái Nam Xương\n{0}",
+        "o": [
+         {
+          "dung": [
+           "lạc đề"
+          ],
+          "sai": [
+           "dùng được"
+          ],
+          "hai": true
+         }
+        ]
+       },
+       {
+        "chu": "Tác hại của việc học sinh dùng điện thoại quá nhiều\n{0}",
+        "o": [
+         {
+          "dung": [
+           "lạc đề"
+          ],
+          "sai": [
+           "dùng được"
+          ],
+          "hai": true
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "ma": "VV10-1.I-2-x",
+     "nhan": "Câu 2: xếp dàn ý",
+     "phan": "Chủ đề: TƯỞNG TƯỢNG...\nLogic đưa chúng ta từ điểm A đến điểm B, còn trí tưởng tượng sẽ đưa chúng ta đến mọi nơi. (Albert Einstein)\n\nI. Đọc hiểu văn bản văn học và viết đoạn văn nghị luận văn học (5,0 điểm)",
+     "nhom": "Câu 2: Viết đoạn văn (khoảng 200 chữ) phân tích nội dung chủ đề của tác phẩm Từ “Khóc” (Gianni Rodari).",
+     "de": "Câu 2: Viết đoạn văn (khoảng 200 chữ) phân tích nội dung chủ đề của tác phẩm Từ “Khóc” (Gianni Rodari).\nLập dàn ý cho đề viết đoạn văn ở trên, bước 2: xếp các ý thành dàn ý của đoạn văn viết theo cách diễn dịch, từ mở đoạn đến kết đoạn. Bỏ ra các ý lạc đề.",
+     "dang": "CAU_NHO",
+     "bai_sgk": 4,
+     "ghep": {
+      "kieu": "BUOC",
+      "sao": 5,
+      "hoi": "Câu 2: Viết đoạn văn (khoảng 200 chữ) phân tích nội dung chủ đề của tác phẩm Từ “Khóc” (Gianni Rodari).\nLập dàn ý cho đề viết đoạn văn ở trên, bước 2: xếp các ý thành dàn ý của đoạn văn viết theo cách diễn dịch, từ mở đoạn đến kết đoạn. Bỏ ra các ý lạc đề.",
+      "buoc": [
+       "Mở đoạn: giới thiệu truyện Từ “Khóc” của Gianni Rodari, nêu chủ đề: ước mơ về tương lai không còn khổ đau",
+       "Tóm tắt: học trò tương lai đi thăm Bảo tàng của Thời Xa Xưa, không hiểu từ “Khóc” là gì",
+       "Làm rõ chủ đề: chiếc bình nước mắt của người nô lệ, đứa bé không nhà gợi nỗi khổ đau thời xưa",
+       "Đánh giá: cách kể giả tưởng, lời thoại hồn nhiên của học trò làm chủ đề thêm thấm thía",
+       "Kết đoạn: khẳng định ý nghĩa của chủ đề, mong ước về một thế giới không còn nước mắt"
+      ],
+      "nhieu": [
+       "Làm rõ chủ đề: nỗi oan của Vũ Nương trong Chuyện người con gái Nam Xương",
+       "Mở rộng: lịch sử ra đời và cách trưng bày của các bảo tàng lớn trên thế giới"
+      ],
+      "thu_tu_khac": []
+     }
+    },
+    {
      "ma": "VV10-1.II-1",
      "nhan": "Câu 1",
      "phan": "II. Đọc hiểu văn bản nghị luận và viết bài văn nghị luận xã hội (5,0 điểm)",
@@ -272,6 +412,147 @@
      "de": "Câu 2:\nTrong thời đại công nghệ, một số bạn trẻ cho rằng chỉ có kiến thức khoa học và trải nghiệm thực tế mới dẫn đến thành công. Vì thế, các bạn ấy coi nhẹ vai trò của trí tưởng tượng. Liệu đây có phải là một suy nghĩ đúng đắn? Từ văn bản trên và từ những suy nghĩ riêng, em hãy viết bài văn đối thoại với các bạn ấy về vai trò của trí tưởng tượng.",
      "dang": "VIET_DAI",
      "bo_may": "viết bài văn"
+    },
+    {
+     "ma": "VV10-1.II-2-y",
+     "nhan": "Câu 2: chọn ý",
+     "phan": "II. Đọc hiểu văn bản nghị luận và viết bài văn nghị luận xã hội (5,0 điểm)",
+     "nhom": "Câu 2:\nTrong thời đại công nghệ, một số bạn trẻ cho rằng chỉ có kiến thức khoa học và trải nghiệm thực tế mới dẫn đến thành công. Vì thế, các bạn ấy coi nhẹ vai trò của trí tưởng tượng. Liệu đây có phải là một suy nghĩ đúng đắn? Từ văn bản trên và từ những suy nghĩ riêng, em hãy viết bài văn đối thoại với các bạn ấy về vai trò của trí tưởng tượng.",
+     "de": "Câu 2:\nTrong thời đại công nghệ, một số bạn trẻ cho rằng chỉ có kiến thức khoa học và trải nghiệm thực tế mới dẫn đến thành công. Vì thế, các bạn ấy coi nhẹ vai trò của trí tưởng tượng. Liệu đây có phải là một suy nghĩ đúng đắn? Từ văn bản trên và từ những suy nghĩ riêng, em hãy viết bài văn đối thoại với các bạn ấy về vai trò của trí tưởng tượng.\nLập dàn ý cho đề viết bài văn ở trên, bước 1: chọn ý. Mỗi ý dưới đây dùng được cho bài văn hay lạc đề?",
+     "dang": "CAU_NHO",
+     "bai_sgk": 3,
+     "ghep": {
+      "kieu": "O",
+      "sao": 7,
+      "hoi": "Câu 2:\nTrong thời đại công nghệ, một số bạn trẻ cho rằng chỉ có kiến thức khoa học và trải nghiệm thực tế mới dẫn đến thành công. Vì thế, các bạn ấy coi nhẹ vai trò của trí tưởng tượng. Liệu đây có phải là một suy nghĩ đúng đắn? Từ văn bản trên và từ những suy nghĩ riêng, em hãy viết bài văn đối thoại với các bạn ấy về vai trò của trí tưởng tượng.\nLập dàn ý cho đề viết bài văn ở trên, bước 1: chọn ý. Mỗi ý dưới đây dùng được cho bài văn hay lạc đề?",
+      "dong": [
+       {
+        "chu": "Trí tưởng tượng là khả năng hình dung ra những điều chưa có trước mắt\n{0}",
+        "o": [
+         {
+          "dung": [
+           "dùng được"
+          ],
+          "sai": [
+           "lạc đề"
+          ],
+          "hai": true
+         }
+        ]
+       },
+       {
+        "chu": "Kiến thức, trải nghiệm rất cần, nhưng coi nhẹ trí tưởng tượng là cách nghĩ phiến diện\n{0}",
+        "o": [
+         {
+          "dung": [
+           "dùng được"
+          ],
+          "sai": [
+           "lạc đề"
+          ],
+          "hai": true
+         }
+        ]
+       },
+       {
+        "chu": "Trí tưởng tượng khơi nguồn sáng tạo, phát minh, như máy bay, tàu ngầm\n{0}",
+        "o": [
+         {
+          "dung": [
+           "dùng được"
+          ],
+          "sai": [
+           "lạc đề"
+          ],
+          "hai": true
+         }
+        ]
+       },
+       {
+        "chu": "Tưởng tượng không phải ảo tưởng, cần đi cùng kiến thức và hành động\n{0}",
+        "o": [
+         {
+          "dung": [
+           "dùng được"
+          ],
+          "sai": [
+           "lạc đề"
+          ],
+          "hai": true
+         }
+        ]
+       },
+       {
+        "chu": "Nghệ thuật kể chuyện trong truyện Từ “Khóc” của Gianni Rodari\n{0}",
+        "o": [
+         {
+          "dung": [
+           "lạc đề"
+          ],
+          "sai": [
+           "dùng được"
+          ],
+          "hai": true
+         }
+        ]
+       },
+       {
+        "chu": "Cấu tạo và cách hoạt động của tàu ngầm hiện đại\n{0}",
+        "o": [
+         {
+          "dung": [
+           "lạc đề"
+          ],
+          "sai": [
+           "dùng được"
+          ],
+          "hai": true
+         }
+        ]
+       },
+       {
+        "chu": "Tác hại của việc thức khuya chơi trò chơi điện tử\n{0}",
+        "o": [
+         {
+          "dung": [
+           "lạc đề"
+          ],
+          "sai": [
+           "dùng được"
+          ],
+          "hai": true
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "ma": "VV10-1.II-2-x",
+     "nhan": "Câu 2: xếp dàn ý",
+     "phan": "II. Đọc hiểu văn bản nghị luận và viết bài văn nghị luận xã hội (5,0 điểm)",
+     "nhom": "Câu 2:\nTrong thời đại công nghệ, một số bạn trẻ cho rằng chỉ có kiến thức khoa học và trải nghiệm thực tế mới dẫn đến thành công. Vì thế, các bạn ấy coi nhẹ vai trò của trí tưởng tượng. Liệu đây có phải là một suy nghĩ đúng đắn? Từ văn bản trên và từ những suy nghĩ riêng, em hãy viết bài văn đối thoại với các bạn ấy về vai trò của trí tưởng tượng.",
+     "de": "Câu 2:\nTrong thời đại công nghệ, một số bạn trẻ cho rằng chỉ có kiến thức khoa học và trải nghiệm thực tế mới dẫn đến thành công. Vì thế, các bạn ấy coi nhẹ vai trò của trí tưởng tượng. Liệu đây có phải là một suy nghĩ đúng đắn? Từ văn bản trên và từ những suy nghĩ riêng, em hãy viết bài văn đối thoại với các bạn ấy về vai trò của trí tưởng tượng.\nLập dàn ý cho đề viết bài văn ở trên, bước 2: xếp các ý thành dàn ý của bài văn, từ mở bài đến kết bài. Bỏ ra các ý lạc đề.",
+     "dang": "CAU_NHO",
+     "bai_sgk": 3,
+     "ghep": {
+      "kieu": "BUOC",
+      "sao": 6,
+      "hoi": "Câu 2:\nTrong thời đại công nghệ, một số bạn trẻ cho rằng chỉ có kiến thức khoa học và trải nghiệm thực tế mới dẫn đến thành công. Vì thế, các bạn ấy coi nhẹ vai trò của trí tưởng tượng. Liệu đây có phải là một suy nghĩ đúng đắn? Từ văn bản trên và từ những suy nghĩ riêng, em hãy viết bài văn đối thoại với các bạn ấy về vai trò của trí tưởng tượng.\nLập dàn ý cho đề viết bài văn ở trên, bước 2: xếp các ý thành dàn ý của bài văn, từ mở bài đến kết bài. Bỏ ra các ý lạc đề.",
+      "buoc": [
+       "Mở bài: nêu vấn đề: trong thời đại công nghệ, có bạn trẻ coi nhẹ vai trò của trí tưởng tượng",
+       "Giải thích: trí tưởng tượng là khả năng hình dung ra những điều chưa có trước mắt",
+       "Nêu quan điểm: kiến thức, trải nghiệm rất cần, nhưng coi nhẹ trí tưởng tượng là phiến diện",
+       "Chứng minh: trí tưởng tượng làm tâm hồn phong phú, khơi nguồn sáng tạo, phát minh",
+       "Mở rộng: tưởng tượng không phải ảo tưởng, cần đi cùng kiến thức và hành động",
+       "Kết bài: khẳng định vai trò của trí tưởng tượng, rút ra bài học cho bản thân"
+      ],
+      "nhieu": [
+       "Phân tích: nghệ thuật kể chuyện trong truyện Từ “Khóc” của Gianni Rodari",
+       "Mở rộng: tác hại của việc thức khuya chơi trò chơi điện tử"
+      ],
+      "thu_tu_khac": []
+     }
     }
    ]
   },
@@ -495,6 +776,145 @@
      "bo_may": "viết đoạn văn"
     },
     {
+     "ma": "VV10-2.I-2-y",
+     "nhan": "Câu 2: chọn ý",
+     "phan": "Chủ đề: TRÊN HÀNH TRÌNH TRƯỞNG THÀNH…\n(Hành trình không chỉ bắt đầu từ tháng ngày mà còn bắt đầu từ những yêu thương\nTrưởng thành không chỉ là lớn lên mà còn là biết nhận rõ những giá trị trong cuộc sống)\n\nI. Đọc hiểu văn bản văn học và viết đoạn văn nghị luận văn học (5,0 điểm)",
+     "nhom": "Câu 2 (2,0 điểm)\nViết đoạn văn (khoảng 200 chữ) phân tích nội dung chủ đề và một số nét đặc sắc nghệ thuật của bài thơ Con nằm (Tế Hanh).",
+     "de": "Câu 2 (2,0 điểm)\nViết đoạn văn (khoảng 200 chữ) phân tích nội dung chủ đề và một số nét đặc sắc nghệ thuật của bài thơ Con nằm (Tế Hanh).\nLập dàn ý cho đề viết đoạn văn ở trên, bước 1: chọn ý. Mỗi ý dưới đây dùng được cho đoạn văn hay lạc đề?",
+     "dang": "CAU_NHO",
+     "bai_sgk": 2,
+     "ghep": {
+      "kieu": "O",
+      "sao": 7,
+      "hoi": "Câu 2 (2,0 điểm)\nViết đoạn văn (khoảng 200 chữ) phân tích nội dung chủ đề và một số nét đặc sắc nghệ thuật của bài thơ Con nằm (Tế Hanh).\nLập dàn ý cho đề viết đoạn văn ở trên, bước 1: chọn ý. Mỗi ý dưới đây dùng được cho đoạn văn hay lạc đề?",
+      "dong": [
+       {
+        "chu": "Bài thơ ca ngợi tình cảm gia đình ấm áp, là điểm tựa cho con lớn lên\n{0}",
+        "o": [
+         {
+          "dung": [
+           "dùng được"
+          ],
+          "sai": [
+           "lạc đề"
+          ],
+          "hai": true
+         }
+        ]
+       },
+       {
+        "chu": "Nhan đề “Con nằm” và hình ảnh con nằm giữa cha mẹ thể hiện tình yêu thương\n{0}",
+        "o": [
+         {
+          "dung": [
+           "dùng được"
+          ],
+          "sai": [
+           "lạc đề"
+          ],
+          "hai": true
+         }
+        ]
+       },
+       {
+        "chu": "Thể thơ tự do, cách ngắt dòng bậc thang “Con lật / con trườn / con cười / con réo”\n{0}",
+        "o": [
+         {
+          "dung": [
+           "dùng được"
+          ],
+          "sai": [
+           "lạc đề"
+          ],
+          "hai": true
+         }
+        ]
+       },
+       {
+        "chu": "Phép điệp “giữa hai bờ” với các hình ảnh làn sóng, cánh chim, mặt lá, nụ hoa\n{0}",
+        "o": [
+         {
+          "dung": [
+           "dùng được"
+          ],
+          "sai": [
+           "lạc đề"
+          ],
+          "hai": true
+         }
+        ]
+       },
+       {
+        "chu": "Tâm trạng người chinh phụ nhớ chồng nơi biên ải\n{0}",
+        "o": [
+         {
+          "dung": [
+           "lạc đề"
+          ],
+          "sai": [
+           "dùng được"
+          ],
+          "hai": true
+         }
+        ]
+       },
+       {
+        "chu": "Tiểu sử và sự nghiệp của nhà thơ Chế Lan Viên\n{0}",
+        "o": [
+         {
+          "dung": [
+           "lạc đề"
+          ],
+          "sai": [
+           "dùng được"
+          ],
+          "hai": true
+         }
+        ]
+       },
+       {
+        "chu": "Tác hại của mạng xã hội đối với học sinh\n{0}",
+        "o": [
+         {
+          "dung": [
+           "lạc đề"
+          ],
+          "sai": [
+           "dùng được"
+          ],
+          "hai": true
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "ma": "VV10-2.I-2-x",
+     "nhan": "Câu 2: xếp dàn ý",
+     "phan": "Chủ đề: TRÊN HÀNH TRÌNH TRƯỞNG THÀNH…\n(Hành trình không chỉ bắt đầu từ tháng ngày mà còn bắt đầu từ những yêu thương\nTrưởng thành không chỉ là lớn lên mà còn là biết nhận rõ những giá trị trong cuộc sống)\n\nI. Đọc hiểu văn bản văn học và viết đoạn văn nghị luận văn học (5,0 điểm)",
+     "nhom": "Câu 2 (2,0 điểm)\nViết đoạn văn (khoảng 200 chữ) phân tích nội dung chủ đề và một số nét đặc sắc nghệ thuật của bài thơ Con nằm (Tế Hanh).",
+     "de": "Câu 2 (2,0 điểm)\nViết đoạn văn (khoảng 200 chữ) phân tích nội dung chủ đề và một số nét đặc sắc nghệ thuật của bài thơ Con nằm (Tế Hanh).\nLập dàn ý cho đề viết đoạn văn ở trên, bước 2: xếp các ý thành dàn ý của đoạn văn viết theo cách diễn dịch, từ mở đoạn đến kết đoạn. Bỏ ra các ý lạc đề.",
+     "dang": "CAU_NHO",
+     "bai_sgk": 2,
+     "ghep": {
+      "kieu": "BUOC",
+      "sao": 4,
+      "hoi": "Câu 2 (2,0 điểm)\nViết đoạn văn (khoảng 200 chữ) phân tích nội dung chủ đề và một số nét đặc sắc nghệ thuật của bài thơ Con nằm (Tế Hanh).\nLập dàn ý cho đề viết đoạn văn ở trên, bước 2: xếp các ý thành dàn ý của đoạn văn viết theo cách diễn dịch, từ mở đoạn đến kết đoạn. Bỏ ra các ý lạc đề.",
+      "buoc": [
+       "Mở đoạn: giới thiệu bài thơ Con nằm của Tế Hanh, nêu chủ đề: tình cảm gia đình ấm áp",
+       "Làm rõ chủ đề: nhan đề, hình ảnh con nằm giữa cha mẹ, các hình ảnh “giữa hai bờ”",
+       "Nghệ thuật: thơ tự do, ngắt dòng bậc thang, phép điệp, so sánh, ngôn ngữ giản dị",
+       "Kết đoạn: khẳng định giá trị của bài thơ, tình cảm của em với gia đình"
+      ],
+      "nhieu": [
+       "Làm rõ chủ đề: tâm trạng người chinh phụ nhớ chồng nơi biên ải",
+       "Nghệ thuật: thể thơ lục bát, gieo vần chân, ngắt nhịp chẵn đều đặn"
+      ],
+      "thu_tu_khac": []
+     }
+    },
+    {
      "ma": "VV10-2.II-1",
      "nhan": "Câu 1",
      "phan": "II. Đọc hiểu văn bản nghị luận và viết bài văn nghị luận xã hội (5,0 điểm)",
@@ -578,6 +998,145 @@
      "de": "Câu 2 (4,0 điểm)\nVăn bản trên đã gợi ra vấn đề: việc “biết đọc” – biết nhận ra những giá trị tốt đẹp (sự thật, tình yêu thương, điều ngay lẽ phải,…) đang bị che lấp – là một biểu hiện của sự trưởng thành.\nEm hãy viết bài văn nghị luận xã hội bàn về vấn đề trên.",
      "dang": "VIET_DAI",
      "bo_may": "viết bài văn"
+    },
+    {
+     "ma": "VV10-2.II-2-y",
+     "nhan": "Câu 2: chọn ý",
+     "phan": "II. Đọc hiểu văn bản nghị luận và viết bài văn nghị luận xã hội (5,0 điểm)",
+     "nhom": "Câu 2 (4,0 điểm)\nVăn bản trên đã gợi ra vấn đề: việc “biết đọc” – biết nhận ra những giá trị tốt đẹp (sự thật, tình yêu thương, điều ngay lẽ phải,…) đang bị che lấp – là một biểu hiện của sự trưởng thành.\nEm hãy viết bài văn nghị luận xã hội bàn về vấn đề trên.",
+     "de": "Câu 2 (4,0 điểm)\nVăn bản trên đã gợi ra vấn đề: việc “biết đọc” – biết nhận ra những giá trị tốt đẹp (sự thật, tình yêu thương, điều ngay lẽ phải,…) đang bị che lấp – là một biểu hiện của sự trưởng thành.\nEm hãy viết bài văn nghị luận xã hội bàn về vấn đề trên.\nLập dàn ý cho đề viết bài văn ở trên, bước 1: chọn ý. Mỗi ý dưới đây dùng được cho bài văn hay lạc đề?",
+     "dang": "CAU_NHO",
+     "bai_sgk": 8,
+     "ghep": {
+      "kieu": "O",
+      "sao": 7,
+      "hoi": "Câu 2 (4,0 điểm)\nVăn bản trên đã gợi ra vấn đề: việc “biết đọc” – biết nhận ra những giá trị tốt đẹp (sự thật, tình yêu thương, điều ngay lẽ phải,…) đang bị che lấp – là một biểu hiện của sự trưởng thành.\nEm hãy viết bài văn nghị luận xã hội bàn về vấn đề trên.\nLập dàn ý cho đề viết bài văn ở trên, bước 1: chọn ý. Mỗi ý dưới đây dùng được cho bài văn hay lạc đề?",
+      "dong": [
+       {
+        "chu": "“Biết đọc” ở đây là biết nhận ra giá trị tốt đẹp đang bị che lấp\n{0}",
+        "o": [
+         {
+          "dung": [
+           "dùng được"
+          ],
+          "sai": [
+           "lạc đề"
+          ],
+          "hai": true
+         }
+        ]
+       },
+       {
+        "chu": "Xã hội nhiều thông tin thật giả lẫn lộn, cần chín chắn mới nhận ra giá trị thật\n{0}",
+        "o": [
+         {
+          "dung": [
+           "dùng được"
+          ],
+          "sai": [
+           "lạc đề"
+          ],
+          "hai": true
+         }
+        ]
+       },
+       {
+        "chu": "Biết nhận ra vẻ đẹp khuất lấp giúp ta cẩn trọng, bao dung khi đánh giá người khác\n{0}",
+        "o": [
+         {
+          "dung": [
+           "dùng được"
+          ],
+          "sai": [
+           "lạc đề"
+          ],
+          "hai": true
+         }
+        ]
+       },
+       {
+        "chu": "Trưởng thành còn là biết hành động, sống có trách nhiệm\n{0}",
+        "o": [
+         {
+          "dung": [
+           "dùng được"
+          ],
+          "sai": [
+           "lạc đề"
+          ],
+          "hai": true
+         }
+        ]
+       },
+       {
+        "chu": "Cách đọc nhanh để đọc được nhiều trang sách trong một giờ\n{0}",
+        "o": [
+         {
+          "dung": [
+           "lạc đề"
+          ],
+          "sai": [
+           "dùng được"
+          ],
+          "hai": true
+         }
+        ]
+       },
+       {
+        "chu": "Nét đặc sắc nghệ thuật của bài thơ Con nằm\n{0}",
+        "o": [
+         {
+          "dung": [
+           "lạc đề"
+          ],
+          "sai": [
+           "dùng được"
+          ],
+          "hai": true
+         }
+        ]
+       },
+       {
+        "chu": "Quy trình in và đóng một cuốn sách\n{0}",
+        "o": [
+         {
+          "dung": [
+           "lạc đề"
+          ],
+          "sai": [
+           "dùng được"
+          ],
+          "hai": true
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "ma": "VV10-2.II-2-x",
+     "nhan": "Câu 2: xếp dàn ý",
+     "phan": "II. Đọc hiểu văn bản nghị luận và viết bài văn nghị luận xã hội (5,0 điểm)",
+     "nhom": "Câu 2 (4,0 điểm)\nVăn bản trên đã gợi ra vấn đề: việc “biết đọc” – biết nhận ra những giá trị tốt đẹp (sự thật, tình yêu thương, điều ngay lẽ phải,…) đang bị che lấp – là một biểu hiện của sự trưởng thành.\nEm hãy viết bài văn nghị luận xã hội bàn về vấn đề trên.",
+     "de": "Câu 2 (4,0 điểm)\nVăn bản trên đã gợi ra vấn đề: việc “biết đọc” – biết nhận ra những giá trị tốt đẹp (sự thật, tình yêu thương, điều ngay lẽ phải,…) đang bị che lấp – là một biểu hiện của sự trưởng thành.\nEm hãy viết bài văn nghị luận xã hội bàn về vấn đề trên.\nLập dàn ý cho đề viết bài văn ở trên, bước 2: xếp các ý thành dàn ý của bài văn, từ mở bài đến kết bài. Bỏ ra các ý lạc đề.",
+     "dang": "CAU_NHO",
+     "bai_sgk": 8,
+     "ghep": {
+      "kieu": "BUOC",
+      "sao": 5,
+      "hoi": "Câu 2 (4,0 điểm)\nVăn bản trên đã gợi ra vấn đề: việc “biết đọc” – biết nhận ra những giá trị tốt đẹp (sự thật, tình yêu thương, điều ngay lẽ phải,…) đang bị che lấp – là một biểu hiện của sự trưởng thành.\nEm hãy viết bài văn nghị luận xã hội bàn về vấn đề trên.\nLập dàn ý cho đề viết bài văn ở trên, bước 2: xếp các ý thành dàn ý của bài văn, từ mở bài đến kết bài. Bỏ ra các ý lạc đề.",
+      "buoc": [
+       "Mở bài: nêu vấn đề: “biết đọc”, nhận ra giá trị tốt đẹp bị che lấp, là biểu hiện của trưởng thành",
+       "Giải thích: “biết đọc”, “giá trị tốt đẹp bị che lấp”, “trưởng thành” nghĩa là gì",
+       "Bàn luận: xã hội thật giả lẫn lộn, chỉ người chín chắn mới nhận ra giá trị thật",
+       "Mở rộng: trưởng thành còn là biết hành động, sống có trách nhiệm",
+       "Kết bài: khẳng định vấn đề, rút ra bài học: tỉnh táo, không vội phán xét người khác"
+      ],
+      "nhieu": [
+       "Bàn luận: cách đọc nhanh để đọc được nhiều trang sách trong một giờ"
+      ],
+      "thu_tu_khac": []
+     }
     }
    ]
   },
@@ -778,6 +1337,145 @@
      "bo_may": "viết đoạn văn"
     },
     {
+     "ma": "VV10-3.I-2-y",
+     "nhan": "Câu 2: chọn ý",
+     "phan": "Chủ đề: Tôi - một phần của thế giới\n“những giọt nước làm nên biển cả, những cây lúa làm nên cánh đồng và những vì sao làm nên sự phong phú của bầu trời...” (Trần Hoài Dương, Cuộc phiêu lưu của những con chữ)\n\nI. Đọc hiểu văn bản văn học và viết đoạn văn nghị luận văn học (5,0 điểm)",
+     "nhom": "Câu 2 (2,0 điểm):\nViết đoạn văn (khoảng 200 chữ) phân tích nội dung chủ đề hoặc những nét đặc sắc về hình thức nghệ thuật của đoạn trích tác phẩm Cuộc phiêu lưu của những con chữ (Trần Hoài Dương) ở trên.",
+     "de": "Câu 2 (2,0 điểm):\nViết đoạn văn (khoảng 200 chữ) phân tích nội dung chủ đề hoặc những nét đặc sắc về hình thức nghệ thuật của đoạn trích tác phẩm Cuộc phiêu lưu của những con chữ (Trần Hoài Dương) ở trên.\nLập dàn ý cho đề viết đoạn văn ở trên (phân tích nội dung chủ đề), bước 1: chọn ý. Mỗi ý dưới đây dùng được cho đoạn văn hay lạc đề?",
+     "dang": "CAU_NHO",
+     "bai_sgk": 4,
+     "ghep": {
+      "kieu": "O",
+      "sao": 7,
+      "hoi": "Câu 2 (2,0 điểm):\nViết đoạn văn (khoảng 200 chữ) phân tích nội dung chủ đề hoặc những nét đặc sắc về hình thức nghệ thuật của đoạn trích tác phẩm Cuộc phiêu lưu của những con chữ (Trần Hoài Dương) ở trên.\nLập dàn ý cho đề viết đoạn văn ở trên (phân tích nội dung chủ đề), bước 1: chọn ý. Mỗi ý dưới đây dùng được cho đoạn văn hay lạc đề?",
+      "dong": [
+       {
+        "chu": "Truyện cho thấy mỗi cá nhân chỉ có ý nghĩa khi gắn bó với tập thể\n{0}",
+        "o": [
+         {
+          "dung": [
+           "dùng được"
+          ],
+          "sai": [
+           "lạc đề"
+          ],
+          "hai": true
+         }
+        ]
+       },
+       {
+        "chu": "Lúc đầu, chữ A tự cao, muốn đứng đầu, muốn sống một mình theo ý mình\n{0}",
+        "o": [
+         {
+          "dung": [
+           "dùng được"
+          ],
+          "sai": [
+           "lạc đề"
+          ],
+          "hai": true
+         }
+        ]
+       },
+       {
+        "chu": "Sống một mình trên trang sách trống trải, chữ A cô độc, thấy mình chẳng có nghĩa gì\n{0}",
+        "o": [
+         {
+          "dung": [
+           "dùng được"
+          ],
+          "sai": [
+           "lạc đề"
+          ],
+          "hai": true
+         }
+        ]
+       },
+       {
+        "chu": "Bài học: biết khiêm tốn, sống hoà hợp với mọi người\n{0}",
+        "o": [
+         {
+          "dung": [
+           "dùng được"
+          ],
+          "sai": [
+           "lạc đề"
+          ],
+          "hai": true
+         }
+        ]
+       },
+       {
+        "chu": "Công việc đúc chữ chì và xếp chữ ở các nhà in ngày xưa\n{0}",
+        "o": [
+         {
+          "dung": [
+           "lạc đề"
+          ],
+          "sai": [
+           "dùng được"
+          ],
+          "hai": true
+         }
+        ]
+       },
+       {
+        "chu": "Nỗi oan của Vũ Nương trong Chuyện người con gái Nam Xương\n{0}",
+        "o": [
+         {
+          "dung": [
+           "lạc đề"
+          ],
+          "sai": [
+           "dùng được"
+          ],
+          "hai": true
+         }
+        ]
+       },
+       {
+        "chu": "Cách phát âm các chữ cái trong bảng chữ cái tiếng Việt\n{0}",
+        "o": [
+         {
+          "dung": [
+           "lạc đề"
+          ],
+          "sai": [
+           "dùng được"
+          ],
+          "hai": true
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "ma": "VV10-3.I-2-x",
+     "nhan": "Câu 2: xếp dàn ý",
+     "phan": "Chủ đề: Tôi - một phần của thế giới\n“những giọt nước làm nên biển cả, những cây lúa làm nên cánh đồng và những vì sao làm nên sự phong phú của bầu trời...” (Trần Hoài Dương, Cuộc phiêu lưu của những con chữ)\n\nI. Đọc hiểu văn bản văn học và viết đoạn văn nghị luận văn học (5,0 điểm)",
+     "nhom": "Câu 2 (2,0 điểm):\nViết đoạn văn (khoảng 200 chữ) phân tích nội dung chủ đề hoặc những nét đặc sắc về hình thức nghệ thuật của đoạn trích tác phẩm Cuộc phiêu lưu của những con chữ (Trần Hoài Dương) ở trên.",
+     "de": "Câu 2 (2,0 điểm):\nViết đoạn văn (khoảng 200 chữ) phân tích nội dung chủ đề hoặc những nét đặc sắc về hình thức nghệ thuật của đoạn trích tác phẩm Cuộc phiêu lưu của những con chữ (Trần Hoài Dương) ở trên.\nLập dàn ý cho đề viết đoạn văn ở trên (phân tích nội dung chủ đề), bước 2: xếp các ý thành dàn ý của đoạn văn viết theo cách diễn dịch, từ mở đoạn đến kết đoạn. Bỏ ra các ý lạc đề.",
+     "dang": "CAU_NHO",
+     "bai_sgk": 4,
+     "ghep": {
+      "kieu": "BUOC",
+      "sao": 5,
+      "hoi": "Câu 2 (2,0 điểm):\nViết đoạn văn (khoảng 200 chữ) phân tích nội dung chủ đề hoặc những nét đặc sắc về hình thức nghệ thuật của đoạn trích tác phẩm Cuộc phiêu lưu của những con chữ (Trần Hoài Dương) ở trên.\nLập dàn ý cho đề viết đoạn văn ở trên (phân tích nội dung chủ đề), bước 2: xếp các ý thành dàn ý của đoạn văn viết theo cách diễn dịch, từ mở đoạn đến kết đoạn. Bỏ ra các ý lạc đề.",
+      "buoc": [
+       "Mở đoạn: giới thiệu đoạn trích của Trần Hoài Dương, nêu chủ đề: cá nhân chỉ có ý nghĩa khi gắn với tập thể",
+       "Lúc đầu, chữ A tự cao, coi mình quan trọng nhất, bỏ đi để được sống một mình",
+       "Khi được sống một mình, chữ A cô độc giữa trang sách trống trải, nhận ra mình chẳng có nghĩa gì",
+       "Đánh giá: lối kể ngôi thứ nhất, con chữ được nhân hoá làm chủ đề gần gũi, dễ hiểu",
+       "Kết đoạn: khẳng định ý nghĩa chủ đề, rút ra bài học sống hoà hợp với mọi người"
+      ],
+      "nhieu": [
+       "Làm rõ chủ đề: công việc đúc chữ chì và xếp chữ ở các nhà in ngày xưa"
+      ],
+      "thu_tu_khac": []
+     }
+    },
+    {
      "ma": "VV10-3.II-1",
      "nhan": "Câu 1",
      "phan": "II. Đọc hiểu văn bản thông tin và viết bài văn nghị luận xã hội (5,0 điểm)",
@@ -862,6 +1560,146 @@
      "de": "Câu 2 (4,0 điểm):\nEm hãy chọn một trong hai yêu cầu sau để thực hiện:\n1. Viết bài văn nghị luận về thái độ luôn coi mình là quan trọng nhất trong mối quan hệ với mọi người; từ đó, đề xuất giải pháp để giúp các bạn trẻ sống hài hòa với mọi người.\n2. Viết bài văn nghị luận về thái độ luôn coi con người là quan trọng nhất trong mối quan hệ với thế giới tự nhiên; từ đó, đề xuất giải pháp để giúp các bạn trẻ biết tôn trọng sự đa dạng của thế giới tự nhiên.",
      "dang": "VIET_DAI",
      "bo_may": "viết bài văn"
+    },
+    {
+     "ma": "VV10-3.II-2-y",
+     "nhan": "Câu 2: chọn ý",
+     "phan": "II. Đọc hiểu văn bản thông tin và viết bài văn nghị luận xã hội (5,0 điểm)",
+     "nhom": "Câu 2 (4,0 điểm):\nEm hãy chọn một trong hai yêu cầu sau để thực hiện:\n1. Viết bài văn nghị luận về thái độ luôn coi mình là quan trọng nhất trong mối quan hệ với mọi người; từ đó, đề xuất giải pháp để giúp các bạn trẻ sống hài hòa với mọi người.\n2. Viết bài văn nghị luận về thái độ luôn coi con người là quan trọng nhất trong mối quan hệ với thế giới tự nhiên; từ đó, đề xuất giải pháp để giúp các bạn trẻ biết tôn trọng sự đa dạng của thế giới tự nhiên.",
+     "de": "Câu 2 (4,0 điểm):\nEm hãy chọn một trong hai yêu cầu sau để thực hiện:\n1. Viết bài văn nghị luận về thái độ luôn coi mình là quan trọng nhất trong mối quan hệ với mọi người; từ đó, đề xuất giải pháp để giúp các bạn trẻ sống hài hòa với mọi người.\n2. Viết bài văn nghị luận về thái độ luôn coi con người là quan trọng nhất trong mối quan hệ với thế giới tự nhiên; từ đó, đề xuất giải pháp để giúp các bạn trẻ biết tôn trọng sự đa dạng của thế giới tự nhiên.\nLập dàn ý cho đề viết bài văn ở trên (yêu cầu 1), bước 1: chọn ý. Mỗi ý dưới đây dùng được cho bài văn hay lạc đề?",
+     "dang": "CAU_NHO",
+     "bai_sgk": 3,
+     "ghep": {
+      "kieu": "O",
+      "sao": 7,
+      "hoi": "Câu 2 (4,0 điểm):\nEm hãy chọn một trong hai yêu cầu sau để thực hiện:\n1. Viết bài văn nghị luận về thái độ luôn coi mình là quan trọng nhất trong mối quan hệ với mọi người; từ đó, đề xuất giải pháp để giúp các bạn trẻ sống hài hòa với mọi người.\n2. Viết bài văn nghị luận về thái độ luôn coi con người là quan trọng nhất trong mối quan hệ với thế giới tự nhiên; từ đó, đề xuất giải pháp để giúp các bạn trẻ biết tôn trọng sự đa dạng của thế giới tự nhiên.\nLập dàn ý cho đề viết bài văn ở trên (yêu cầu 1), bước 1: chọn ý. Mỗi ý dưới đây dùng được cho bài văn hay lạc đề?",
+      "dong": [
+       {
+        "chu": "Coi mình quan trọng nhất là luôn đặt cái tôi, ý kiến của mình lên trên người khác\n{0}",
+        "o": [
+         {
+          "dung": [
+           "dùng được"
+          ],
+          "sai": [
+           "lạc đề"
+          ],
+          "hai": true
+         }
+        ]
+       },
+       {
+        "chu": "Không chịu hợp tác khi làm việc nhóm, coi thường ý kiến của bạn bè\n{0}",
+        "o": [
+         {
+          "dung": [
+           "dùng được"
+          ],
+          "sai": [
+           "lạc đề"
+          ],
+          "hai": true
+         }
+        ]
+       },
+       {
+        "chu": "Thái độ ấy làm mất lòng tin của mọi người, dễ gây xung đột, khiến mình bị cô lập\n{0}",
+        "o": [
+         {
+          "dung": [
+           "dùng được"
+          ],
+          "sai": [
+           "lạc đề"
+          ],
+          "hai": true
+         }
+        ]
+       },
+       {
+        "chu": "Cần biết lắng nghe, tôn trọng người khác, sống khiêm tốn và biết sẻ chia\n{0}",
+        "o": [
+         {
+          "dung": [
+           "dùng được"
+          ],
+          "sai": [
+           "lạc đề"
+          ],
+          "hai": true
+         }
+        ]
+       },
+       {
+        "chu": "Cách bảo vệ đười ươi và tê giác đang có nguy cơ tuyệt chủng\n{0}",
+        "o": [
+         {
+          "dung": [
+           "lạc đề"
+          ],
+          "sai": [
+           "dùng được"
+          ],
+          "hai": true
+         }
+        ]
+       },
+       {
+        "chu": "Nghệ thuật nhân hoá con chữ trong truyện của Trần Hoài Dương\n{0}",
+        "o": [
+         {
+          "dung": [
+           "lạc đề"
+          ],
+          "sai": [
+           "dùng được"
+          ],
+          "hai": true
+         }
+        ]
+       },
+       {
+        "chu": "Lịch sử của Ngày Quốc tế Đa dạng sinh học 22/5\n{0}",
+        "o": [
+         {
+          "dung": [
+           "lạc đề"
+          ],
+          "sai": [
+           "dùng được"
+          ],
+          "hai": true
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "ma": "VV10-3.II-2-x",
+     "nhan": "Câu 2: xếp dàn ý",
+     "phan": "II. Đọc hiểu văn bản thông tin và viết bài văn nghị luận xã hội (5,0 điểm)",
+     "nhom": "Câu 2 (4,0 điểm):\nEm hãy chọn một trong hai yêu cầu sau để thực hiện:\n1. Viết bài văn nghị luận về thái độ luôn coi mình là quan trọng nhất trong mối quan hệ với mọi người; từ đó, đề xuất giải pháp để giúp các bạn trẻ sống hài hòa với mọi người.\n2. Viết bài văn nghị luận về thái độ luôn coi con người là quan trọng nhất trong mối quan hệ với thế giới tự nhiên; từ đó, đề xuất giải pháp để giúp các bạn trẻ biết tôn trọng sự đa dạng của thế giới tự nhiên.",
+     "de": "Câu 2 (4,0 điểm):\nEm hãy chọn một trong hai yêu cầu sau để thực hiện:\n1. Viết bài văn nghị luận về thái độ luôn coi mình là quan trọng nhất trong mối quan hệ với mọi người; từ đó, đề xuất giải pháp để giúp các bạn trẻ sống hài hòa với mọi người.\n2. Viết bài văn nghị luận về thái độ luôn coi con người là quan trọng nhất trong mối quan hệ với thế giới tự nhiên; từ đó, đề xuất giải pháp để giúp các bạn trẻ biết tôn trọng sự đa dạng của thế giới tự nhiên.\nLập dàn ý cho đề viết bài văn ở trên (yêu cầu 1), bước 2: xếp các ý thành dàn ý của bài văn, từ mở bài đến kết bài. Bỏ ra các ý lạc đề.",
+     "dang": "CAU_NHO",
+     "bai_sgk": 3,
+     "ghep": {
+      "kieu": "BUOC",
+      "sao": 6,
+      "hoi": "Câu 2 (4,0 điểm):\nEm hãy chọn một trong hai yêu cầu sau để thực hiện:\n1. Viết bài văn nghị luận về thái độ luôn coi mình là quan trọng nhất trong mối quan hệ với mọi người; từ đó, đề xuất giải pháp để giúp các bạn trẻ sống hài hòa với mọi người.\n2. Viết bài văn nghị luận về thái độ luôn coi con người là quan trọng nhất trong mối quan hệ với thế giới tự nhiên; từ đó, đề xuất giải pháp để giúp các bạn trẻ biết tôn trọng sự đa dạng của thế giới tự nhiên.\nLập dàn ý cho đề viết bài văn ở trên (yêu cầu 1), bước 2: xếp các ý thành dàn ý của bài văn, từ mở bài đến kết bài. Bỏ ra các ý lạc đề.",
+      "buoc": [
+       "Mở bài: giới thiệu vấn đề: thái độ luôn coi mình là quan trọng nhất trong quan hệ với mọi người",
+       "Giải thích: đó là thái độ luôn đặt cái tôi, ý kiến của mình lên trên người khác",
+       "Biểu hiện: không hợp tác khi làm việc nhóm, coi thường ý kiến bạn bè, thích phán xét",
+       "Hậu quả: mất lòng tin của mọi người, dễ xung đột, bị cô lập, khó tiến bộ",
+       "Giải pháp: biết lắng nghe, tôn trọng người khác, sống khiêm tốn, biết sẻ chia",
+       "Kết bài: khẳng định cần sống hài hoà với mọi người mà vẫn giữ chính kiến của mình"
+      ],
+      "nhieu": [
+       "Giải pháp: kêu gọi mọi người chung tay bảo vệ đười ươi và tê giác"
+      ],
+      "thu_tu_khac": []
+     }
     }
    ]
   },
@@ -1085,6 +1923,145 @@
      "bo_may": "viết đoạn văn"
     },
     {
+     "ma": "VV10-4.I-2-y",
+     "nhan": "Câu 2: chọn ý",
+     "phan": "Chủ đề: NHỮNG SẮC MÀU CẢM XÚC\n\nI. Đọc hiểu văn bản văn học và viết đoạn văn nghị luận văn học (5,0 điểm)",
+     "nhom": "Câu 2 (2,0 điểm)\nViết đoạn văn (khoảng 200 chữ) phân tích nội dung chủ đề hoặc một số nét đặc sắc nghệ thuật của văn bản Chú robot tưởng mình là người (Lê Anh Vinh).",
+     "de": "Câu 2 (2,0 điểm)\nViết đoạn văn (khoảng 200 chữ) phân tích nội dung chủ đề hoặc một số nét đặc sắc nghệ thuật của văn bản Chú robot tưởng mình là người (Lê Anh Vinh).\nLập dàn ý cho đề viết đoạn văn ở trên (phân tích nội dung chủ đề), bước 1: chọn ý. Mỗi ý dưới đây dùng được cho đoạn văn hay lạc đề?",
+     "dang": "CAU_NHO",
+     "bai_sgk": 4,
+     "ghep": {
+      "kieu": "O",
+      "sao": 7,
+      "hoi": "Câu 2 (2,0 điểm)\nViết đoạn văn (khoảng 200 chữ) phân tích nội dung chủ đề hoặc một số nét đặc sắc nghệ thuật của văn bản Chú robot tưởng mình là người (Lê Anh Vinh).\nLập dàn ý cho đề viết đoạn văn ở trên (phân tích nội dung chủ đề), bước 1: chọn ý. Mỗi ý dưới đây dùng được cho đoạn văn hay lạc đề?",
+      "dong": [
+       {
+        "chu": "Văn bản cho thấy cảm xúc, kí ức là điều làm nên con người, phân biệt người với máy\n{0}",
+        "o": [
+         {
+          "dung": [
+           "dùng được"
+          ],
+          "sai": [
+           "lạc đề"
+          ],
+          "hai": true
+         }
+        ]
+       },
+       {
+        "chu": "Nhan đề “Chú robot tưởng mình là người” gợi ra ranh giới giữa máy và người\n{0}",
+        "o": [
+         {
+          "dung": [
+           "dùng được"
+          ],
+          "sai": [
+           "lạc đề"
+          ],
+          "hai": true
+         }
+        ]
+       },
+       {
+        "chu": "Cụ bà mất trí nhớ vẫn khóc khi nghe bài hát ru: cảm xúc nằm sâu hơn trí nhớ\n{0}",
+        "o": [
+         {
+          "dung": [
+           "dùng được"
+          ],
+          "sai": [
+           "lạc đề"
+          ],
+          "hai": true
+         }
+        ]
+       },
+       {
+        "chu": "Biết Điều lo sợ bị xoá bộ nhớ, cho thấy chú đã biết ý thức về chính mình\n{0}",
+        "o": [
+         {
+          "dung": [
+           "dùng được"
+          ],
+          "sai": [
+           "lạc đề"
+          ],
+          "hai": true
+         }
+        ]
+       },
+       {
+        "chu": "Cấu tạo và cách lập trình một chú robot biết nói\n{0}",
+        "o": [
+         {
+          "dung": [
+           "lạc đề"
+          ],
+          "sai": [
+           "dùng được"
+          ],
+          "hai": true
+         }
+        ]
+       },
+       {
+        "chu": "Bi kịch tình yêu của Rô-mê-ô và Giu-li-ét\n{0}",
+        "o": [
+         {
+          "dung": [
+           "lạc đề"
+          ],
+          "sai": [
+           "dùng được"
+          ],
+          "hai": true
+         }
+        ]
+       },
+       {
+        "chu": "Lợi ích và tác hại của trí tuệ nhân tạo trong học tập\n{0}",
+        "o": [
+         {
+          "dung": [
+           "lạc đề"
+          ],
+          "sai": [
+           "dùng được"
+          ],
+          "hai": true
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "ma": "VV10-4.I-2-x",
+     "nhan": "Câu 2: xếp dàn ý",
+     "phan": "Chủ đề: NHỮNG SẮC MÀU CẢM XÚC\n\nI. Đọc hiểu văn bản văn học và viết đoạn văn nghị luận văn học (5,0 điểm)",
+     "nhom": "Câu 2 (2,0 điểm)\nViết đoạn văn (khoảng 200 chữ) phân tích nội dung chủ đề hoặc một số nét đặc sắc nghệ thuật của văn bản Chú robot tưởng mình là người (Lê Anh Vinh).",
+     "de": "Câu 2 (2,0 điểm)\nViết đoạn văn (khoảng 200 chữ) phân tích nội dung chủ đề hoặc một số nét đặc sắc nghệ thuật của văn bản Chú robot tưởng mình là người (Lê Anh Vinh).\nLập dàn ý cho đề viết đoạn văn ở trên (phân tích nội dung chủ đề), bước 2: xếp các ý thành dàn ý của đoạn văn viết theo cách diễn dịch, từ mở đoạn đến kết đoạn. Bỏ ra các ý lạc đề.",
+     "dang": "CAU_NHO",
+     "bai_sgk": 4,
+     "ghep": {
+      "kieu": "BUOC",
+      "sao": 5,
+      "hoi": "Câu 2 (2,0 điểm)\nViết đoạn văn (khoảng 200 chữ) phân tích nội dung chủ đề hoặc một số nét đặc sắc nghệ thuật của văn bản Chú robot tưởng mình là người (Lê Anh Vinh).\nLập dàn ý cho đề viết đoạn văn ở trên (phân tích nội dung chủ đề), bước 2: xếp các ý thành dàn ý của đoạn văn viết theo cách diễn dịch, từ mở đoạn đến kết đoạn. Bỏ ra các ý lạc đề.",
+      "buoc": [
+       "Mở đoạn: giới thiệu văn bản của Lê Anh Vinh, nêu chủ đề: cảm xúc, kí ức làm nên con người",
+       "Ngay từ nhan đề, văn bản đặt ra câu hỏi: điều gì làm nên một con người thực sự",
+       "Trong cuộc trò chuyện, ông kể chuyện cụ bà mất trí nhớ vẫn khóc khi nghe bài hát ru",
+       "Đến cuối đoạn trích, Biết Điều viết rằng biết lo sợ mất mình thì đã không chỉ là robot",
+       "Kết đoạn: khẳng định thông điệp: cần trân trọng kí ức và cảm xúc của mỗi người"
+      ],
+      "nhieu": [
+       "Trong cuộc trò chuyện, ông kể bi kịch tình yêu của Rô-mê-ô và Giu-li-ét"
+      ],
+      "thu_tu_khac": []
+     }
+    },
+    {
      "ma": "VV10-4.II-1",
      "nhan": "Câu 1",
      "phan": "II. Đọc hiểu văn bản nghị luận và viết bài văn nghị luận xã hội (5,0 điểm)",
@@ -1168,6 +2145,146 @@
      "de": "Câu 2 (4,0 điểm)\nEm hãy chọn một trong hai yêu cầu sau để thực hiện:\n1. Viết bài văn nghị luận về vấn đề thiếu cảm xúc, khô cứng và cằn cỗi cảm xúc của một số bạn trẻ hiện nay; từ đó, đề xuất giải pháp để thế giới cảm xúc của người trẻ thêm phong phú những sắc màu tươi đẹp.\n2. Viết bài văn nghị luận với nhan đề: “Thấu hiểu cảm xúc để biết sống yêu thương”.",
      "dang": "VIET_DAI",
      "bo_may": "viết bài văn"
+    },
+    {
+     "ma": "VV10-4.II-2-y",
+     "nhan": "Câu 2: chọn ý",
+     "phan": "II. Đọc hiểu văn bản nghị luận và viết bài văn nghị luận xã hội (5,0 điểm)",
+     "nhom": "Câu 2 (4,0 điểm)\nEm hãy chọn một trong hai yêu cầu sau để thực hiện:\n1. Viết bài văn nghị luận về vấn đề thiếu cảm xúc, khô cứng và cằn cỗi cảm xúc của một số bạn trẻ hiện nay; từ đó, đề xuất giải pháp để thế giới cảm xúc của người trẻ thêm phong phú những sắc màu tươi đẹp.\n2. Viết bài văn nghị luận với nhan đề: “Thấu hiểu cảm xúc để biết sống yêu thương”.",
+     "de": "Câu 2 (4,0 điểm)\nEm hãy chọn một trong hai yêu cầu sau để thực hiện:\n1. Viết bài văn nghị luận về vấn đề thiếu cảm xúc, khô cứng và cằn cỗi cảm xúc của một số bạn trẻ hiện nay; từ đó, đề xuất giải pháp để thế giới cảm xúc của người trẻ thêm phong phú những sắc màu tươi đẹp.\n2. Viết bài văn nghị luận với nhan đề: “Thấu hiểu cảm xúc để biết sống yêu thương”.\nLập dàn ý cho đề viết bài văn ở trên (yêu cầu 1), bước 1: chọn ý. Mỗi ý dưới đây dùng được cho bài văn hay lạc đề?",
+     "dang": "CAU_NHO",
+     "bai_sgk": 3,
+     "ghep": {
+      "kieu": "O",
+      "sao": 7,
+      "hoi": "Câu 2 (4,0 điểm)\nEm hãy chọn một trong hai yêu cầu sau để thực hiện:\n1. Viết bài văn nghị luận về vấn đề thiếu cảm xúc, khô cứng và cằn cỗi cảm xúc của một số bạn trẻ hiện nay; từ đó, đề xuất giải pháp để thế giới cảm xúc của người trẻ thêm phong phú những sắc màu tươi đẹp.\n2. Viết bài văn nghị luận với nhan đề: “Thấu hiểu cảm xúc để biết sống yêu thương”.\nLập dàn ý cho đề viết bài văn ở trên (yêu cầu 1), bước 1: chọn ý. Mỗi ý dưới đây dùng được cho bài văn hay lạc đề?",
+      "dong": [
+       {
+        "chu": "Thiếu cảm xúc là không còn những rung động trong lòng, cảm xúc khô cằn, chai sạn\n{0}",
+        "o": [
+         {
+          "dung": [
+           "dùng được"
+          ],
+          "sai": [
+           "lạc đề"
+          ],
+          "hai": true
+         }
+        ]
+       },
+       {
+        "chu": "Nhiều bạn trẻ có đời sống tinh thần đơn điệu, dễ lo âu, chán nản\n{0}",
+        "o": [
+         {
+          "dung": [
+           "dùng được"
+          ],
+          "sai": [
+           "lạc đề"
+          ],
+          "hai": true
+         }
+        ]
+       },
+       {
+        "chu": "Nhịp sống bận rộn, áp lực học tập khiến người trẻ ít rung động\n{0}",
+        "o": [
+         {
+          "dung": [
+           "dùng được"
+          ],
+          "sai": [
+           "lạc đề"
+          ],
+          "hai": true
+         }
+        ]
+       },
+       {
+        "chu": "Đọc sách, thưởng thức nghệ thuật, trò chuyện, tham gia hoạt động cộng đồng\n{0}",
+        "o": [
+         {
+          "dung": [
+           "dùng được"
+          ],
+          "sai": [
+           "lạc đề"
+          ],
+          "hai": true
+         }
+        ]
+       },
+       {
+        "chu": "Nghệ thuật xây dựng nhân vật robot Biết Điều\n{0}",
+        "o": [
+         {
+          "dung": [
+           "lạc đề"
+          ],
+          "sai": [
+           "dùng được"
+          ],
+          "hai": true
+         }
+        ]
+       },
+       {
+        "chu": "Cách chế tạo một chú robot biết nói\n{0}",
+        "o": [
+         {
+          "dung": [
+           "lạc đề"
+          ],
+          "sai": [
+           "dùng được"
+          ],
+          "hai": true
+         }
+        ]
+       },
+       {
+        "chu": "Tác hại của việc xả rác bừa bãi nơi công cộng\n{0}",
+        "o": [
+         {
+          "dung": [
+           "lạc đề"
+          ],
+          "sai": [
+           "dùng được"
+          ],
+          "hai": true
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "ma": "VV10-4.II-2-x",
+     "nhan": "Câu 2: xếp dàn ý",
+     "phan": "II. Đọc hiểu văn bản nghị luận và viết bài văn nghị luận xã hội (5,0 điểm)",
+     "nhom": "Câu 2 (4,0 điểm)\nEm hãy chọn một trong hai yêu cầu sau để thực hiện:\n1. Viết bài văn nghị luận về vấn đề thiếu cảm xúc, khô cứng và cằn cỗi cảm xúc của một số bạn trẻ hiện nay; từ đó, đề xuất giải pháp để thế giới cảm xúc của người trẻ thêm phong phú những sắc màu tươi đẹp.\n2. Viết bài văn nghị luận với nhan đề: “Thấu hiểu cảm xúc để biết sống yêu thương”.",
+     "de": "Câu 2 (4,0 điểm)\nEm hãy chọn một trong hai yêu cầu sau để thực hiện:\n1. Viết bài văn nghị luận về vấn đề thiếu cảm xúc, khô cứng và cằn cỗi cảm xúc của một số bạn trẻ hiện nay; từ đó, đề xuất giải pháp để thế giới cảm xúc của người trẻ thêm phong phú những sắc màu tươi đẹp.\n2. Viết bài văn nghị luận với nhan đề: “Thấu hiểu cảm xúc để biết sống yêu thương”.\nLập dàn ý cho đề viết bài văn ở trên (yêu cầu 1), bước 2: xếp các ý thành dàn ý của bài văn, từ mở bài đến kết bài. Bỏ ra các ý lạc đề.",
+     "dang": "CAU_NHO",
+     "bai_sgk": 3,
+     "ghep": {
+      "kieu": "BUOC",
+      "sao": 6,
+      "hoi": "Câu 2 (4,0 điểm)\nEm hãy chọn một trong hai yêu cầu sau để thực hiện:\n1. Viết bài văn nghị luận về vấn đề thiếu cảm xúc, khô cứng và cằn cỗi cảm xúc của một số bạn trẻ hiện nay; từ đó, đề xuất giải pháp để thế giới cảm xúc của người trẻ thêm phong phú những sắc màu tươi đẹp.\n2. Viết bài văn nghị luận với nhan đề: “Thấu hiểu cảm xúc để biết sống yêu thương”.\nLập dàn ý cho đề viết bài văn ở trên (yêu cầu 1), bước 2: xếp các ý thành dàn ý của bài văn, từ mở bài đến kết bài. Bỏ ra các ý lạc đề.",
+      "buoc": [
+       "Mở bài: giới thiệu vấn đề một số bạn trẻ hiện nay thiếu cảm xúc, khô cứng, cằn cỗi cảm xúc",
+       "Giải thích: cảm xúc là những rung động trong lòng, thiếu cảm xúc là không còn rung động",
+       "Thực trạng: nhiều bạn trẻ có đời sống tinh thần đơn điệu, dễ lo âu, chán nản",
+       "Nguyên nhân, tác hại: nhịp sống vội, áp lực làm người trẻ vô cảm, quan hệ lạnh nhạt",
+       "Giải pháp: đọc sách, thưởng thức nghệ thuật, trò chuyện, tham gia hoạt động cộng đồng",
+       "Kết bài: khẳng định cảm xúc làm cuộc sống tươi đẹp, rút ra bài học cho bản thân"
+      ],
+      "nhieu": [
+       "Phân tích: nghệ thuật xây dựng nhân vật robot Biết Điều"
+      ],
+      "thu_tu_khac": []
+     }
     }
    ]
   }
