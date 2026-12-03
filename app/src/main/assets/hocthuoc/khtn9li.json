@@ -1,0 +1,175 @@
+{
+ "bo": "khtn9li",
+ "mon": "Khoa học tự nhiên",
+ "ten": "KHTN 9 phần Vật lí",
+ "ban": 1,
+ "cac_bai": [
+  {
+   "bai": "Bài 2. Động năng. Thế năng",
+   "cac_the": [
+    {"ma": "b2.dong-nang", "hoi": "Biểu thức tính động năng Wđ của một vật có khối lượng m, đang chuyển động với tốc độ v", "dap": "Wđ = 1/2·m·v²", "dap_khac": ["Wđ = 1/2·mv²", "Wđ = 1/2mv²", "Wđ = mv²/2", "Wđ = m·v²/2", "Wđ = 0,5·m·v²", "Wđ = 0,5mv²"], "trang": 16},
+    {"ma": "b2.dv", "hoi": "Đơn vị đo động năng, thế năng (và mọi dạng năng lượng)", "dap": "jun (J)", "dap_khac": ["jun", "J"], "trang": 16},
+    {"ma": "b2.the-nang", "hoi": "Biểu thức tính thế năng trọng trường Wt của một vật có trọng lượng P, ở độ cao h so với vị trí chọn làm gốc", "dap": "Wt = P·h", "dap_khac": ["Wt = Ph", "Wt = h·P", "Wt = hP"], "trang": 16},
+    {"ma": "b2.goc", "hoi": "Vị trí chọn làm gốc để tính độ cao của vật (thường là mặt đất) còn gọi là gốc …", "dap": "thế năng", "trang": 16},
+    {"ma": "b2.gap-doi", "hoi": "Tốc độ của một ô tô tăng gấp đôi thì động năng của ô tô tăng gấp mấy lần?", "dap": "4", "dap_khac": ["4 lần", "bốn"], "trang": 16},
+    {"ma": "b2.vd", "hoi": "Quả bóng đá có khối lượng 0,45 kg, đang bay với tốc độ 10 m/s. Động năng của quả bóng bằng bao nhiêu J?", "dap": "22,5", "dap_khac": ["22.5", "22,5 J", "22.5 J"], "trang": 16}
+   ]
+  },
+  {
+   "bai": "Bài 3. Cơ năng",
+   "cac_the": [
+    {"ma": "b3.co-nang", "hoi": "Cơ năng Wc của một vật bằng tổng động năng Wđ và thế năng Wt của vật: Wc = ?", "dap": "Wđ + Wt", "dap_khac": ["Wt + Wđ"], "trang": 18},
+    {"ma": "b3.chuyen-hoa", "hoi": "Động năng và thế năng của một vật có thể … qua lại lẫn nhau", "dap": "chuyển hoá", "dap_khac": ["chuyển hóa"], "trang": 18},
+    {"ma": "b3.vd", "hoi": "Một vật có trọng lượng 20 N ở độ cao 5 m so với mặt đất (chọn làm gốc thế năng), đang có động năng 9 J. Cơ năng của vật bằng bao nhiêu J?", "dap": "109", "dap_khac": ["109 J"], "trang": 18},
+    {"ma": "b3.bao-toan", "hoi": "Nếu cơ năng của vật không chuyển hoá thành dạng năng lượng khác thì tổng động năng và thế năng của vật luôn không đổi, cơ năng của vật được …", "dap": "bảo toàn", "trang": 19}
+   ]
+  },
+  {
+   "bai": "Bài 4. Công và công suất",
+   "cac_the": [
+    {"ma": "b4.cong", "hoi": "Công A của một lực F không đổi làm vật dịch chuyển một quãng đường s theo hướng của lực: A = ?", "dap": "F·s", "dap_khac": ["Fs", "s·F", "sF"], "trang": 21},
+    {"ma": "b4.kj", "hoi": "1 kJ bằng bao nhiêu J?", "dap": "1000", "dap_khac": ["1.000", "1000 J"], "trang": 21},
+    {"ma": "b4.vuong-goc", "hoi": "Vật dịch chuyển theo phương vuông góc với phương của lực thì công của lực đó bằng bao nhiêu?", "dap": "0", "dap_khac": ["0 J"], "trang": 22},
+    {"ma": "b4.vd-cong", "hoi": "Xe nâng tác dụng lực nâng 700 N, nâng thùng hàng thẳng đứng lên cao 2 m. Công của lực nâng bằng bao nhiêu J?", "dap": "1400", "dap_khac": ["1.400", "1400 J"], "trang": 22},
+    {"ma": "b4.cong-suat", "hoi": "Công suất là tốc độ thực hiện công. Trong thời gian t, công thực hiện được là A thì công suất bằng?", "dap": "A/t", "trang": 23},
+    {"ma": "b4.dv-cong-suat", "hoi": "Đơn vị của công suất", "dap": "oát (W)", "dap_khac": ["oát", "W"], "trang": 23},
+    {"ma": "b4.hp", "hoi": "1 mã lực (HP) bằng bao nhiêu W?", "dap": "746", "dap_khac": ["746 W"], "trang": 23},
+    {"ma": "b4.vd-cong-suat", "hoi": "Một xe nâng thực hiện công 500 J trong 10 s. Công suất của xe nâng bằng bao nhiêu W?", "dap": "50", "dap_khac": ["50 W"], "trang": 23}
+   ]
+  },
+  {
+   "bai": "Bài 5. Khúc xạ ánh sáng",
+   "cac_the": [
+    {"ma": "b5.khuc-xa", "hoi": "Hiện tượng tia sáng bị gãy khúc (lệch khỏi phương truyền ban đầu) tại mặt phân cách khi truyền từ môi trường trong suốt này sang môi trường trong suốt khác gọi là hiện tượng gì?", "dap": "khúc xạ ánh sáng", "dap_khac": ["khúc xạ"], "trang": 26},
+    {"ma": "b5.dinh-luat", "hoi": "Định luật khúc xạ ánh sáng: với hai môi trường trong suốt nhất định, tỉ số giữa sin góc tới (sin i) và sin góc khúc xạ (sin r) luôn …", "dap": "không đổi", "trang": 27},
+    {"ma": "b5.gan", "hoi": "Nếu chiết suất tỉ đối n₂₁ > 1 thì góc khúc xạ r thế nào so với góc tới i?", "dap": "nhỏ hơn", "dap_khac": ["r < i"], "trang": 28},
+    {"ma": "b5.n", "hoi": "Chiết suất tuyệt đối n của một môi trường, với c là tốc độ ánh sáng trong chân không, v là tốc độ ánh sáng trong môi trường: n = ?", "dap": "c/v", "trang": 28},
+    {"ma": "b5.c", "hoi": "Tốc độ ánh sáng trong chân không c bằng bao nhiêu m/s?", "dap": "3·10⁸", "dap_khac": ["300000000", "300.000.000"], "trang": 28},
+    {"ma": "b5.vd", "hoi": "Biết c = 3·10⁸ m/s. Ánh sáng truyền trong môi trường có chiết suất n = 1,5 với tốc độ bằng bao nhiêu m/s?", "dap": "2·10⁸", "dap_khac": ["200000000", "200.000.000"], "trang": 28},
+    {"ma": "b5.n21", "hoi": "Chiết suất tỉ đối n₂₁ của môi trường 2 đối với môi trường 1, theo chiết suất n₁, n₂ của hai môi trường: n₂₁ = ?", "dap": "n₂/n₁", "trang": 29}
+   ]
+  },
+  {
+   "bai": "Bài 6. Phản xạ toàn phần",
+   "cac_the": [
+    {"ma": "b6.toan-phan", "hoi": "Hiện tượng phản xạ toàn bộ tia tới, xảy ra ở mặt phân cách giữa hai môi trường trong suốt, gọi là hiện tượng gì?", "dap": "phản xạ toàn phần", "trang": 31},
+    {"ma": "b6.n-sin", "hoi": "Ánh sáng đi từ môi trường chiết suất n₁ (góc tới i) sang môi trường chiết suất n₂ (góc khúc xạ r). Khi có tia khúc xạ: n₁·sin i = ?", "dap": "n₂·sin r", "dap_khac": ["n₂sin r", "sin r·n₂"], "trang": 31},
+    {"ma": "b6.sin-ith", "hoi": "Ánh sáng đi từ môi trường chiết suất n₁ sang môi trường chiết suất n₂ (n₁ > n₂). Góc tới hạn phản xạ toàn phần ith thoả mãn: sin ith = ?", "dap": "n₂/n₁", "trang": 31},
+    {"ma": "b6.dk-n", "hoi": "Điều kiện để có phản xạ toàn phần: ánh sáng truyền từ môi trường có chiết suất n₁ tới môi trường có chiết suất n₂, với n₁ và n₂ thế nào? (viết bằng kí hiệu)", "dap": "n₁ > n₂", "dap_khac": ["n₂ < n₁"], "trang": 31},
+    {"ma": "b6.dk-i", "hoi": "Điều kiện để có phản xạ toàn phần: góc tới i thế nào so với góc tới hạn ith? (viết bằng kí hiệu)", "dap": "i ≥ ith", "dap_khac": ["ith ≤ i"], "trang": 31},
+    {"ma": "b6.vd", "hoi": "Tia sáng đi từ thuỷ tinh (n₁ = 1,5) ra không khí (n₂ = 1). sin ith bằng bao nhiêu? (viết dạng phân số)", "dap": "2/3", "trang": 31}
+   ]
+  },
+  {
+   "bai": "Bài 7. Lăng kính",
+   "cac_the": [
+    {"ma": "b7.lang-tru", "hoi": "Lăng kính là một khối trong suốt, đồng chất, thường có dạng lăng trụ …", "dap": "tam giác", "trang": 34},
+    {"ma": "b7.chiet-quang", "hoi": "Góc A hợp bởi hai mặt bên của lăng kính gọi là góc …", "dap": "chiết quang", "dap_khac": ["góc chiết quang"], "trang": 34},
+    {"ma": "b7.tan-sac", "hoi": "Chiếu chùm ánh sáng trắng hẹp qua lăng kính, thu được dải màu từ đỏ đến tím. Hiện tượng này gọi là hiện tượng gì?", "dap": "tán sắc ánh sáng", "dap_khac": ["tán sắc"], "trang": 35},
+    {"ma": "b7.tim", "hoi": "Dải màu thu được khi chiếu ánh sáng trắng qua lăng kính: đỏ, da cam, vàng, lục, lam, chàm, …", "dap": "tím", "trang": 36},
+    {"ma": "b7.don-sac", "hoi": "Ánh sáng có một màu nhất định và không bị tán sắc khi đi qua lăng kính gọi là ánh sáng …", "dap": "đơn sắc", "trang": 36},
+    {"ma": "b7.day", "hoi": "Tia sáng truyền từ không khí qua lăng kính thì tia ló lệch về phía nào của lăng kính so với tia tới?", "dap": "đáy", "dap_khac": ["phía đáy", "đáy lăng kính"], "trang": 36},
+    {"ma": "b7.den", "hoi": "Vật màu đen … tất cả các ánh sáng màu và không có ánh sáng phản xạ", "dap": "hấp thụ", "trang": 37}
+   ]
+  },
+  {
+   "bai": "Bài 8. Thấu kính",
+   "cac_the": [
+    {"ma": "b8.hoi-tu", "hoi": "Thấu kính rìa mỏng (phần rìa mỏng hơn phần giữa) là thấu kính gì?", "dap": "hội tụ", "dap_khac": ["thấu kính hội tụ"], "trang": 40},
+    {"ma": "b8.phan-ki", "hoi": "Thấu kính rìa dày (phần rìa dày hơn phần giữa) là thấu kính gì?", "dap": "phân kì", "dap_khac": ["phân kỳ", "thấu kính phân kì", "thấu kính phân kỳ"], "trang": 40},
+    {"ma": "b8.quang-tam", "hoi": "Điểm O của thấu kính mà mọi tia sáng tới O đều truyền thẳng qua thấu kính gọi là gì?", "dap": "quang tâm", "trang": 41},
+    {"ma": "b8.tieu-cu", "hoi": "Khoảng cách từ quang tâm O đến tiêu điểm chính F của thấu kính (OF = f) gọi là gì?", "dap": "tiêu cự", "trang": 41},
+    {"ma": "b8.anh-that", "hoi": "Ảnh hứng được trên màn chắn gọi là ảnh gì?", "dap": "thật", "dap_khac": ["ảnh thật"], "trang": 43},
+    {"ma": "b8.ngoai-f", "hoi": "Vật đặt ngoài khoảng tiêu cự của thấu kính hội tụ cho ảnh thật, … chiều với vật", "dap": "ngược", "dap_khac": ["ngược chiều"], "trang": 46},
+    {"ma": "b8.trong-f", "hoi": "Vật đặt trong khoảng tiêu cự của thấu kính hội tụ cho ảnh ảo, cùng chiều với vật và … vật", "dap": "lớn hơn", "trang": 46},
+    {"ma": "b8.anh-pk", "hoi": "Vật đặt ở mọi vị trí trước thấu kính phân kì luôn cho ảnh ảo, cùng chiều và … vật", "dap": "nhỏ hơn", "trang": 46}
+   ]
+  },
+  {
+   "bai": "Bài 9. Thực hành đo tiêu cự của thấu kính hội tụ",
+   "cac_the": [
+    {"ma": "b9.d-2f", "hoi": "Đo tiêu cự bằng phương pháp Silbermann: ảnh thật bằng vật khi vật cách thấu kính hội tụ một khoảng d = ? (theo tiêu cự f)", "dap": "2f", "dap_khac": ["2·f"], "trang": 47},
+    {"ma": "b9.f", "hoi": "Phương pháp Silbermann: tiêu cự f tính theo khoảng cách d từ vật và d' từ ảnh đến thấu kính: f = ?", "dap": "(d + d')/4", "dap_khac": ["(d' + d)/4"], "trang": 47},
+    {"ma": "b9.vd", "hoi": "Phương pháp Silbermann đo được d = 30 cm, d' = 30 cm. Tiêu cự của thấu kính bằng bao nhiêu cm?", "dap": "15", "dap_khac": ["15 cm"], "trang": 48}
+   ]
+  },
+  {
+   "bai": "Bài 10. Kính lúp. Bài tập thấu kính",
+   "cac_the": [
+    {"ma": "b10.kinh-lup", "hoi": "Kính lúp là thấu kính hội tụ có tiêu cự … (cỡ vài cm), dùng để quan sát các vật nhỏ", "dap": "ngắn", "dap_khac": ["nhỏ"], "trang": 50},
+    {"ma": "b10.G", "hoi": "Số bội giác G của kính lúp, với f là tiêu cự đo bằng cm: G = ?", "dap": "25/f", "trang": 50},
+    {"ma": "b10.vd", "hoi": "Kính lúp có tiêu cự 5 cm. Số bội giác G của kính bằng bao nhiêu?", "dap": "5", "dap_khac": ["5x"], "trang": 50},
+    {"ma": "b10.dat-vat", "hoi": "Muốn quan sát một vật nhỏ qua kính lúp, phải đặt vật trong khoảng nào trước kính?", "dap": "tiêu cự", "dap_khac": ["khoảng tiêu cự", "trong khoảng tiêu cự"], "trang": 51}
+   ]
+  },
+  {
+   "bai": "Bài 11. Điện trở. Định luật Ohm",
+   "cac_the": [
+    {"ma": "b11.R", "hoi": "Điện trở R của một đoạn dây dẫn bằng thương số giữa hiệu điện thế U giữa hai đầu đoạn dây và cường độ dòng điện I chạy qua nó: R = ?", "dap": "U/I", "trang": 55},
+    {"ma": "b11.dv", "hoi": "Đơn vị đo điện trở", "dap": "ôm (Ω)", "dap_khac": ["ôm", "Ω"], "trang": 56},
+    {"ma": "b11.kohm", "hoi": "1 kΩ bằng bao nhiêu Ω?", "dap": "1000", "dap_khac": ["1.000", "1000 Ω"], "trang": 56},
+    {"ma": "b11.ohm", "hoi": "Biểu thức định luật Ohm (cường độ dòng điện I theo hiệu điện thế U và điện trở R)", "dap": "I = U/R", "trang": 56},
+    {"ma": "b11.ti-le", "hoi": "Định luật Ohm: cường độ dòng điện chạy qua một đoạn dây dẫn tỉ lệ thuận với hiệu điện thế giữa hai đầu đoạn dây và tỉ lệ … với điện trở của nó", "dap": "nghịch", "trang": 56},
+    {"ma": "b11.vd", "hoi": "Bóng đèn có điện trở 12 Ω, cường độ dòng điện qua đèn là 0,5 A. Hiệu điện thế giữa hai đầu dây tóc bằng bao nhiêu V?", "dap": "6", "dap_khac": ["6 V"], "trang": 56},
+    {"ma": "b11.day-dan", "hoi": "Công thức tính điện trở R của đoạn dây dẫn có chiều dài l, tiết diện S, làm bằng chất có điện trở suất ρ", "dap": "R = ρ·l/S", "dap_khac": ["R = ρl/S", "R = l·ρ/S"], "trang": 57},
+    {"ma": "b11.dv-rho", "hoi": "Đơn vị đo điện trở suất", "dap": "Ω·m", "dap_khac": ["Ωm", "ôm mét"], "trang": 57}
+   ]
+  },
+  {
+   "bai": "Bài 12. Đoạn mạch nối tiếp, song song",
+   "cac_the": [
+    {"ma": "b12.rtd-nt", "hoi": "Điện trở tương đương Rtđ của đoạn mạch gồm hai điện trở R₁, R₂ mắc nối tiếp: Rtđ = ?", "dap": "R₁ + R₂", "dap_khac": ["R₂ + R₁"], "trang": 60},
+    {"ma": "b12.nhu-nhau", "hoi": "Trong đoạn mạch gồm các điện trở mắc nối tiếp, cường độ dòng điện chạy qua mỗi điện trở …", "dap": "như nhau", "dap_khac": ["bằng nhau"], "trang": 61},
+    {"ma": "b12.vd-nt", "hoi": "Hai điện trở R₁ = 2 Ω, R₂ = 3 Ω mắc nối tiếp, cường độ dòng điện qua mạch là 1 A. Hiệu điện thế giữa hai đầu đoạn mạch bằng bao nhiêu V?", "dap": "5", "dap_khac": ["5 V"], "trang": 61},
+    {"ma": "b12.rtd-ss", "hoi": "Đoạn mạch gồm hai điện trở R₁, R₂ mắc song song, điện trở tương đương Rtđ: 1/Rtđ = ?", "dap": "1/R₁ + 1/R₂", "dap_khac": ["1/R₂ + 1/R₁"], "trang": 62},
+    {"ma": "b12.i-ss", "hoi": "Đoạn mạch gồm hai điện trở mắc song song, cường độ dòng điện qua hai nhánh là I₁, I₂. Cường độ dòng điện trong mạch chính I = ?", "dap": "I₁ + I₂", "dap_khac": ["I₂ + I₁"], "trang": 62},
+    {"ma": "b12.vd-ss", "hoi": "Hai điện trở 20 Ω và 40 Ω mắc song song vào hiệu điện thế 24 V. Cường độ dòng điện trong mạch chính bằng bao nhiêu A?", "dap": "1,8", "dap_khac": ["1.8", "1,8 A", "1.8 A"], "trang": 62}
+   ]
+  },
+  {
+   "bai": "Bài 13. Năng lượng của dòng điện và công suất điện",
+   "cac_the": [
+    {"ma": "b13.W", "hoi": "Năng lượng điện W tiêu thụ trên đoạn mạch có hiệu điện thế U, cường độ dòng điện I, trong thời gian t: W = ?", "dap": "U·I·t", "dap_khac": ["UIt"], "trang": 64},
+    {"ma": "b13.P", "hoi": "Công suất điện của đoạn mạch có hiệu điện thế U, cường độ dòng điện I bằng?", "dap": "U·I", "dap_khac": ["UI", "I·U", "IU"], "trang": 65},
+    {"ma": "b13.dinh-muc", "hoi": "Công suất mà thiết bị điện tiêu thụ khi hoạt động bình thường gọi là công suất điện …", "dap": "định mức", "trang": 65},
+    {"ma": "b13.vd", "hoi": "Hiệu điện thế giữa hai đầu bóng đèn là 220 V, cường độ dòng điện chạy qua đèn là 0,3 A. Công suất điện của bóng đèn bằng bao nhiêu W?", "dap": "66", "dap_khac": ["66 W"], "trang": 65},
+    {"ma": "b13.kwh", "hoi": "1 kWh bằng bao nhiêu J?", "dap": "3,6·10⁶", "dap_khac": ["3600000", "3.600.000"], "trang": 66}
+   ]
+  },
+  {
+   "bai": "Bài 14. Cảm ứng điện từ. Nguyên tắc tạo ra dòng điện xoay chiều",
+   "cac_the": [
+    {"ma": "b14.cam-ung", "hoi": "Dòng điện xuất hiện trong cuộn dây dẫn kín khi đưa nam châm lại gần hoặc ra xa cuộn dây gọi là dòng điện …", "dap": "cảm ứng", "trang": 67},
+    {"ma": "b14.bien-thien", "hoi": "Trong cuộn dây dẫn kín xuất hiện dòng điện cảm ứng khi số đường sức từ xuyên qua tiết diện của cuộn dây …", "dap": "biến thiên", "trang": 70},
+    {"ma": "b14.hien-tuong", "hoi": "Hiện tượng xuất hiện dòng điện cảm ứng gọi là hiện tượng gì?", "dap": "cảm ứng điện từ", "trang": 70},
+    {"ma": "b14.50hz", "hoi": "Dòng điện xoay chiều tần số 50 Hz đổi chiều bao nhiêu lần trong 1 giây?", "dap": "100", "dap_khac": ["100 lần"], "trang": 70},
+    {"ma": "b14.xoay-chieu", "hoi": "Dòng điện có cường độ và chiều luân phiên thay đổi theo thời gian gọi là dòng điện gì?", "dap": "xoay chiều", "dap_khac": ["dòng điện xoay chiều"], "trang": 71}
+   ]
+  },
+  {
+   "bai": "Bài 15. Tác dụng của dòng điện xoay chiều",
+   "cac_the": [
+    {"ma": "b15.nhiet", "hoi": "Dòng điện xoay chiều chạy qua máy sấy tóc, ấm đun nước làm chúng nóng lên. Đó là tác dụng gì của dòng điện?", "dap": "nhiệt", "dap_khac": ["tác dụng nhiệt"], "trang": 72},
+    {"ma": "b15.phat-sang", "hoi": "Dòng điện xoay chiều chạy qua đèn sợi đốt, đèn huỳnh quang làm đèn sáng. Đó là tác dụng gì của dòng điện?", "dap": "phát sáng", "dap_khac": ["tác dụng phát sáng"], "trang": 72},
+    {"ma": "b15.tu", "hoi": "Dòng điện xoay chiều chạy qua cuộn dây quấn quanh lõi sắt làm đinh sắt bị hút lên. Đó là tác dụng gì của dòng điện?", "dap": "từ", "dap_khac": ["tác dụng từ"], "trang": 73},
+    {"ma": "b15.sinh-li", "hoi": "Dòng điện xoay chiều đi qua cơ thể làm các cơ co giật, có thể làm tim ngừng đập. Đó là tác dụng gì của dòng điện?", "dap": "sinh lí", "dap_khac": ["sinh lý", "tác dụng sinh lí", "tác dụng sinh lý"], "trang": 74}
+   ]
+  },
+  {
+   "bai": "Bài 16. Vòng năng lượng trên Trái Đất. Năng lượng hoá thạch",
+   "cac_the": [
+    {"ma": "b16.hoa-thach", "hoi": "Năng lượng hoá thạch được tạo ra từ các nhiên liệu hoá thạch, gồm than mỏ, dầu mỏ, khí mỏ dầu và …", "dap": "khí thiên nhiên", "trang": 77},
+    {"ma": "b16.mat-troi", "hoi": "Năng lượng của Trái Đất đến từ đâu?", "dap": "Mặt Trời", "dap_khac": ["mặt trời"], "trang": 79},
+    {"ma": "b16.nha-kinh", "hoi": "Nhược điểm của năng lượng hoá thạch: khi sử dụng gây ô nhiễm môi trường, phát thải khí gây hiệu ứng …", "dap": "nhà kính", "trang": 79}
+   ]
+  },
+  {
+   "bai": "Bài 17. Một số dạng năng lượng tái tạo",
+   "cac_the": [
+    {"ma": "b17.tai-tao", "hoi": "Năng lượng mặt trời, năng lượng từ gió, từ sóng biển, từ dòng sông là các dạng năng lượng …", "dap": "tái tạo", "trang": 80},
+    {"ma": "b17.bo-sung", "hoi": "Năng lượng tái tạo là năng lượng đến từ các nguồn có sẵn trong thiên nhiên, liên tục được … thông qua các quá trình tự nhiên", "dap": "bổ sung", "trang": 80},
+    {"ma": "b17.nhuoc", "hoi": "Nhược điểm của năng lượng tái tạo: các công nghệ khai thác hiện nay có hiệu suất thấp, chi phí đầu tư ban đầu …", "dap": "cao", "trang": 86}
+   ]
+  }
+ ]
+}

@@ -1,0 +1,214 @@
+{
+ "bo": "khtn9hoa",
+ "mon": "Khoa học tự nhiên",
+ "ten": "KHTN 9 phần Hoá học",
+ "ban": 1,
+ "cac_bai": [
+  {
+   "bai": "Bài 18. Tính chất chung của kim loại",
+   "cac_the": [
+    {"ma": "b18.vat-li", "hoi": "Kim loại có các tính chất vật lí chung: tính dẻo, tính dẫn điện, dẫn nhiệt và …", "dap": "ánh kim", "trang": 87},
+    {"ma": "b18.deo", "hoi": "Kim loại dẻo nhất (dễ dát mỏng, dễ kéo sợi)", "dap": "vàng", "dap_khac": ["Au", "gold"], "trang": 88},
+    {"ma": "b18.dan-dien", "hoi": "Kim loại dẫn điện tốt nhất", "dap": "bạc", "dap_khac": ["Ag", "silver"], "trang": 88},
+    {"ma": "b18.nc-thap", "hoi": "Kim loại có nhiệt độ nóng chảy thấp nhất", "dap": "thuỷ ngân", "dap_khac": ["Hg", "mercury", "thủy ngân"], "trang": 88},
+    {"ma": "b18.fe-o2", "hoi": "Sắt cháy trong oxygen: 3Fe + 2O₂ → (t°) ?", "dap": "Fe₃O₄", "trang": 88},
+    {"ma": "b18.na-h2o", "hoi": "Natri tác dụng với nước: 2Na + 2H₂O → ?", "dap": "2NaOH + H₂", "dap_khac": ["H₂ + 2NaOH"], "trang": 90},
+    {"ma": "b18.fe-hcl", "hoi": "Sắt tác dụng với dung dịch hydrochloric acid: Fe + 2HCl → ?", "dap": "FeCl₂ + H₂", "dap_khac": ["H₂ + FeCl₂"], "trang": 90},
+    {"ma": "b18.fe-cuso4", "hoi": "Đinh sắt trong dung dịch copper(II) sulfate: Fe + CuSO₄ → ?", "dap": "FeSO₄ + Cu", "dap_khac": ["Cu + FeSO₄"], "trang": 91}
+   ]
+  },
+  {
+   "bai": "Bài 19. Dãy hoạt động hoá học",
+   "cac_the": [
+    {"ma": "b19.day", "hoi": "Viết dãy hoạt động hoá học của kim loại (12 kí hiệu, theo chiều giảm dần mức độ hoạt động, cách nhau bằng dấu phẩy)", "dap": "K, Na, Ca, Mg, Al, Zn, Fe, Pb, H, Cu, Ag, Au", "dap_khac": ["K Na Ca Mg Al Zn Fe Pb H Cu Ag Au"], "trang": 93},
+    {"ma": "b19.truoc-h", "hoi": "Trong dãy hoạt động hoá học, kim loại đứng ngay trước H là kim loại nào?", "dap": "Pb", "dap_khac": ["chì"], "trang": 93},
+    {"ma": "b19.sau-h", "hoi": "Trong dãy hoạt động hoá học, kim loại đứng ngay sau H là kim loại nào?", "dap": "Cu", "dap_khac": ["đồng"], "trang": 93},
+    {"ma": "b19.cu-agno3", "hoi": "Dây đồng trong dung dịch silver nitrate: Cu + 2AgNO₃ → ?", "dap": "Cu(NO₃)₂ + 2Ag", "dap_khac": ["2Ag + Cu(NO₃)₂"], "trang": 93},
+    {"ma": "b19.giam", "hoi": "Trong dãy hoạt động hoá học, từ trái sang phải mức độ hoạt động hoá học …", "dap": "giảm dần", "trang": 94},
+    {"ma": "b19.acid", "hoi": "Kim loại đứng trước … trong dãy hoạt động hoá học có thể tác dụng với dung dịch acid, giải phóng khí hydrogen", "dap": "H", "dap_khac": ["hydrogen"], "trang": 94}
+   ]
+  },
+  {
+   "bai": "Bài 20. Tách kim loại và việc sử dụng hợp kim",
+   "cac_the": [
+    {"ma": "b20.dien-phan", "hoi": "Phương pháp thường dùng để tách các kim loại hoạt động hoá học mạnh như Na, Ca, Mg, Al", "dap": "điện phân nóng chảy", "trang": 95},
+    {"ma": "b20.nhiet-luyen", "hoi": "Phương pháp thường dùng để tách các kim loại hoạt động hoá học trung bình như Fe, Zn (dùng C, CO, H₂, Al tác dụng với oxide kim loại ở nhiệt độ cao)", "dap": "nhiệt luyện", "trang": 95},
+    {"ma": "b20.thuy-luyen", "hoi": "Phương pháp dùng để tách các kim loại hoạt động hoá học yếu như Ag, Au", "dap": "thuỷ luyện", "dap_khac": ["thủy luyện"], "trang": 95},
+    {"ma": "b20.bauxite", "hoi": "Công thức hoá học của chất là thành phần chính trong quặng bauxite", "dap": "Al₂O₃", "trang": 96},
+    {"ma": "b20.fe2o3-co", "hoi": "Tách sắt ra khỏi iron(III) oxide: Fe₂O₃ + 3CO → (t°) ?", "dap": "2Fe + 3CO₂", "dap_khac": ["3CO₂ + 2Fe"], "trang": 96},
+    {"ma": "b20.hop-kim", "hoi": "Hợp kim là vật liệu kim loại có chứa ít nhất một kim loại … và một số kim loại hoặc phi kim khác", "dap": "cơ bản", "trang": 97},
+    {"ma": "b20.thep", "hoi": "Carbon chiếm hàm lượng dưới bao nhiêu phần trăm trong thép?", "dap": "2%", "dap_khac": ["2"], "trang": 97},
+    {"ma": "b20.duyra", "hoi": "Đuy-ra (duralumin) là hợp kim có kim loại cơ bản là kim loại nào?", "dap": "nhôm", "dap_khac": ["Al", "aluminium"], "trang": 97}
+   ]
+  },
+  {
+   "bai": "Bài 21. Sự khác nhau cơ bản giữa phi kim và kim loại",
+   "cac_the": [
+    {"ma": "b21.hap-phu", "hoi": "Than gỗ, than xương có khả năng giữ trên bề mặt của nó các phân tử chất khí, chất tan. Tính chất này gọi là tính …", "dap": "hấp phụ", "trang": 100},
+    {"ma": "b21.ion-duong", "hoi": "Trong phản ứng hoá học, các kim loại dễ nhường electron để tạo ra ion …", "dap": "dương", "trang": 102},
+    {"ma": "b21.ion-am", "hoi": "Trong phản ứng hoá học, các phi kim dễ nhận electron để tạo ra ion …", "dap": "âm", "trang": 102},
+    {"ma": "b21.oxide-acid", "hoi": "Phi kim tác dụng với oxygen thường tạo thành oxide gì?", "dap": "oxide acid", "dap_khac": ["acid"], "trang": 102},
+    {"ma": "b21.long", "hoi": "Phi kim tồn tại ở thể lỏng ở nhiệt độ thường", "dap": "bromine", "dap_khac": ["Br₂", "brom"], "trang": 102}
+   ]
+  },
+  {
+   "bai": "Bài 22. Giới thiệu về hợp chất hữu cơ",
+   "cac_the": [
+    {"ma": "b22.vo-co", "hoi": "Hợp chất của carbon là hợp chất hữu cơ, trừ CO, CO₂, các muối …", "dap": "carbonate", "trang": 103},
+    {"ma": "b22.ctpt", "hoi": "Loại công thức cho biết thành phần nguyên tố và số lượng nguyên tử của mỗi nguyên tố (ví dụ C₂H₆) gọi là công thức …", "dap": "phân tử", "trang": 104},
+    {"ma": "b22.ctct", "hoi": "Công thức cho biết trật tự liên kết và cách thức liên kết giữa các nguyên tử trong phân tử gọi là công thức …", "dap": "cấu tạo", "trang": 104},
+    {"ma": "b22.lk-don", "hoi": "Liên kết cộng hoá trị giữa hai nguyên tử bằng một cặp electron dùng chung gọi là liên kết …", "dap": "đơn", "trang": 104},
+    {"ma": "b22.lk-doi", "hoi": "Liên kết cộng hoá trị giữa hai nguyên tử bằng hai cặp electron dùng chung gọi là liên kết …", "dap": "đôi", "trang": 104},
+    {"ma": "b22.hoa-tri", "hoi": "Trong phân tử hợp chất hữu cơ, carbon luôn có hoá trị mấy?", "dap": "IV", "dap_khac": ["4"], "trang": 105},
+    {"ma": "b22.hydrocarbon", "hoi": "Hợp chất hữu cơ mà thành phần phân tử chỉ chứa hai nguyên tố carbon và hydrogen gọi là gì?", "dap": "hydrocarbon", "trang": 106}
+   ]
+  },
+  {
+   "bai": "Bài 23. Alkane",
+   "cac_the": [
+    {"ma": "b23.alkane", "hoi": "Alkane là những hydrocarbon mạch …, phân tử chỉ chứa các liên kết đơn", "dap": "hở", "trang": 107},
+    {"ma": "b23.cong-thuc-chung", "hoi": "Công thức chung của alkane (n ≥ 1)", "dap": "CₙH₂ₙ₊₂", "trang": 108},
+    {"ma": "b23.methane", "hoi": "Công thức phân tử của methane", "dap": "CH₄", "trang": 108},
+    {"ma": "b23.ethane", "hoi": "Công thức phân tử của ethane", "dap": "C₂H₆", "trang": 108},
+    {"ma": "b23.propane", "hoi": "Công thức phân tử của propane", "dap": "C₃H₈", "trang": 108},
+    {"ma": "b23.butane", "hoi": "Công thức phân tử của butane", "dap": "C₄H₁₀", "trang": 108},
+    {"ma": "b23.chay", "hoi": "Đốt cháy propane: C₃H₈ + 5O₂ → (t°) ?", "dap": "3CO₂ + 4H₂O", "dap_khac": ["4H₂O + 3CO₂"], "trang": 109},
+    {"ma": "b23.san-pham", "hoi": "Đốt cháy alkane trong không khí thu được sản phẩm chủ yếu là khí carbon dioxide và …", "dap": "hơi nước", "dap_khac": ["nước", "H₂O"], "trang": 109}
+   ]
+  },
+  {
+   "bai": "Bài 24. Alkene",
+   "cac_the": [
+    {"ma": "b24.alkene", "hoi": "Alkene là những hydrocarbon mạch hở, trong phân tử có một liên kết …", "dap": "đôi", "dap_khac": ["đôi C=C"], "trang": 111},
+    {"ma": "b24.cong-thuc-chung", "hoi": "Công thức chung của alkene (n ≥ 2)", "dap": "CₙH₂ₙ", "trang": 111},
+    {"ma": "b24.ethylene", "hoi": "Công thức phân tử của ethylene", "dap": "C₂H₄", "trang": 111},
+    {"ma": "b24.ctct", "hoi": "Công thức cấu tạo thu gọn của ethylene", "dap": "CH₂=CH₂", "trang": 111},
+    {"ma": "b24.chay", "hoi": "Đốt cháy ethylene: C₂H₄ + 3O₂ → (t°) ?", "dap": "2CO₂ + 2H₂O", "dap_khac": ["2H₂O + 2CO₂"], "trang": 112},
+    {"ma": "b24.br2", "hoi": "Ethylene làm mất màu nước bromine (viết gọn): C₂H₄ + Br₂ → ?", "dap": "C₂H₄Br₂", "trang": 112},
+    {"ma": "b24.cong", "hoi": "Phản ứng của ethylene với nước bromine thuộc loại phản ứng gì?", "dap": "cộng", "dap_khac": ["phản ứng cộng"], "trang": 112},
+    {"ma": "b24.trung-hop", "hoi": "Các phân tử ethylene kết hợp liên tiếp với nhau tạo thành polyethylene có khối lượng phân tử lớn. Phản ứng này gọi là phản ứng gì?", "dap": "trùng hợp", "dap_khac": ["phản ứng trùng hợp"], "trang": 113}
+   ]
+  },
+  {
+   "bai": "Bài 25. Nguồn nhiên liệu",
+   "cac_the": [
+    {"ma": "b25.dau-mo", "hoi": "Thành phần chính của dầu mỏ là các …", "dap": "hydrocarbon", "trang": 115},
+    {"ma": "b25.khi-mo-dau", "hoi": "Khí mỏ dầu (khí đồng hành) chứa chủ yếu là khí methane, khoảng bao nhiêu phần trăm?", "dap": "75%", "dap_khac": ["75"], "trang": 115},
+    {"ma": "b25.khi-thien-nhien", "hoi": "Thành phần chủ yếu của khí thiên nhiên là methane, khoảng bao nhiêu phần trăm?", "dap": "95%", "dap_khac": ["95"], "trang": 115},
+    {"ma": "b25.chung-cat", "hoi": "Tại nhà máy lọc dầu, dầu thô được xử lí chủ yếu bằng phương pháp …", "dap": "chưng cất", "trang": 115},
+    {"ma": "b25.nhien-lieu", "hoi": "Nhiên liệu là những chất cháy được, khi cháy toả nhiệt và …", "dap": "phát sáng", "trang": 116}
+   ]
+  },
+  {
+   "bai": "Bài 26. Ethylic alcohol",
+   "cac_the": [
+    {"ma": "b26.ctpt", "hoi": "Công thức phân tử của ethylic alcohol (ethanol)", "dap": "C₂H₆O", "trang": 119},
+    {"ma": "b26.ctct", "hoi": "Công thức cấu tạo thu gọn của ethylic alcohol", "dap": "CH₃CH₂OH", "dap_khac": ["CH₃–CH₂–OH", "C₂H₅OH"], "trang": 119},
+    {"ma": "b26.oh", "hoi": "Nhóm nguyên tử gây nên tính chất đặc trưng của ethylic alcohol", "dap": "OH", "dap_khac": ["–OH"], "trang": 119},
+    {"ma": "b26.do-con", "hoi": "Độ cồn là số mililít ethylic alcohol nguyên chất có trong bao nhiêu mL dung dịch (ở 20 °C)?", "dap": "100", "dap_khac": ["100 mL"], "trang": 119},
+    {"ma": "b26.vd-do-con", "hoi": "Trong 200 mL rượu 40° có bao nhiêu mL ethylic alcohol nguyên chất?", "dap": "80", "dap_khac": ["80 mL"], "trang": 119},
+    {"ma": "b26.ethylene", "hoi": "Điều chế ethylic alcohol từ ethylene: CH₂=CH₂ + H₂O → (t°, H⁺) ?", "dap": "C₂H₅OH", "dap_khac": ["CH₃CH₂OH", "CH₃–CH₂–OH"], "trang": 121},
+    {"ma": "b26.na", "hoi": "Ethylic alcohol tác dụng với natri: 2C₂H₅OH + 2Na → ?", "dap": "2C₂H₅ONa + H₂", "dap_khac": ["H₂ + 2C₂H₅ONa"], "trang": 122},
+    {"ma": "b26.chay", "hoi": "Đốt cháy ethylic alcohol: C₂H₅OH + 3O₂ → (t°) ?", "dap": "2CO₂ + 3H₂O", "dap_khac": ["3H₂O + 2CO₂"], "trang": 122}
+   ]
+  },
+  {
+   "bai": "Bài 27. Acetic acid",
+   "cac_the": [
+    {"ma": "b27.ctpt", "hoi": "Công thức phân tử của acetic acid", "dap": "C₂H₄O₂", "trang": 123},
+    {"ma": "b27.ctct", "hoi": "Công thức cấu tạo thu gọn của acetic acid", "dap": "CH₃COOH", "dap_khac": ["CH₃–COOH"], "trang": 123},
+    {"ma": "b27.cooh", "hoi": "Nhóm nguyên tử gây nên tính chất đặc trưng của acetic acid", "dap": "COOH", "dap_khac": ["–COOH"], "trang": 123},
+    {"ma": "b27.mg", "hoi": "Acetic acid tác dụng với magnesium: 2CH₃COOH + Mg → ?", "dap": "(CH₃COO)₂Mg + H₂", "dap_khac": ["H₂ + (CH₃COO)₂Mg"], "trang": 125},
+    {"ma": "b27.caco3", "hoi": "Acetic acid tác dụng với đá vôi: 2CH₃COOH + CaCO₃ → ?", "dap": "(CH₃COO)₂Ca + CO₂ + H₂O", "dap_khac": ["(CH₃COO)₂Ca + H₂O + CO₂", "CO₂ + (CH₃COO)₂Ca + H₂O", "CO₂ + H₂O + (CH₃COO)₂Ca", "H₂O + (CH₃COO)₂Ca + CO₂", "H₂O + CO₂ + (CH₃COO)₂Ca"], "trang": 125},
+    {"ma": "b27.ester", "hoi": "Acetic acid tác dụng với ethylic alcohol: CH₃COOH + C₂H₅OH ⇄ (H₂SO₄ đặc, t°) ?", "dap": "CH₃COOC₂H₅ + H₂O", "dap_khac": ["H₂O + CH₃COOC₂H₅"], "trang": 125},
+    {"ma": "b27.ten-pu", "hoi": "Phản ứng giữa acetic acid và ethylic alcohol tạo ra ester (ethyl acetate) gọi là phản ứng gì?", "dap": "ester hoá", "dap_khac": ["phản ứng ester hoá", "ester hóa", "phản ứng ester hóa"], "trang": 125},
+    {"ma": "b27.len-men", "hoi": "Điều chế giấm bằng phương pháp lên men giấm: C₂H₅OH + O₂ → (men giấm) ?", "dap": "CH₃COOH + H₂O", "dap_khac": ["H₂O + CH₃COOH"], "trang": 126}
+   ]
+  },
+  {
+   "bai": "Bài 28. Lipid",
+   "cac_the": [
+    {"ma": "b28.lipid", "hoi": "Lipid là những hợp chất hữu cơ có trong tế bào sống, … trong nước, nhưng tan được trong một số dung môi hữu cơ như xăng, dầu hoả", "dap": "không tan", "trang": 128},
+    {"ma": "b28.glycerol", "hoi": "Công thức viết gọn của glycerol", "dap": "C₃H₅(OH)₃", "trang": 129},
+    {"ma": "b28.chat-beo", "hoi": "Công thức cấu tạo thu gọn chung của chất béo (R là gốc của acid béo)", "dap": "(RCOO)₃C₃H₅", "trang": 129},
+    {"ma": "b28.xa-phong", "hoi": "Đun chất béo với dung dịch NaOH: (RCOO)₃C₃H₅ + 3NaOH → (t°) ?", "dap": "3RCOONa + C₃H₅(OH)₃", "dap_khac": ["C₃H₅(OH)₃ + 3RCOONa"], "trang": 129},
+    {"ma": "b28.ten-pu", "hoi": "Phản ứng thuỷ phân chất béo trong môi trường kiềm, tạo muối của acid béo và glycerol, gọi là phản ứng gì?", "dap": "xà phòng hoá", "dap_khac": ["phản ứng xà phòng hoá", "xà phòng hóa", "phản ứng xà phòng hóa"], "trang": 129}
+   ]
+  },
+  {
+   "bai": "Bài 29. Carbohydrate. Glucose và saccharose",
+   "cac_the": [
+    {"ma": "b29.cong-thuc-chung", "hoi": "Carbohydrate thường có công thức chung là", "dap": "Cₙ(H₂O)ₘ", "trang": 132},
+    {"ma": "b29.glucose", "hoi": "Công thức phân tử của glucose", "dap": "C₆H₁₂O₆", "trang": 132},
+    {"ma": "b29.saccharose", "hoi": "Công thức phân tử của saccharose", "dap": "C₁₂H₂₂O₁₁", "trang": 132},
+    {"ma": "b29.trang-bac", "hoi": "Phản ứng tráng bạc của glucose (dạng đơn giản): C₆H₁₂O₆ + Ag₂O → (NH₃, t°) ?", "dap": "C₆H₁₂O₇ + 2Ag", "dap_khac": ["2Ag + C₆H₁₂O₇"], "trang": 133},
+    {"ma": "b29.len-men", "hoi": "Lên men rượu glucose: C₆H₁₂O₆ → (enzyme) ?", "dap": "2C₂H₅OH + 2CO₂", "dap_khac": ["2CO₂ + 2C₂H₅OH"], "trang": 133},
+    {"ma": "b29.fructose", "hoi": "Thuỷ phân saccharose (xúc tác acid hoặc enzyme) sinh ra glucose và …", "dap": "fructose", "trang": 133}
+   ]
+  },
+  {
+   "bai": "Bài 30. Tinh bột và cellulose",
+   "cac_the": [
+    {"ma": "b30.ctpt", "hoi": "Công thức phân tử chung của tinh bột và cellulose", "dap": "(C₆H₁₀O₅)ₙ", "trang": 135},
+    {"ma": "b30.ho", "hoi": "Tinh bột tan một phần trong nước nóng tạo hệ keo, gọi là …", "dap": "hồ tinh bột", "trang": 135},
+    {"ma": "b30.vai-tro", "hoi": "Vai trò chính của cellulose trong cây xanh là tạo nên … của thực vật", "dap": "bộ khung", "trang": 135},
+    {"ma": "b30.iodine", "hoi": "Tinh bột phản ứng với iodine tạo hợp chất có màu gì?", "dap": "xanh tím", "dap_khac": ["màu xanh tím"], "trang": 136},
+    {"ma": "b30.thuy-phan", "hoi": "Thuỷ phân tinh bột: (C₆H₁₀O₅)ₙ + nH₂O → (enzyme hoặc acid) ?", "dap": "nC₆H₁₂O₆", "trang": 136}
+   ]
+  },
+  {
+   "bai": "Bài 31. Protein",
+   "cac_the": [
+    {"ma": "b31.lien-ket", "hoi": "Protein gồm nhiều đơn vị amino acid liên kết với nhau bởi liên kết …", "dap": "peptide", "trang": 139},
+    {"ma": "b31.amino", "hoi": "Thuỷ phân hoàn toàn protein (xúc tác acid, base hoặc enzyme) tạo ra các …", "dap": "amino acid", "trang": 139},
+    {"ma": "b31.dong-tu", "hoi": "Dưới tác dụng của acid, base hoặc nhiệt độ, protein có thể bị …", "dap": "đông tụ", "trang": 139},
+    {"ma": "b31.khet", "hoi": "Khi đốt cháy, protein bị phân huỷ tạo ra mùi gì?", "dap": "khét", "dap_khac": ["mùi khét"], "trang": 140}
+   ]
+  },
+  {
+   "bai": "Bài 32. Polymer",
+   "cac_the": [
+    {"ma": "b32.mat-xich", "hoi": "Polymer là những chất có khối lượng phân tử rất lớn do nhiều đơn vị nhỏ, gọi là …, liên kết với nhau tạo nên", "dap": "mắt xích", "trang": 141},
+    {"ma": "b32.monomer", "hoi": "Các phân tử nhỏ kết hợp với nhau tạo nên polymer được gọi là gì?", "dap": "monomer", "trang": 141},
+    {"ma": "b32.pe", "hoi": "Nhựa PE được tổng hợp từ monomer nào?", "dap": "ethylene", "dap_khac": ["CH₂=CH₂"], "trang": 141},
+    {"ma": "b32.pp", "hoi": "Kí hiệu viết tắt của polypropylene", "dap": "PP", "trang": 141},
+    {"ma": "b32.tong-hop", "hoi": "Dựa vào nguồn gốc, polymer được chia thành hai loại: polymer thiên nhiên và polymer …", "dap": "tổng hợp", "trang": 142},
+    {"ma": "b32.cao-su", "hoi": "Cao su là vật liệu polymer có tính gì?", "dap": "đàn hồi", "dap_khac": ["tính đàn hồi"], "trang": 143},
+    {"ma": "b32.to", "hoi": "Tơ là những vật liệu polymer có cấu tạo mạch không phân nhánh và có thể kéo dài thành …", "dap": "sợi", "trang": 143},
+    {"ma": "b32.composite", "hoi": "Vật liệu composite được tổ hợp từ hai hay nhiều vật liệu khác nhau, gồm vật liệu cốt và vật liệu …", "dap": "nền", "trang": 144}
+   ]
+  },
+  {
+   "bai": "Bài 33. Sơ lược về hoá học vỏ Trái Đất và khai thác tài nguyên từ vỏ Trái Đất",
+   "cac_the": [
+    {"ma": "b33.oxygen", "hoi": "Nguyên tố hoá học có hàm lượng nhiều nhất trong vỏ Trái Đất", "dap": "oxygen", "dap_khac": ["O", "oxi"], "trang": 146},
+    {"ma": "b33.silicon", "hoi": "Nguyên tố hoá học có hàm lượng nhiều thứ hai trong vỏ Trái Đất (khoảng 28% khối lượng)", "dap": "silicon", "dap_khac": ["Si", "silic"], "trang": 146},
+    {"ma": "b33.nhom", "hoi": "Kim loại có hàm lượng nhiều nhất trong vỏ Trái Đất", "dap": "nhôm", "dap_khac": ["Al", "aluminium"], "trang": 146},
+    {"ma": "b33.dang-chat", "hoi": "Thành phần chủ yếu của các khoáng chất trong vỏ Trái Đất là các oxide và …", "dap": "muối", "trang": 147},
+    {"ma": "b33.sio2", "hoi": "Công thức hoá học của silicon dioxide, thành phần chính của cát trắng và thạch anh", "dap": "SiO₂", "trang": 147}
+   ]
+  },
+  {
+   "bai": "Bài 34. Khai thác đá vôi. Công nghiệp silicate",
+   "cac_the": [
+    {"ma": "b34.da-voi", "hoi": "Công thức hoá học của chất là thành phần chính của đá vôi", "dap": "CaCO₃", "trang": 150},
+    {"ma": "b34.nhiet-phan", "hoi": "Nung đá vôi ở nhiệt độ cao: CaCO₃ → (t°) ?", "dap": "CaO + CO₂", "dap_khac": ["CO₂ + CaO"], "trang": 150},
+    {"ma": "b34.voi-song", "hoi": "Vôi sống tác dụng với nước: CaO + H₂O → ?", "dap": "Ca(OH)₂", "trang": 150},
+    {"ma": "b34.ban-dan", "hoi": "Silicon tinh khiết là vật liệu …, được dùng chế tạo vi mạch điện tử, pin Mặt Trời", "dap": "bán dẫn", "trang": 151},
+    {"ma": "b34.silicate", "hoi": "Công nghiệp silicate gồm các ngành sản xuất đồ gốm, thuỷ tinh và …", "dap": "xi măng", "trang": 151},
+    {"ma": "b34.soda", "hoi": "Nguyên liệu sản xuất thuỷ tinh thông thường gồm cát thạch anh, đá vôi và soda. Công thức hoá học của soda", "dap": "Na₂CO₃", "trang": 151},
+    {"ma": "b34.thuy-tinh", "hoi": "Sản xuất thuỷ tinh: Na₂CO₃ + SiO₂ → (t°) ?", "dap": "Na₂SiO₃ + CO₂", "dap_khac": ["CO₂ + Na₂SiO₃"], "trang": 152}
+   ]
+  },
+  {
+   "bai": "Bài 35. Khai thác nhiên liệu hoá thạch. Nguồn carbon. Chu trình carbon và sự ấm lên toàn cầu",
+   "cac_the": [
+    {"ma": "b35.than-mo", "hoi": "Nhiên liệu hoá thạch ở thể rắn (than đá, than nâu, than bùn,...) gọi chung là …", "dap": "than mỏ", "trang": 153},
+    {"ma": "b35.chay-ch4", "hoi": "Đốt cháy methane: CH₄ + 2O₂ → (t°) ?", "dap": "CO₂ + 2H₂O", "dap_khac": ["2H₂O + CO₂"], "trang": 155},
+    {"ma": "b35.kim-cuong", "hoi": "Trong tự nhiên, carbon tồn tại ở dạng đơn chất là than chì và …", "dap": "kim cương", "trang": 156},
+    {"ma": "b35.methane", "hoi": "Khí carbon dioxide và khí … là các nguyên nhân chính gây hiệu ứng nhà kính", "dap": "methane", "dap_khac": ["CH₄"], "trang": 157},
+    {"ma": "b35.quang-hop", "hoi": "Trong chu trình carbon, khí CO₂ được cây xanh hấp thụ qua quá trình … để tạo ra các hợp chất hữu cơ", "dap": "quang hợp", "trang": 157}
+   ]
+  }
+ ]
+}

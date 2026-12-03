@@ -1,0 +1,351 @@
+{
+ "bo": "toan9ct",
+ "mon": "Toán",
+ "ten": "Công thức Toán 9",
+ "ban": 1,
+ "cac_bai": [
+  {
+   "bai": "Bài 1. Khái niệm phương trình và hệ hai phương trình bậc nhất hai ẩn",
+   "cac_the": [
+    {"ma": "b1.dieu-kien", "hoi": "Phương trình bậc nhất hai ẩn x và y là hệ thức dạng ax + by = c, trong đó a, b, c là các số đã biết, a ≠ 0 hoặc …", "dap": "b ≠ 0", "trang": 6},
+    {"ma": "b1.nghiem-vd", "hoi": "Cặp số (3; y₀) là một nghiệm của phương trình x + 2y = 5. Tìm y₀", "dap": "1", "trang": 7},
+    {"ma": "b1.vo-so", "hoi": "Mỗi phương trình bậc nhất hai ẩn có bao nhiêu nghiệm?", "dap": "vô số nghiệm", "dap_khac": ["vô số"], "trang": 7},
+    {"ma": "b1.duong-thang", "hoi": "Trong mặt phẳng toạ độ, tập hợp các điểm có toạ độ (x; y) thoả mãn phương trình ax + by = c là một …", "dap": "đường thẳng", "trang": 8},
+    {"ma": "b1.nghiem-he", "hoi": "Cặp số (x₀; y₀) là một nghiệm của hệ hai phương trình bậc nhất hai ẩn nếu nó đồng thời là nghiệm của … phương trình của hệ", "dap": "cả hai", "trang": 8}
+   ]
+  },
+  {
+   "bai": "Bài 2. Giải hệ hai phương trình bậc nhất hai ẩn",
+   "cac_the": [
+    {"ma": "b2.the", "hoi": "Giải hệ bằng phương pháp thế, bước 1: từ một phương trình của hệ, biểu diễn một ẩn theo … rồi thế vào phương trình còn lại", "dap": "ẩn kia", "trang": 11},
+    {"ma": "b2.vd", "hoi": "Giải hệ phương trình {x + y = 3; 2x − 3y = 1}. Nghiệm (x; y) của hệ là gì?", "dap": "(2; 1)", "dap_khac": ["x = 2; y = 1"], "trang": 11},
+    {"ma": "b2.cong", "hoi": "Phương pháp cộng đại số dùng cho hệ có hệ số của cùng một ẩn trong hai phương trình bằng nhau hoặc …", "dap": "đối nhau", "trang": 13},
+    {"ma": "b2.cong-buoc", "hoi": "Giải hệ bằng phương pháp cộng đại số, bước 1: … từng vế của hai phương trình trong hệ để được phương trình chỉ còn chứa một ẩn", "dap": "cộng hay trừ", "dap_khac": ["cộng hoặc trừ"], "trang": 13},
+    {"ma": "b2.mtct-vo-so", "hoi": "Giải hệ bằng máy tính cầm tay, máy báo “Infinite Sol”. Hệ phương trình có bao nhiêu nghiệm?", "dap": "vô số nghiệm", "dap_khac": ["vô số"], "trang": 15},
+    {"ma": "b2.mtct-vo-nghiem", "hoi": "Giải hệ bằng máy tính cầm tay, máy báo “No-Solution”. Hệ phương trình đó …", "dap": "vô nghiệm", "trang": 15}
+   ]
+  },
+  {
+   "bai": "Bài 3. Giải bài toán bằng cách lập hệ phương trình",
+   "cac_the": [
+    {"ma": "b3.buoc-1", "hoi": "Giải bài toán bằng cách lập hệ phương trình, bước 1: chọn ẩn số và đặt … thích hợp cho các ẩn số", "dap": "điều kiện", "trang": 21},
+    {"ma": "b3.hai-an", "hoi": "Khi giải bài toán bằng cách lập hệ phương trình, ta thường chọn mấy ẩn số?", "dap": "2", "trang": 21},
+    {"ma": "b3.quan-he", "hoi": "Bước 1 (lập hệ phương trình): sau khi biểu diễn các đại lượng chưa biết theo ẩn, ta lập hệ phương trình biểu thị … giữa các đại lượng", "dap": "mối quan hệ", "trang": 21},
+    {"ma": "b3.buoc-2", "hoi": "Giải bài toán bằng cách lập hệ phương trình: bước 2 là gì?", "dap": "giải hệ phương trình", "trang": 21},
+    {"ma": "b3.buoc-3", "hoi": "Giải bài toán bằng cách lập hệ phương trình: bước 3 là gì?", "dap": "trả lời", "trang": 21}
+   ]
+  },
+  {
+   "bai": "Bài 4. Phương trình quy về phương trình bậc nhất một ẩn",
+   "cac_the": [
+    {"ma": "b4.tich", "hoi": "Để giải phương trình tích (ax + b)(cx + d) = 0, ta giải hai phương trình ax + b = 0 và …", "dap": "cx + d = 0", "dap_khac": ["d + cx = 0"], "trang": 27},
+    {"ma": "b4.tich-vd", "hoi": "Giải phương trình (2x + 1)(3x − 1) = 0. (Gõ các nghiệm từ nhỏ đến lớn, cách nhau bằng dấu ;)", "dap": "−1/2; 1/3", "dap_khac": ["x = −1/2; x = 1/3", "−0,5; 1/3", "x = −0,5; x = 1/3"], "trang": 27},
+    {"ma": "b4.dkxd", "hoi": "Với phương trình chứa ẩn ở mẫu, điều kiện của ẩn để tất cả các mẫu thức đều khác 0 gọi là …", "dap": "điều kiện xác định", "dap_khac": ["ĐKXĐ"], "trang": 28},
+    {"ma": "b4.dkxd-vd", "hoi": "Điều kiện xác định của phương trình 1/(x + 1) = 1 + 1/(x − 2) là x ≠ −1 và …", "dap": "x ≠ 2", "trang": 28},
+    {"ma": "b4.khu-mau", "hoi": "Giải phương trình chứa ẩn ở mẫu, bước 2: quy đồng mẫu hai vế của phương trình rồi …", "dap": "khử mẫu", "trang": 29}
+   ]
+  },
+  {
+   "bai": "Bài 5. Bất đẳng thức và tính chất",
+   "cac_the": [
+    {"ma": "b5.ki-hieu", "hoi": "Số a lớn hơn hoặc bằng số b, tức là a > b hoặc a = b. Viết điều đó bằng kí hiệu", "dap": "a ≥ b", "dap_khac": ["b ≤ a"], "trang": 32},
+    {"ma": "b5.bdt", "hoi": "Hệ thức dạng a > b (hay a < b, a ≥ b, a ≤ b) gọi là gì?", "dap": "bất đẳng thức", "trang": 32},
+    {"ma": "b5.bac-cau", "hoi": "Tính chất bắc cầu: nếu a < b và b < c thì …", "dap": "a < c", "dap_khac": ["c > a"], "trang": 33},
+    {"ma": "b5.cong", "hoi": "Khi cộng cùng một số vào hai vế của một bất đẳng thức, ta được bất đẳng thức mới … với bất đẳng thức đã cho", "dap": "cùng chiều", "trang": 33},
+    {"ma": "b5.nhan-am", "hoi": "Khi nhân cả hai vế của một bất đẳng thức với cùng một số âm, ta được bất đẳng thức mới … với bất đẳng thức đã cho", "dap": "ngược chiều", "trang": 34},
+    {"ma": "b5.nhan-vd", "hoi": "Cho a < b và c < 0. So sánh ac với bc", "dap": "ac > bc", "dap_khac": ["bc < ac"], "trang": 34}
+   ]
+  },
+  {
+   "bai": "Bài 6. Bất phương trình bậc nhất một ẩn",
+   "cac_the": [
+    {"ma": "b6.dang", "hoi": "Bất phương trình dạng ax + b < 0 (hoặc ax + b > 0, ax + b ≤ 0, ax + b ≥ 0), trong đó a, b là hai số đã cho và a ≠ 0, gọi là gì?", "dap": "bất phương trình bậc nhất một ẩn", "dap_khac": ["bậc nhất một ẩn"], "trang": 38},
+    {"ma": "b6.giai", "hoi": "Giải một bất phương trình là tìm … các nghiệm của bất phương trình đó", "dap": "tất cả", "trang": 39},
+    {"ma": "b6.a-duong", "hoi": "Giải bất phương trình ax + b < 0 với a > 0, ta được …", "dap": "x < −b/a", "dap_khac": ["−b/a > x"], "trang": 39},
+    {"ma": "b6.a-am", "hoi": "Giải bất phương trình ax + b < 0 với a < 0, ta được …", "dap": "x > −b/a", "dap_khac": ["−b/a < x"], "trang": 39},
+    {"ma": "b6.vd", "hoi": "Giải bất phương trình −2x − 4 > 0", "dap": "x < −2", "dap_khac": ["−2 > x"], "trang": 40}
+   ]
+  },
+  {
+   "bai": "Bài 7. Căn bậc hai và căn thức bậc hai",
+   "cac_the": [
+    {"ma": "b7.dinh-nghia", "hoi": "Căn bậc hai của số thực không âm a là số thực x sao cho …", "dap": "x² = a", "dap_khac": ["a = x²"], "trang": 45},
+    {"ma": "b7.hai-can", "hoi": "Số dương a có đúng hai căn bậc hai đối nhau là √a và …", "dap": "−√a", "trang": 45},
+    {"ma": "b7.tinh-chat", "hoi": "Với mọi số thực a: √(a²) = ?", "dap": "|a|", "trang": 46},
+    {"ma": "b7.tinh-chat-vd", "hoi": "Tính √((−5)²)", "dap": "5", "trang": 46},
+    {"ma": "b7.lay-can", "hoi": "Căn thức bậc hai là biểu thức dạng √A, trong đó A là một biểu thức đại số. A gọi là …", "dap": "biểu thức lấy căn", "dap_khac": ["biểu thức dưới dấu căn"], "trang": 46},
+    {"ma": "b7.dkxd-vd", "hoi": "Điều kiện xác định của căn thức √(2x + 1) là gì?", "dap": "x ≥ −1/2", "dap_khac": ["−1/2 ≤ x", "x ≥ −0,5", "−0,5 ≤ x"], "trang": 47}
+   ]
+  },
+  {
+   "bai": "Bài 8. Khai căn bậc hai với phép nhân và phép chia",
+   "cac_the": [
+    {"ma": "b8.khai-can", "hoi": "Phép tìm căn bậc hai số học của một số hay biểu thức còn gọi là phép gì?", "dap": "khai căn bậc hai", "dap_khac": ["phép khai căn bậc hai"], "trang": 49},
+    {"ma": "b8.nhan", "hoi": "Với A, B là các biểu thức không âm: √A · √B = ? (Phần dưới dấu căn gồm nhiều chữ thì gõ trong ngoặc.)", "dap": "√(AB)", "dap_khac": ["√(A·B)", "√(BA)", "√(B·A)"], "trang": 49},
+    {"ma": "b8.nhan-vd", "hoi": "Tính √27 · √3", "dap": "9", "trang": 49},
+    {"ma": "b8.chia", "hoi": "Với A ≥ 0, B > 0: √A : √B = ? (Phần dưới dấu căn gồm nhiều chữ thì gõ trong ngoặc.)", "dap": "√(A/B)", "trang": 50},
+    {"ma": "b8.chia-vd", "hoi": "Tính √8 : √2", "dap": "2", "trang": 50}
+   ]
+  },
+  {
+   "bai": "Bài 9. Biến đổi đơn giản và rút gọn biểu thức chứa căn thức bậc hai",
+   "cac_the": [
+    {"ma": "b9.dua-ra", "hoi": "Đưa thừa số ra ngoài dấu căn: nếu a là một số và b là một số không âm thì √(a²b) = ?", "dap": "|a|√b", "dap_khac": ["|a|·√b", "√b·|a|", "√b|a|"], "trang": 54},
+    {"ma": "b9.dua-ra-vd", "hoi": "Đưa thừa số ra ngoài dấu căn: √12 = ?", "dap": "2√3", "trang": 55},
+    {"ma": "b9.dua-vao", "hoi": "Đưa thừa số vào trong dấu căn: nếu a là số âm và b là số không âm thì a√b = ? (Phần dưới dấu căn gồm nhiều chữ thì gõ trong ngoặc.)", "dap": "−√(a²b)", "dap_khac": ["−√(a²·b)", "−√(ba²)", "−√(b·a²)"], "trang": 55},
+    {"ma": "b9.dua-vao-vd", "hoi": "Đưa thừa số vào trong dấu căn: 3√5 = ?", "dap": "√45", "trang": 56},
+    {"ma": "b9.truc", "hoi": "Trục căn thức ở mẫu: với các biểu thức A, B và B > 0, A/√B = ?", "dap": "A√B/B", "dap_khac": ["(A√B)/B", "A·√B/B", "(A·√B)/B"], "trang": 57},
+    {"ma": "b9.truc-vd", "hoi": "Trục căn thức ở mẫu: 1/(√3 + √2) = ?", "dap": "√3 − √2", "dap_khac": ["−√2 + √3"], "trang": 57}
+   ]
+  },
+  {
+   "bai": "Bài 10. Căn bậc ba và căn thức bậc ba",
+   "cac_the": [
+    {"ma": "b10.dinh-nghia", "hoi": "Căn bậc ba của số thực a là số thực x thoả mãn …", "dap": "x³ = a", "dap_khac": ["a = x³"], "trang": 60},
+    {"ma": "b10.duy-nhat", "hoi": "Mỗi số a có bao nhiêu căn bậc ba?", "dap": "1", "trang": 60},
+    {"ma": "b10.chi-so", "hoi": "Trong kí hiệu ∛a, số 3 gọi là gì của căn?", "dap": "chỉ số", "trang": 60},
+    {"ma": "b10.vd-am", "hoi": "Tính ∛(−27)", "dap": "−3", "trang": 60},
+    {"ma": "b10.vd-thap-phan", "hoi": "Tính ∛0,008", "dap": "0,2", "trang": 61}
+   ]
+  },
+  {
+   "bai": "Bài 11. Tỉ số lượng giác của góc nhọn",
+   "cac_the": [
+    {"ma": "b11.sin", "hoi": "Tỉ số lượng giác của góc nhọn α: sin α = cạnh đối / …", "dap": "cạnh huyền", "trang": 68},
+    {"ma": "b11.tan", "hoi": "Tỉ số lượng giác của góc nhọn α: tan α = … / cạnh kề", "dap": "cạnh đối", "trang": 68},
+    {"ma": "b11.cot", "hoi": "Với góc nhọn α: cot α = 1 / …", "dap": "tan α", "trang": 68},
+    {"ma": "b11.sin30", "hoi": "sin 30° = ?", "dap": "1/2", "dap_khac": ["0,5"], "trang": 69},
+    {"ma": "b11.cos30", "hoi": "cos 30° = ?", "dap": "√3/2", "trang": 69},
+    {"ma": "b11.sin45", "hoi": "sin 45° = ?", "dap": "√2/2", "dap_khac": ["1/√2"], "trang": 69},
+    {"ma": "b11.tan60", "hoi": "tan 60° = ?", "dap": "√3", "trang": 69},
+    {"ma": "b11.phu", "hoi": "Nếu hai góc phụ nhau thì sin góc này bằng … góc kia", "dap": "côsin", "dap_khac": ["cos"], "trang": 70}
+   ]
+  },
+  {
+   "bai": "Bài 12. Một số hệ thức giữa cạnh, góc trong tam giác vuông và ứng dụng",
+   "cac_the": [
+    {"ma": "b12.dl1", "hoi": "Trong tam giác vuông, mỗi cạnh góc vuông bằng cạnh huyền nhân với sin góc … hoặc nhân với côsin góc kề", "dap": "đối", "trang": 74},
+    {"ma": "b12.dl1-ct", "hoi": "Tam giác ABC vuông tại A có BC = a, CA = b, AB = c. Theo Định lí 1: b = a · sin B = a · …", "dap": "cos C", "trang": 74},
+    {"ma": "b12.vd", "hoi": "Tam giác ABH vuông tại H có cạnh huyền AB = 10 km và góc A = 30°. Tính cạnh BH (km)", "dap": "5", "trang": 75},
+    {"ma": "b12.dl2", "hoi": "Trong tam giác vuông, mỗi cạnh góc vuông bằng cạnh góc vuông kia nhân với tang góc đối hoặc nhân với … góc kề", "dap": "côtang", "dap_khac": ["cot"], "trang": 76},
+    {"ma": "b12.dl2-ct", "hoi": "Tam giác ABC vuông tại A có CA = b, AB = c. Theo Định lí 2: b = c · tan B = c · …", "dap": "cot C", "trang": 76},
+    {"ma": "b12.giai", "hoi": "Biết hai cạnh (hoặc một góc nhọn và một cạnh) của tam giác vuông, tìm tất cả các cạnh và góc còn lại. Bài toán này gọi là gì?", "dap": "giải tam giác vuông", "trang": 77}
+   ]
+  },
+  {
+   "bai": "Bài 13. Mở đầu về đường tròn",
+   "cac_the": [
+    {"ma": "b13.ki-hieu", "hoi": "Đường tròn tâm O bán kính R (R > 0) được kí hiệu thế nào?", "dap": "(O; R)", "trang": 83},
+    {"ma": "b13.trong", "hoi": "Điểm M nằm trong đường tròn (O; R) khi nào?", "dap": "OM < R", "dap_khac": ["R > OM"], "trang": 84},
+    {"ma": "b13.ngoai", "hoi": "Điểm M nằm ngoài đường tròn (O; R) khi nào?", "dap": "OM > R", "dap_khac": ["R < OM"], "trang": 84},
+    {"ma": "b13.dx-tam", "hoi": "Hai điểm M và M' gọi là đối xứng với nhau qua tâm I nếu I là … của đoạn thẳng MM'", "dap": "trung điểm", "trang": 85},
+    {"ma": "b13.dx-truc", "hoi": "Hai điểm M và M' gọi là đối xứng với nhau qua đường thẳng d nếu d là … của đoạn thẳng MM'", "dap": "đường trung trực", "dap_khac": ["trung trực"], "trang": 85},
+    {"ma": "b13.truc", "hoi": "Đường tròn có bao nhiêu trục đối xứng?", "dap": "vô số", "dap_khac": ["vô số trục đối xứng"], "trang": 85}
+   ]
+  },
+  {
+   "bai": "Bài 14. Cung và dây của một đường tròn",
+   "cac_the": [
+    {"ma": "b14.day", "hoi": "Đoạn thẳng nối hai điểm tuỳ ý của một đường tròn gọi là gì?", "dap": "dây", "dap_khac": ["dây cung"], "trang": 87},
+    {"ma": "b14.duong-kinh", "hoi": "Đường kính của đường tròn bán kính R có độ dài bằng bao nhiêu?", "dap": "2R", "trang": 87},
+    {"ma": "b14.lon-nhat", "hoi": "Trong một đường tròn, dây cung lớn nhất là …", "dap": "đường kính", "trang": 87},
+    {"ma": "b14.goc-o-tam", "hoi": "Góc có đỉnh trùng với tâm của đường tròn gọi là gì?", "dap": "góc ở tâm", "trang": 88},
+    {"ma": "b14.nua", "hoi": "Số đo của nửa đường tròn bằng bao nhiêu độ?", "dap": "180°", "dap_khac": ["180"], "trang": 89},
+    {"ma": "b14.cung-lon", "hoi": "Góc ở tâm AOB = 90°. sđ cung lớn AB = ?", "dap": "270°", "dap_khac": ["270"], "trang": 90}
+   ]
+  },
+  {
+   "bai": "Bài 15. Độ dài của cung tròn. Diện tích hình quạt tròn và hình vành khuyên",
+   "cac_the": [
+    {"ma": "b15.cung-ct", "hoi": "Độ dài l của cung n° trên đường tròn (O; R): l = n/… · πR", "dap": "180", "trang": 91},
+    {"ma": "b15.cung-vd", "hoi": "Độ dài cung 40° của đường tròn bán kính 9 cm bằng bao nhiêu cm? (Giữ kết quả theo π, ví dụ 3π.)", "dap": "2π", "trang": 92},
+    {"ma": "b15.quat", "hoi": "Phần hình tròn giới hạn bởi một cung tròn và hai bán kính đi qua hai đầu mút của cung đó gọi là gì?", "dap": "hình quạt tròn", "dap_khac": ["quạt tròn"], "trang": 92},
+    {"ma": "b15.vanh", "hoi": "Phần nằm giữa hai đường tròn có cùng tâm và bán kính khác nhau gọi là gì?", "dap": "hình vành khuyên", "dap_khac": ["vành khuyên", "hình vành khăn", "vành khăn"], "trang": 92},
+    {"ma": "b15.quat-ct", "hoi": "Diện tích hình quạt tròn bán kính R ứng với cung n°: S = n/… · πR²", "dap": "360", "trang": 93},
+    {"ma": "b15.vanh-ct", "hoi": "Diện tích hình vành khuyên tạo bởi hai đường tròn đồng tâm bán kính R và r (R > r): S = ?", "dap": "π(R² − r²)", "dap_khac": ["πR² − πr²", "(R² − r²)π"], "trang": 93}
+   ]
+  },
+  {
+   "bai": "Bài 16. Vị trí tương đối của đường thẳng và đường tròn",
+   "cac_the": [
+    {"ma": "b16.cat", "hoi": "Gọi d là khoảng cách từ tâm O đến đường thẳng a. Đường thẳng a và đường tròn (O; R) cắt nhau khi nào?", "dap": "d < R", "dap_khac": ["R > d"], "trang": 100},
+    {"ma": "b16.tiep-xuc", "hoi": "Gọi d là khoảng cách từ tâm O đến đường thẳng a. Đường thẳng a và đường tròn (O; R) tiếp xúc nhau khi nào?", "dap": "d = R", "dap_khac": ["R = d"], "trang": 100},
+    {"ma": "b16.tiep-diem", "hoi": "Đường thẳng và đường tròn có duy nhất một điểm chung. Điểm chung ấy gọi là gì?", "dap": "tiếp điểm", "trang": 100},
+    {"ma": "b16.dau-hieu", "hoi": "Nếu một đường thẳng đi qua một điểm nằm trên một đường tròn và … với bán kính đi qua điểm đó thì đường thẳng ấy là một tiếp tuyến của đường tròn", "dap": "vuông góc", "trang": 100},
+    {"ma": "b16.hai-tt", "hoi": "Hai tiếp tuyến tại A và B của đường tròn (O) cắt nhau tại M. So sánh MA với MB", "dap": "MA = MB", "dap_khac": ["MB = MA"], "trang": 102},
+    {"ma": "b16.phan-giac", "hoi": "Hai tiếp tuyến của đường tròn (O) cắt nhau tại M. MO là tia … của góc tạo bởi hai tiếp tuyến", "dap": "phân giác", "trang": 102}
+   ]
+  },
+  {
+   "bai": "Bài 17. Vị trí tương đối của hai đường tròn",
+   "cac_the": [
+    {"ma": "b17.cat", "hoi": "Hai đường tròn (O; R) và (O'; R') với R > R' cắt nhau khi nào?", "dap": "R − R' < OO' < R + R'", "dap_khac": ["R + R' > OO' > R − R'"], "trang": 104},
+    {"ma": "b17.tx-ngoai", "hoi": "Hai đường tròn (O; R) và (O'; R') tiếp xúc ngoài khi OO' = ?", "dap": "R + R'", "dap_khac": ["R' + R"], "trang": 105},
+    {"ma": "b17.tx-trong", "hoi": "Hai đường tròn (O; R) và (O'; R') với R > R' tiếp xúc trong khi OO' = ?", "dap": "R − R'", "trang": 105},
+    {"ma": "b17.thang-hang", "hoi": "Nếu hai đường tròn tiếp xúc nhau thì tiếp điểm … với hai tâm", "dap": "thẳng hàng", "trang": 105},
+    {"ma": "b17.vd", "hoi": "Hai đường tròn (O; 3 cm) và (O'; 2 cm) tiếp xúc ngoài. Tính OO' (cm)", "dap": "5", "trang": 105},
+    {"ma": "b17.ngoai-nhau", "hoi": "Hai đường tròn (O; R) và (O'; R') ở ngoài nhau khi nào?", "dap": "OO' > R + R'", "dap_khac": ["R + R' < OO'", "OO' > R' + R"], "trang": 106}
+   ]
+  },
+  {
+   "bai": "Bài 18. Hàm số y = ax² (a ≠ 0)",
+   "cac_the": [
+    {"ma": "b18.vd", "hoi": "Cho hàm số y = 2x². Tính y tại x = −3", "dap": "18", "trang": 6},
+    {"ma": "b18.parabol", "hoi": "Đồ thị của hàm số y = ax² (a ≠ 0) là một đường cong gọi là gì?", "dap": "parabol", "dap_khac": ["đường parabol"], "trang": 7},
+    {"ma": "b18.dinh", "hoi": "Đỉnh của đồ thị hàm số y = ax² (a ≠ 0) là điểm nào?", "dap": "gốc toạ độ", "dap_khac": ["gốc toạ độ O"], "trang": 7},
+    {"ma": "b18.truc", "hoi": "Đồ thị hàm số y = ax² (a ≠ 0) có trục đối xứng là trục nào?", "dap": "Oy", "dap_khac": ["trục Oy", "trục tung"], "trang": 7},
+    {"ma": "b18.tren", "hoi": "Đồ thị hàm số y = ax² nằm phía trên trục hoành khi nào?", "dap": "a > 0", "dap_khac": ["0 < a"], "trang": 7},
+    {"ma": "b18.doi-xung", "hoi": "Trên đồ thị hàm số y = ax² (a ≠ 0), điểm (x; y) đối xứng với điểm nào qua trục tung Oy?", "dap": "(−x; y)", "trang": 7}
+   ]
+  },
+  {
+   "bai": "Bài 19. Phương trình bậc hai một ẩn",
+   "cac_the": [
+    {"ma": "b19.dang", "hoi": "Phương trình bậc hai một ẩn có dạng ax² + bx + c = 0, trong đó x là ẩn, a, b, c là những số cho trước gọi là hệ số và …", "dap": "a ≠ 0", "trang": 10},
+    {"ma": "b19.delta", "hoi": "Biệt thức của phương trình ax² + bx + c = 0 (a ≠ 0): Δ = ?", "dap": "b² − 4ac", "dap_khac": ["−4ac + b²"], "trang": 13},
+    {"ma": "b19.hai-nghiem", "hoi": "Phương trình ax² + bx + c = 0 có Δ > 0 thì có hai nghiệm phân biệt x₁ = (−b + √Δ)/(2a) và x₂ = ?", "dap": "(−b − √Δ)/(2a)", "dap_khac": ["(−b − √Δ)/2a"], "trang": 13},
+    {"ma": "b19.kep", "hoi": "Phương trình ax² + bx + c = 0 có Δ = 0 thì có nghiệm kép x₁ = x₂ = ?", "dap": "−b/(2a)", "dap_khac": ["−b/2a"], "trang": 13},
+    {"ma": "b19.vo-nghiem", "hoi": "Phương trình bậc hai có Δ < 0 thì …", "dap": "vô nghiệm", "trang": 13},
+    {"ma": "b19.thu-gon", "hoi": "Phương trình ax² + bx + c = 0 (a ≠ 0) với b = 2b'. Biệt thức thu gọn Δ' = ?", "dap": "b'² − ac", "dap_khac": ["(b')² − ac", "−ac + b'²"], "trang": 14},
+    {"ma": "b19.vd", "hoi": "Tính biệt thức Δ của phương trình 2x² + 3x + 5 = 0", "dap": "−31", "trang": 14}
+   ]
+  },
+  {
+   "bai": "Bài 20. Định lí Viète và ứng dụng",
+   "cac_the": [
+    {"ma": "b20.tong", "hoi": "Viète: x₁, x₂ là hai nghiệm của ax² + bx + c = 0 (a ≠ 0) thì x₁ + x₂ = ?", "dap": "−b/a", "trang": 21},
+    {"ma": "b20.tich", "hoi": "Viète: x₁, x₂ là hai nghiệm của ax² + bx + c = 0 (a ≠ 0) thì x₁x₂ = ?", "dap": "c/a", "trang": 21},
+    {"ma": "b20.abc", "hoi": "Phương trình ax² + bx + c = 0 (a ≠ 0) có a + b + c = 0 thì có một nghiệm x₁ = 1, còn nghiệm kia x₂ = ?", "dap": "c/a", "trang": 22},
+    {"ma": "b20.a-b-c", "hoi": "Phương trình ax² + bx + c = 0 (a ≠ 0) có a − b + c = 0 thì có một nghiệm x₁ = −1, còn nghiệm kia x₂ = ?", "dap": "−c/a", "trang": 22},
+    {"ma": "b20.vd", "hoi": "Phương trình 2x² − 7x + 5 = 0 có a + b + c = 0 nên có nghiệm x₁ = 1. Nghiệm còn lại x₂ = ?", "dap": "5/2", "dap_khac": ["2,5"], "trang": 22},
+    {"ma": "b20.tim-hai-so", "hoi": "Hai số có tổng bằng S và tích bằng P thì hai số đó là hai nghiệm của phương trình nào?", "dap": "x² − Sx + P = 0", "trang": 23},
+    {"ma": "b20.dk-hai-so", "hoi": "Điều kiện để có hai số có tổng bằng S và tích bằng P là gì?", "dap": "S² − 4P ≥ 0", "dap_khac": ["S² ≥ 4P", "4P ≤ S²"], "trang": 23}
+   ]
+  },
+  {
+   "bai": "Bài 21. Giải bài toán bằng cách lập phương trình",
+   "cac_the": [
+    {"ma": "b21.bieu-dien", "hoi": "Bước 1 (lập phương trình): chọn ẩn số và đặt điều kiện thích hợp, … các đại lượng chưa biết theo ẩn và các đại lượng đã biết, rồi lập phương trình", "dap": "biểu diễn", "trang": 25},
+    {"ma": "b21.buoc-2", "hoi": "Giải bài toán bằng cách lập phương trình: bước 2 là gì?", "dap": "giải phương trình", "trang": 25},
+    {"ma": "b21.buoc-3", "hoi": "Bước 3 (trả lời): kiểm tra xem trong các nghiệm của phương trình, nghiệm nào thoả mãn … của ẩn, nghiệm nào không, rồi kết luận", "dap": "điều kiện", "trang": 25},
+    {"ma": "b21.vd", "hoi": "Sân bóng hình chữ nhật có chiều rộng nhỏ hơn chiều dài 30 m, diện tích 1 800 m². Gọi chiều rộng là x (m). Viết phương trình, vế phải là 1800", "dap": "x(x + 30) = 1800", "dap_khac": ["(x + 30)x = 1800", "x(30 + x) = 1800", "(30 + x)x = 1800"], "trang": 25}
+   ]
+  },
+  {
+   "bai": "Bài 22. Bảng tần số và biểu đồ tần số",
+   "cac_the": [
+    {"ma": "b22.tan-so", "hoi": "Số lần xuất hiện của một giá trị trong mẫu dữ liệu gọi là gì của giá trị đó?", "dap": "tần số", "trang": 33},
+    {"ma": "b22.co-mau", "hoi": "Số giá trị của mẫu dữ liệu gọi là gì?", "dap": "cỡ mẫu", "trang": 33},
+    {"ma": "b22.bang", "hoi": "Bảng thống kê cho biết tần số của các giá trị trong mẫu dữ liệu gọi là gì?", "dap": "bảng tần số", "trang": 33},
+    {"ma": "b22.vd", "hoi": "Cỡ giày của các bạn nam một lớp: 40, 36, 37, 36, 40, 38, 39, 38, 37, 36, 40, 39, 36, 38, 37, 38, 38, 37, 38, 38, 38, 36. Tần số của cỡ 38 là bao nhiêu?", "dap": "8", "trang": 33},
+    {"ma": "b22.bieu-do", "hoi": "Biểu đồ biểu diễn bảng tần số gọi là gì?", "dap": "biểu đồ tần số", "trang": 34},
+    {"ma": "b22.da-giac", "hoi": "Biểu đồ tần số dạng đoạn thẳng còn gọi là gì?", "dap": "đa giác tần số", "trang": 34}
+   ]
+  },
+  {
+   "bai": "Bài 23. Bảng tần số tương đối và biểu đồ tần số tương đối",
+   "cac_the": [
+    {"ma": "b23.tan-suat", "hoi": "Tần số tương đối còn gọi là gì?", "dap": "tần suất", "trang": 38},
+    {"ma": "b23.vd", "hoi": "Mẫu dữ liệu có cỡ mẫu 30, giá trị M2 xuất hiện 12 lần. Tần số tương đối của M2 là bao nhiêu?", "dap": "40%", "trang": 39},
+    {"ma": "b23.uoc-luong", "hoi": "Tần số tương đối của một giá trị là ước lượng cho … xuất hiện giá trị đó", "dap": "xác suất", "trang": 39},
+    {"ma": "b23.bieu-do", "hoi": "Dạng thường gặp của biểu đồ tần số tương đối là biểu đồ cột và biểu đồ …", "dap": "hình quạt tròn", "dap_khac": ["quạt tròn"], "trang": 40},
+    {"ma": "b23.so-do-cung", "hoi": "Vẽ biểu đồ hình quạt tròn: giá trị có tần số tương đối 40% ứng với hình quạt có số đo cung bao nhiêu độ?", "dap": "144°", "dap_khac": ["144"], "trang": 40}
+   ]
+  },
+  {
+   "bai": "Bài 24. Bảng tần số, tần số tương đối ghép nhóm và biểu đồ",
+   "cac_the": [
+    {"ma": "b24.nhom", "hoi": "Nhóm số liệu [a; b) gồm các số liệu lớn hơn hoặc bằng a và …", "dap": "nhỏ hơn b", "trang": 46},
+    {"ma": "b24.dau-mut", "hoi": "Trong nhóm số liệu [a; b), a gọi là gì?", "dap": "đầu mút trái", "trang": 46},
+    {"ma": "b24.cot", "hoi": "Biểu đồ tần số tương đối ghép nhóm dạng cột gồm các cột … để biểu diễn bảng tần số tương đối ghép nhóm", "dap": "liền nhau", "trang": 49},
+    {"ma": "b24.to-chuc-do", "hoi": "Biểu đồ tần số tương đối (tần số) ghép nhóm dạng cột còn gọi là gì?", "dap": "tổ chức đồ", "trang": 49},
+    {"ma": "b24.dai-dien", "hoi": "Giá trị đại diện cho nhóm số liệu [a; b) là …", "dap": "(a + b)/2", "dap_khac": ["(b + a)/2"], "trang": 51},
+    {"ma": "b24.dai-dien-vd", "hoi": "Giá trị đại diện cho nhóm số liệu [1,5; 2) là bao nhiêu?", "dap": "1,75", "trang": 51}
+   ]
+  },
+  {
+   "bai": "Bài 25. Phép thử ngẫu nhiên và không gian mẫu",
+   "cac_the": [
+    {"ma": "b25.phep-thu", "hoi": "Hành động, thực nghiệm mà kết quả không biết trước được nhưng liệt kê được tất cả các kết quả có thể xảy ra gọi là gì?", "dap": "phép thử ngẫu nhiên", "dap_khac": ["phép thử"], "trang": 57},
+    {"ma": "b25.kgm", "hoi": "Tập hợp tất cả các kết quả có thể xảy ra của phép thử gọi là gì?", "dap": "không gian mẫu", "trang": 57},
+    {"ma": "b25.dong-thoi", "hoi": "Phép thử ngẫu nhiên có thể gồm một hoặc một số hành động, thực nghiệm được tiến hành liên tiếp hay …", "dap": "đồng thời", "trang": 57},
+    {"ma": "b25.vd", "hoi": "Hộp có 4 quả bóng đánh số 1; 2; 3; 4. Lấy ngẫu nhiên lần lượt hai quả, quả lấy ra lần đầu không trả lại vào hộp. Không gian mẫu có bao nhiêu phần tử?", "dap": "12", "trang": 58}
+   ]
+  },
+  {
+   "bai": "Bài 26. Xác suất của biến cố liên quan tới phép thử",
+   "cac_the": [
+    {"ma": "b26.thuan-loi", "hoi": "Kết quả của phép thử T làm cho biến cố E xảy ra gọi là kết quả gì cho E?", "dap": "thuận lợi", "dap_khac": ["kết quả thuận lợi"], "trang": 60},
+    {"ma": "b26.cong-thuc", "hoi": "Các kết quả có thể của phép thử là đồng khả năng: P(E) = n(E)/…", "dap": "n(Ω)", "trang": 61},
+    {"ma": "b26.vd", "hoi": "Quay hai lần tấm bìa chia bốn hình quạt bằng nhau đánh số 1; 2; 3; 4. Tính xác suất để tổng hai số mũi tên chỉ vào bằng 5", "dap": "1/4", "dap_khac": ["4/16", "0,25"], "trang": 61},
+    {"ma": "b26.dong-kha-nang", "hoi": "Cách tính xác suất của biến cố, bước 2: chứng tỏ các kết quả có thể của phép thử là …", "dap": "đồng khả năng", "trang": 62},
+    {"ma": "b26.vd-xep", "hoi": "Xếp ngẫu nhiên ba bạn Bảo, Châu, Dương ngồi trên một hàng ghế ba chỗ. Tính xác suất để Châu và Dương không ngồi cạnh nhau", "dap": "1/3", "dap_khac": ["2/6"], "trang": 62}
+   ]
+  },
+  {
+   "bai": "Bài 27. Góc nội tiếp",
+   "cac_the": [
+    {"ma": "b27.dinh-nghia", "hoi": "Góc có đỉnh nằm trên đường tròn và hai cạnh chứa hai dây cung của đường tròn đó gọi là gì?", "dap": "góc nội tiếp", "trang": 68},
+    {"ma": "b27.dinh-li", "hoi": "Trong một đường tròn, số đo của góc nội tiếp bằng … số đo của cung bị chắn", "dap": "nửa", "dap_khac": ["một nửa", "1/2"], "trang": 69},
+    {"ma": "b27.cung-chan", "hoi": "Các góc nội tiếp cùng chắn một cung thì …", "dap": "bằng nhau", "trang": 69},
+    {"ma": "b27.nua-dt", "hoi": "Góc nội tiếp chắn nửa đường tròn là góc gì?", "dap": "góc vuông", "dap_khac": ["vuông"], "trang": 69},
+    {"ma": "b27.vd", "hoi": "Góc nội tiếp BAC và góc ở tâm BOC cùng chắn cung nhỏ BC. Biết góc BAC = 60°, tính góc BOC", "dap": "120°", "dap_khac": ["120"], "trang": 70}
+   ]
+  },
+  {
+   "bai": "Bài 28. Đường tròn ngoại tiếp và đường tròn nội tiếp của một tam giác",
+   "cac_the": [
+    {"ma": "b28.tam-ngoai", "hoi": "Tâm đường tròn ngoại tiếp tam giác là giao điểm của ba đường gì của tam giác?", "dap": "trung trực", "dap_khac": ["đường trung trực", "ba đường trung trực"], "trang": 72},
+    {"ma": "b28.vuong", "hoi": "Đường tròn ngoại tiếp tam giác vuông có tâm là … của cạnh huyền", "dap": "trung điểm", "trang": 73},
+    {"ma": "b28.deu-R", "hoi": "Bán kính đường tròn ngoại tiếp tam giác đều cạnh a bằng bao nhiêu?", "dap": "a√3/3", "dap_khac": ["√3a/3", "√3/3·a", "(√3/3)a", "√3/3a", "a/√3"], "trang": 74},
+    {"ma": "b28.noi", "hoi": "Đường tròn tiếp xúc với ba cạnh của tam giác gọi là gì của tam giác?", "dap": "đường tròn nội tiếp", "trang": 74},
+    {"ma": "b28.tam-noi", "hoi": "Tâm đường tròn nội tiếp tam giác là giao điểm của ba đường gì của tam giác?", "dap": "phân giác", "dap_khac": ["đường phân giác", "ba đường phân giác"], "trang": 74},
+    {"ma": "b28.deu-r", "hoi": "Bán kính đường tròn nội tiếp tam giác đều cạnh a bằng bao nhiêu?", "dap": "a√3/6", "dap_khac": ["√3a/6", "√3/6·a", "(√3/6)a", "√3/6a", "a/(2√3)"], "trang": 75}
+   ]
+  },
+  {
+   "bai": "Bài 29. Tứ giác nội tiếp",
+   "cac_the": [
+    {"ma": "b29.dinh-nghia", "hoi": "Tứ giác có bốn đỉnh nằm trên một đường tròn gọi là gì?", "dap": "tứ giác nội tiếp", "trang": 80},
+    {"ma": "b29.dinh-li", "hoi": "Trong một tứ giác nội tiếp, tổng số đo hai góc đối nhau bằng bao nhiêu độ?", "dap": "180°", "dap_khac": ["180"], "trang": 81},
+    {"ma": "b29.vd", "hoi": "Tứ giác ABCD nội tiếp đường tròn, góc DAB = 70°. Tính góc BCD", "dap": "110°", "dap_khac": ["110"], "trang": 81},
+    {"ma": "b29.hcn-tam", "hoi": "Đường tròn ngoại tiếp hình chữ nhật có tâm là … của hai đường chéo", "dap": "giao điểm", "trang": 82},
+    {"ma": "b29.hcn-R", "hoi": "Bán kính đường tròn ngoại tiếp hình chữ nhật bằng … độ dài đường chéo", "dap": "một nửa", "dap_khac": ["nửa", "1/2"], "trang": 82},
+    {"ma": "b29.hv-vd", "hoi": "Hình vuông có cạnh 3 cm. Bán kính đường tròn ngoại tiếp hình vuông bằng bao nhiêu cm?", "dap": "3√2/2", "dap_khac": ["(3√2)/2", "1,5√2", "3/√2"], "trang": 82}
+   ]
+  },
+  {
+   "bai": "Bài 30. Đa giác đều",
+   "cac_the": [
+    {"ma": "b30.loi", "hoi": "Với một cạnh bất kì của đa giác, các đỉnh không thuộc cạnh đó đều nằm về một phía đối với đường thẳng chứa cạnh đó. Đa giác như vậy gọi là gì?", "dap": "đa giác lồi", "trang": 84},
+    {"ma": "b30.dinh-nghia", "hoi": "Đa giác đều là một đa giác lồi có các cạnh bằng nhau và các … bằng nhau", "dap": "góc", "trang": 85},
+    {"ma": "b30.luc-giac-canh", "hoi": "Lục giác đều nội tiếp đường tròn bán kính 2 cm. Mỗi cạnh của lục giác dài bao nhiêu cm?", "dap": "2", "trang": 85},
+    {"ma": "b30.luc-giac-goc", "hoi": "Mỗi góc của lục giác đều bằng bao nhiêu độ?", "dap": "120°", "dap_khac": ["120"], "trang": 85},
+    {"ma": "b30.bat-giac-goc", "hoi": "Mỗi góc của bát giác đều (đa giác đều 8 cạnh) bằng bao nhiêu độ?", "dap": "135°", "dap_khac": ["135"], "trang": 87},
+    {"ma": "b30.quay", "hoi": "Liệt kê các phép quay thuận chiều tâm O giữ nguyên tam giác đều ABC nội tiếp đường tròn (O). Gõ góc quay từ nhỏ đến lớn, cách nhau bằng dấu ; (ví dụ 45°; 90°)", "dap": "120°; 240°; 360°", "dap_khac": ["120; 240; 360"], "trang": 88}
+   ]
+  },
+  {
+   "bai": "Bài 31. Hình trụ và hình nón",
+   "cac_the": [
+    {"ma": "b31.tru-quay", "hoi": "Quay hình chữ nhật O'ABO một vòng quanh cạnh OO' cố định thì được hình gì?", "dap": "hình trụ", "trang": 94},
+    {"ma": "b31.sxq-tru", "hoi": "Diện tích xung quanh của hình trụ bán kính đáy R, chiều cao h: Sxq = ?", "dap": "2πRh", "dap_khac": ["2πhR", "2Rπh", "2Rhπ", "2hπR", "2hRπ"], "trang": 95},
+    {"ma": "b31.v-tru", "hoi": "Thể tích hình trụ bán kính đáy R, chiều cao h: V = ?", "dap": "πR²h", "dap_khac": ["πhR²", "R²πh", "R²hπ", "hπR²", "hR²π"], "trang": 96},
+    {"ma": "b31.sxq-non", "hoi": "Diện tích xung quanh của hình nón bán kính đáy r, đường sinh l: Sxq = ?", "dap": "π·r·l", "dap_khac": ["πrl", "πlr", "rπl", "rlπ", "lπr", "lrπ", "π·l·r", "r·π·l", "l·π·r"], "trang": 98},
+    {"ma": "b31.v-non", "hoi": "Thể tích hình nón bán kính đáy r, chiều cao h: V = … · πr²h", "dap": "1/3", "trang": 99},
+    {"ma": "b31.v-non-vd", "hoi": "Hình nón có đường sinh 10 cm, bán kính đáy 6 cm. Tính thể tích hình nón (cm³). (Giữ kết quả theo π, ví dụ 3π.)", "dap": "96π", "trang": 99}
+   ]
+  },
+  {
+   "bai": "Bài 32. Hình cầu",
+   "cac_the": [
+    {"ma": "b32.mat-cau", "hoi": "Quay nửa đường tròn một vòng quanh đường kính AB cố định của nó thì được hình gì?", "dap": "mặt cầu", "trang": 101},
+    {"ma": "b32.hinh-cau", "hoi": "Quay nửa hình tròn một vòng quanh đường kính AB cố định của nó thì được hình gì?", "dap": "hình cầu", "trang": 101},
+    {"ma": "b32.mat-cat", "hoi": "Cắt một hình cầu bởi một mặt phẳng thì mặt cắt là hình gì?", "dap": "hình tròn", "trang": 103},
+    {"ma": "b32.duong-tron-lon", "hoi": "Cắt mặt cầu bán kính R bởi một mặt phẳng đi qua tâm thì được đường tròn bán kính R, gọi là gì?", "dap": "đường tròn lớn", "trang": 103},
+    {"ma": "b32.dien-tich", "hoi": "Diện tích mặt cầu bán kính R: S = ?", "dap": "4πR²", "dap_khac": ["4R²π"], "trang": 104},
+    {"ma": "b32.the-tich", "hoi": "Thể tích hình cầu bán kính R: V = ?", "dap": "4/3πR³", "dap_khac": ["4/3·πR³", "(4/3)πR³", "4πR³/3", "4/3R³π"], "trang": 104}
+   ]
+  }
+ ]
+}

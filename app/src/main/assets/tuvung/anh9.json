@@ -1,0 +1,1855 @@
+{
+ "bo": "anh9",
+ "mon": "Tiếng Anh",
+ "ten": "Từ vựng Tiếng Anh 9",
+ "ban": 1,
+ "nguon_trang": [
+  136,
+  137,
+  138,
+  139
+ ],
+ "cac_tu": [
+  {
+   "unit": 1,
+   "tu": "artisan",
+   "loai": "n",
+   "am": "/ˌɑːtɪˈzæn/",
+   "nghia": "thợ làm nghề thủ công"
+  },
+  {
+   "unit": 1,
+   "tu": "community",
+   "loai": "n",
+   "am": "/kəˈmjuːnəti/",
+   "nghia": "cộng đồng"
+  },
+  {
+   "unit": 1,
+   "tu": "community helper",
+   "loai": "",
+   "am": "/kəˈmjuːnəti ˈhelpə/",
+   "nghia": "người phục vụ cộng đồng"
+  },
+  {
+   "unit": 1,
+   "tu": "craft village",
+   "loai": "",
+   "am": "/ˌkrɑːft ˈvɪlɪdʒ/",
+   "nghia": "làng nghề thủ công"
+  },
+  {
+   "unit": 1,
+   "tu": "cut down on",
+   "loai": "",
+   "am": "/kʌt daʊn ɒn/",
+   "nghia": "cắt giảm"
+  },
+  {
+   "unit": 1,
+   "tu": "delivery person",
+   "loai": "",
+   "am": "/dɪˈlɪvəri ˈpɜːsn/",
+   "nghia": "nhân viên giao hàng"
+  },
+  {
+   "unit": 1,
+   "tu": "electrician",
+   "loai": "n",
+   "am": "/ɪˌlekˈtrɪʃn/",
+   "nghia": "thợ điện"
+  },
+  {
+   "unit": 1,
+   "tu": "facilities",
+   "loai": "n, plural",
+   "am": "/fəˈsɪlətiz/",
+   "nghia": "cơ sở vật chất"
+  },
+  {
+   "unit": 1,
+   "tu": "firefighter",
+   "loai": "n",
+   "am": "/ˈfaɪəfaɪtə/",
+   "nghia": "lính cứu hoả"
+  },
+  {
+   "unit": 1,
+   "tu": "fragrance",
+   "loai": "n",
+   "am": "/ˈfreɪɡrəns/",
+   "nghia": "hương thơm"
+  },
+  {
+   "unit": 1,
+   "tu": "function",
+   "loai": "n",
+   "am": "/ˈfʌŋkʃn/",
+   "nghia": "chức năng"
+  },
+  {
+   "unit": 1,
+   "tu": "garbage collector",
+   "loai": "n",
+   "am": "/ˈɡɑːbɪdʒ kəlektə/",
+   "nghia": "nhân viên dọn vệ sinh"
+  },
+  {
+   "unit": 1,
+   "tu": "get on with",
+   "loai": "",
+   "am": "/ɡet ɒn wɪð/",
+   "nghia": "có quan hệ tốt với"
+  },
+  {
+   "unit": 1,
+   "tu": "hand down",
+   "loai": "",
+   "am": "/hænd daʊn/",
+   "nghia": "truyền lại"
+  },
+  {
+   "unit": 1,
+   "tu": "handicraft",
+   "loai": "n",
+   "am": "/ˈhændikrɑːft/",
+   "nghia": "sản phẩm thủ công"
+  },
+  {
+   "unit": 1,
+   "tu": "look around",
+   "loai": "",
+   "am": "/lʊk əˈraʊnd/",
+   "nghia": "ngắm nghía xung quanh"
+  },
+  {
+   "unit": 1,
+   "tu": "original",
+   "loai": "adj",
+   "am": "/əˈrɪdʒənl/",
+   "nghia": "nguyên bản"
+  },
+  {
+   "unit": 1,
+   "tu": "pass down",
+   "loai": "",
+   "am": "/pɑːs daʊn/",
+   "nghia": "truyền lại"
+  },
+  {
+   "unit": 1,
+   "tu": "police officer",
+   "loai": "n",
+   "am": "/pəˈliːs ɒfɪsə/",
+   "nghia": "công an"
+  },
+  {
+   "unit": 1,
+   "tu": "pottery",
+   "loai": "n",
+   "am": "/ˈpɒtəri/",
+   "nghia": "đồ gốm"
+  },
+  {
+   "unit": 1,
+   "tu": "preserve",
+   "loai": "v",
+   "am": "/prɪˈzɜːv/",
+   "nghia": "bảo tồn"
+  },
+  {
+   "unit": 1,
+   "tu": "run out of",
+   "loai": "",
+   "am": "/rʌn aʊt əv/",
+   "nghia": "hết, cạn kiệt"
+  },
+  {
+   "unit": 1,
+   "tu": "speciality",
+   "loai": "n",
+   "am": "/ˌspeʃiˈæləti/",
+   "nghia": "đặc sản"
+  },
+  {
+   "unit": 1,
+   "tu": "suburb",
+   "loai": "n",
+   "am": "/ˈsʌbɜːb/",
+   "nghia": "vùng ngoại ô"
+  },
+  {
+   "unit": 1,
+   "tu": "tourist attraction",
+   "loai": "",
+   "am": "/ˈtʊərɪst əˈtrækʃn/",
+   "nghia": "điểm du lịch"
+  },
+  {
+   "unit": 2,
+   "tu": "bustling",
+   "loai": "adj",
+   "am": "/ˈbʌslɪŋ/",
+   "nghia": "hối hả, nhộn nhịp, náo nhiệt"
+  },
+  {
+   "unit": 2,
+   "tu": "carry out",
+   "loai": "",
+   "am": "/ˈkæri aʊt/",
+   "nghia": "tiến hành (nghiên cứu, nhiệm vụ)"
+  },
+  {
+   "unit": 2,
+   "tu": "come down with",
+   "loai": "v",
+   "am": "/kʌm daʊn wɪð/",
+   "nghia": "bị ốm (vì bệnh gì)"
+  },
+  {
+   "unit": 2,
+   "tu": "concrete jungle",
+   "loai": "n",
+   "am": "/ˌkɒŋkriːt ˈdʒʌŋɡl/",
+   "nghia": "rừng bê tông (dùng để miêu tả một khu vực có nhiều nhà cao tầng)"
+  },
+  {
+   "unit": 2,
+   "tu": "congested",
+   "loai": "adj",
+   "am": "/kənˈdʒestɪd/",
+   "nghia": "tắc nghẽn (giao thông)"
+  },
+  {
+   "unit": 2,
+   "tu": "construction site",
+   "loai": "n",
+   "am": "/kənˈstrʌkʃn saɪt/",
+   "nghia": "công trường xây dựng"
+  },
+  {
+   "unit": 2,
+   "tu": "downtown",
+   "loai": "n",
+   "am": "/ˌdaʊnˈtaʊn/",
+   "nghia": "khu trung tâm thành phố, thị trấn"
+  },
+  {
+   "unit": 2,
+   "tu": "get around",
+   "loai": "",
+   "am": "/ɡet əˈraʊnd/",
+   "nghia": "đi xung quanh (khu vực), di chuyển từ nơi này đến nơi khác"
+  },
+  {
+   "unit": 2,
+   "tu": "hang out with",
+   "loai": "",
+   "am": "/hæŋ aʊt wɪð/",
+   "nghia": "đi chơi (cùng ai)"
+  },
+  {
+   "unit": 2,
+   "tu": "hygiene",
+   "loai": "n",
+   "am": "/ˈhaɪdʒiːn/",
+   "nghia": "vệ sinh, vấn đề vệ sinh"
+  },
+  {
+   "unit": 2,
+   "tu": "itchy",
+   "loai": "adj",
+   "am": "/ˈɪtʃi/",
+   "nghia": "ngứa, gây ngứa"
+  },
+  {
+   "unit": 2,
+   "tu": "leftover",
+   "loai": "n",
+   "am": "/ˈleftəʊvə/",
+   "nghia": "thức ăn thừa"
+  },
+  {
+   "unit": 2,
+   "tu": "liveable",
+   "loai": "adj",
+   "am": "/ˈlɪvəbl/",
+   "nghia": "(nơi, địa điểm) đáng sống"
+  },
+  {
+   "unit": 2,
+   "tu": "metro",
+   "loai": "n",
+   "am": "/ˈmetrəʊ/",
+   "nghia": "hệ thống tàu điện ngầm"
+  },
+  {
+   "unit": 2,
+   "tu": "pricey",
+   "loai": "adj",
+   "am": "/ˈpraɪsi/",
+   "nghia": "đắt đỏ"
+  },
+  {
+   "unit": 2,
+   "tu": "process",
+   "loai": "v",
+   "am": "/ˈprəʊses/",
+   "nghia": "xử lí"
+  },
+  {
+   "unit": 2,
+   "tu": "public amenities",
+   "loai": "",
+   "am": "/ˈpʌblɪk əˈmiːnətiz/",
+   "nghia": "những tiện ích công cộng"
+  },
+  {
+   "unit": 2,
+   "tu": "rush hour",
+   "loai": "n",
+   "am": "/ˈrʌʃ aʊə/",
+   "nghia": "giờ cao điểm"
+  },
+  {
+   "unit": 2,
+   "tu": "sky train",
+   "loai": "",
+   "am": "/skaɪ treɪn/",
+   "nghia": "tàu điện trên không"
+  },
+  {
+   "unit": 2,
+   "tu": "tram",
+   "loai": "n",
+   "am": "/træm/",
+   "nghia": "xe điện"
+  },
+  {
+   "unit": 2,
+   "tu": "underground",
+   "loai": "n",
+   "am": "/ˌʌndəˈɡraʊnd/",
+   "nghia": "(hệ thống) tàu điện ngầm"
+  },
+  {
+   "unit": 3,
+   "tu": "accomplish",
+   "loai": "v",
+   "am": "/əˈkʌmplɪʃ/",
+   "nghia": "hoàn thành, đạt được (mục đích ...)"
+  },
+  {
+   "unit": 3,
+   "tu": "additional",
+   "loai": "adj",
+   "am": "/əˈdɪʃənl/",
+   "nghia": "thêm, thêm vào"
+  },
+  {
+   "unit": 3,
+   "tu": "anxiety",
+   "loai": "n",
+   "am": "/æŋˈzaɪəti/",
+   "nghia": "nỗi lo, mối băn khoăn, sự lo lắng"
+  },
+  {
+   "unit": 3,
+   "tu": "appropriately",
+   "loai": "adv",
+   "am": "/əˈprəʊpriətli/",
+   "nghia": "phù hợp, thích đáng"
+  },
+  {
+   "unit": 3,
+   "tu": "assignment",
+   "loai": "n",
+   "am": "/əˈsaɪnmənt/",
+   "nghia": "nhiệm vụ, bài tập dành cho học sinh / sinh viên"
+  },
+  {
+   "unit": 3,
+   "tu": "counsellor",
+   "loai": "n",
+   "am": "/ˈkaʊnsələ/",
+   "nghia": "cố vấn, người tư vấn"
+  },
+  {
+   "unit": 3,
+   "tu": "deadline",
+   "loai": "n",
+   "am": "/ˈdedlaɪn/",
+   "nghia": "thời hạn cuối cùng, hạn cuối"
+  },
+  {
+   "unit": 3,
+   "tu": "delay",
+   "loai": "v",
+   "am": "/dɪˈleɪ/",
+   "nghia": "(làm) chậm trễ, trì hoãn"
+  },
+  {
+   "unit": 3,
+   "tu": "distraction",
+   "loai": "n",
+   "am": "/dɪˈstrækʃn/",
+   "nghia": "điều làm sao lãng"
+  },
+  {
+   "unit": 3,
+   "tu": "due date",
+   "loai": "n",
+   "am": "/ˈdjuː deɪt/",
+   "nghia": "hạn chót (ngày đến hạn để hoàn thành một việc gì đó)"
+  },
+  {
+   "unit": 3,
+   "tu": "fattening",
+   "loai": "adj",
+   "am": "/ˈfætnɪŋ/",
+   "nghia": "gây béo phì"
+  },
+  {
+   "unit": 3,
+   "tu": "mental",
+   "loai": "adj",
+   "am": "/ˈmentl/",
+   "nghia": "(thuộc) tinh thần, (thuộc) trí tuệ, (thuộc) trí óc"
+  },
+  {
+   "unit": 3,
+   "tu": "minimise",
+   "loai": "v",
+   "am": "/ˈmɪnɪmaɪz/",
+   "nghia": "giảm đến mức tối thiểu"
+  },
+  {
+   "unit": 3,
+   "tu": "mood",
+   "loai": "n",
+   "am": "/muːd/",
+   "nghia": "tâm trạng"
+  },
+  {
+   "unit": 3,
+   "tu": "optimistic",
+   "loai": "adj",
+   "am": "/ˌɒptɪˈmɪstɪk/",
+   "nghia": "lạc quan"
+  },
+  {
+   "unit": 3,
+   "tu": "physical",
+   "loai": "adj",
+   "am": "/ˈfɪzɪkl/",
+   "nghia": "(thuộc) cơ thể, (thuộc) thân thể"
+  },
+  {
+   "unit": 3,
+   "tu": "priority",
+   "loai": "n",
+   "am": "/praɪˈɒrəti/",
+   "nghia": "sự ưu tiên, trường hợp ưu tiên"
+  },
+  {
+   "unit": 3,
+   "tu": "stressed out",
+   "loai": "adj",
+   "am": "/strest aʊt/",
+   "nghia": "căng thẳng"
+  },
+  {
+   "unit": 3,
+   "tu": "well-balanced",
+   "loai": "adj",
+   "am": "/ˌwel ˈbælənst/",
+   "nghia": "cân bằng, đúng mực"
+  },
+  {
+   "unit": 4,
+   "tu": "ancient",
+   "loai": "adj",
+   "am": "/ˈeɪnʃənt/",
+   "nghia": "cổ đại, lâu đời"
+  },
+  {
+   "unit": 4,
+   "tu": "anniversary",
+   "loai": "n",
+   "am": "/ˌænɪˈvɜːsəri/",
+   "nghia": "ngày kỉ niệm, lễ kỉ niệm"
+  },
+  {
+   "unit": 4,
+   "tu": "barefoot",
+   "loai": "adj, adv",
+   "am": "/ˈbeəfʊt/",
+   "nghia": "chân trần"
+  },
+  {
+   "unit": 4,
+   "tu": "basic",
+   "loai": "adj",
+   "am": "/ˈbeɪsɪk/",
+   "nghia": "cơ bản"
+  },
+  {
+   "unit": 4,
+   "tu": "castle",
+   "loai": "n",
+   "am": "/ˈkɑːsl/",
+   "nghia": "lâu đài"
+  },
+  {
+   "unit": 4,
+   "tu": "communal",
+   "loai": "adj",
+   "am": "/kəˈmjuːnl/",
+   "nghia": "dùng chung, thuộc cộng đồng"
+  },
+  {
+   "unit": 4,
+   "tu": "complex",
+   "loai": "n",
+   "am": "/ˈkɒmpleks/",
+   "nghia": "khu phức hợp, quần thể"
+  },
+  {
+   "unit": 4,
+   "tu": "deep-rooted",
+   "loai": "adj",
+   "am": "/ˌdiːp ˈruːtɪd/",
+   "nghia": "lâu đời, ăn sâu bén rễ"
+  },
+  {
+   "unit": 4,
+   "tu": "face to face",
+   "loai": "adv",
+   "am": "/ˌfeɪs tə ˈfeɪs/",
+   "nghia": "trực tiếp, trực diện"
+  },
+  {
+   "unit": 4,
+   "tu": "fish and chips",
+   "loai": "n",
+   "am": "/ˌfɪʃ ən ˈtʃɪps/",
+   "nghia": "món cá và khoai tây rán (món ăn truyền thống của người Anh)"
+  },
+  {
+   "unit": 4,
+   "tu": "found",
+   "loai": "v",
+   "am": "/faʊnd/",
+   "nghia": "thành lập"
+  },
+  {
+   "unit": 4,
+   "tu": "generation",
+   "loai": "n",
+   "am": "/ˌdʒenəˈreɪʃn/",
+   "nghia": "thế hệ"
+  },
+  {
+   "unit": 4,
+   "tu": "monument",
+   "loai": "n",
+   "am": "/ˈmɒnjumənt/",
+   "nghia": "tượng đài"
+  },
+  {
+   "unit": 4,
+   "tu": "observe",
+   "loai": "v",
+   "am": "/əbˈzɜːv/",
+   "nghia": "duy trì, tuân theo; quan sát, chú ý"
+  },
+  {
+   "unit": 4,
+   "tu": "occupied",
+   "loai": "adj",
+   "am": "/ˈɒkjupaɪd/",
+   "nghia": "có người ở"
+  },
+  {
+   "unit": 4,
+   "tu": "occupy",
+   "loai": "v",
+   "am": "/ˈɒkjupaɪ/",
+   "nghia": "chiếm giữ"
+  },
+  {
+   "unit": 4,
+   "tu": "promote",
+   "loai": "v",
+   "am": "/prəˈməʊt/",
+   "nghia": "thúc đẩy"
+  },
+  {
+   "unit": 4,
+   "tu": "recognise",
+   "loai": "v",
+   "am": "/ˈrekəɡnaɪz/",
+   "nghia": "công nhận"
+  },
+  {
+   "unit": 4,
+   "tu": "religious",
+   "loai": "adj",
+   "am": "/rɪˈlɪdʒəs/",
+   "nghia": "(thuộc) tôn giáo"
+  },
+  {
+   "unit": 4,
+   "tu": "structure",
+   "loai": "n",
+   "am": "/ˈstrʌktʃə/",
+   "nghia": "cấu trúc"
+  },
+  {
+   "unit": 4,
+   "tu": "takeaway",
+   "loai": "n",
+   "am": "/ˈteɪkəweɪ/",
+   "nghia": "đồ ăn bán sẵn (để mang về)"
+  },
+  {
+   "unit": 5,
+   "tu": "amazing",
+   "loai": "adj",
+   "am": "/əˈmeɪzɪŋ/",
+   "nghia": "ngạc nhiên ở mức đáng ngưỡng mộ"
+  },
+  {
+   "unit": 5,
+   "tu": "army-like",
+   "loai": "adj",
+   "am": "/ˈɑːmi laɪk/",
+   "nghia": "như trong quân đội"
+  },
+  {
+   "unit": 5,
+   "tu": "brilliant",
+   "loai": "adj",
+   "am": "/ˈbrɪliənt/",
+   "nghia": "rất ấn tượng, rất thông minh"
+  },
+  {
+   "unit": 5,
+   "tu": "campus",
+   "loai": "n",
+   "am": "/ˈkæmpəs/",
+   "nghia": "khuôn viên (của một trường học)"
+  },
+  {
+   "unit": 5,
+   "tu": "confidence",
+   "loai": "n",
+   "am": "/ˈkɒnfɪdəns/",
+   "nghia": "niềm tin, sự tin tưởng, sự tự tin"
+  },
+  {
+   "unit": 5,
+   "tu": "coral reef",
+   "loai": "n",
+   "am": "/ˈkɒrəl riːf/",
+   "nghia": "rặng san hô"
+  },
+  {
+   "unit": 5,
+   "tu": "eco-tour",
+   "loai": "n",
+   "am": "/ˈiːkəʊ ˌtʊə/",
+   "nghia": "du lịch sinh thái"
+  },
+  {
+   "unit": 5,
+   "tu": "embarrassing",
+   "loai": "adj",
+   "am": "/ɪmˈbærəsɪŋ/",
+   "nghia": "làm ai bối rối, ngượng ngùng"
+  },
+  {
+   "unit": 5,
+   "tu": "exhilarating",
+   "loai": "adj",
+   "am": "/ɪɡˈzɪləreɪtɪŋ/",
+   "nghia": "đầy phấn khích"
+  },
+  {
+   "unit": 5,
+   "tu": "experience",
+   "loai": "n",
+   "am": "/ɪkˈspɪəriəns/",
+   "nghia": "sự trải nghiệm"
+  },
+  {
+   "unit": 5,
+   "tu": "explore",
+   "loai": "v",
+   "am": "/ɪkˈsplɔː/",
+   "nghia": "khám phá, tìm tòi và học hỏi"
+  },
+  {
+   "unit": 5,
+   "tu": "fauna",
+   "loai": "n",
+   "am": "/ˈfɔːnə/",
+   "nghia": "tất cả động vật của một khu vực"
+  },
+  {
+   "unit": 5,
+   "tu": "flora",
+   "loai": "n",
+   "am": "/ˈflɔːrə/",
+   "nghia": "tất cả thực vật của một khu vực"
+  },
+  {
+   "unit": 5,
+   "tu": "lack",
+   "loai": "v",
+   "am": "/læk/",
+   "nghia": "thiếu"
+  },
+  {
+   "unit": 5,
+   "tu": "learn by rote",
+   "loai": "",
+   "am": "/lɜːn baɪ rəʊt/",
+   "nghia": "học vẹt"
+  },
+  {
+   "unit": 5,
+   "tu": "memorable",
+   "loai": "adj",
+   "am": "/ˈmemərəbl/",
+   "nghia": "đáng nhớ"
+  },
+  {
+   "unit": 5,
+   "tu": "performance",
+   "loai": "n",
+   "am": "/pəˈfɔːməns/",
+   "nghia": "buổi biểu diễn"
+  },
+  {
+   "unit": 5,
+   "tu": "seabed",
+   "loai": "n",
+   "am": "/ˈsiːbed/",
+   "nghia": "đáy biển"
+  },
+  {
+   "unit": 5,
+   "tu": "snorkelling",
+   "loai": "n",
+   "am": "/ˈsnɔːkəlɪŋ/",
+   "nghia": "môn thể thao bơi lặn dưới nước có bộ lặn và ống thở"
+  },
+  {
+   "unit": 5,
+   "tu": "theme",
+   "loai": "n",
+   "am": "/θiːm/",
+   "nghia": "chủ đề, đề tài"
+  },
+  {
+   "unit": 5,
+   "tu": "thrilling",
+   "loai": "adj",
+   "am": "/ˈθrɪlɪŋ/",
+   "nghia": "rất phấn khích và rất vui"
+  },
+  {
+   "unit": 5,
+   "tu": "touching",
+   "loai": "adj",
+   "am": "/ˈtʌtʃɪŋ/",
+   "nghia": "gây xúc động, tạo cảm giác đồng cảm"
+  },
+  {
+   "unit": 5,
+   "tu": "tribal dance",
+   "loai": "",
+   "am": "/ˈtraɪbl dɑːns/",
+   "nghia": "điệu múa của bộ tộc"
+  },
+  {
+   "unit": 5,
+   "tu": "unpleasant",
+   "loai": "adj",
+   "am": "/ʌnˈpleznt/",
+   "nghia": "không thoải mái, không vui vẻ"
+  },
+  {
+   "unit": 6,
+   "tu": "democratic",
+   "loai": "adj",
+   "am": "/ˌdeməˈkrætɪk/",
+   "nghia": "thuộc dân chủ"
+  },
+  {
+   "unit": 6,
+   "tu": "dependent",
+   "loai": "adj",
+   "am": "/dɪˈpendənt/",
+   "nghia": "lệ thuộc vào"
+  },
+  {
+   "unit": 6,
+   "tu": "dye",
+   "loai": "v",
+   "am": "/daɪ/",
+   "nghia": "nhuộm"
+  },
+  {
+   "unit": 6,
+   "tu": "extended",
+   "loai": "adj",
+   "am": "/ɪkˈstendɪd/",
+   "nghia": "nhiều thế hệ (trong một gia đình)"
+  },
+  {
+   "unit": 6,
+   "tu": "family-oriented",
+   "loai": "adj",
+   "am": "/ˈfæməli ˈɔːrientɪd/",
+   "nghia": "hướng về, coi trọng gia đình"
+  },
+  {
+   "unit": 6,
+   "tu": "gap",
+   "loai": "n",
+   "am": "/ɡæp/",
+   "nghia": "khoảng cách"
+  },
+  {
+   "unit": 6,
+   "tu": "household",
+   "loai": "n",
+   "am": "/ˈhaʊshəʊld/",
+   "nghia": "hộ gia đình"
+  },
+  {
+   "unit": 6,
+   "tu": "lifestyle",
+   "loai": "n",
+   "am": "/ˈlaɪfstaɪl/",
+   "nghia": "lối sống"
+  },
+  {
+   "unit": 6,
+   "tu": "memorise",
+   "loai": "v",
+   "am": "/ˈmeməraɪz/",
+   "nghia": "ghi nhớ"
+  },
+  {
+   "unit": 6,
+   "tu": "monk",
+   "loai": "n",
+   "am": "/mʌŋk/",
+   "nghia": "nhà sư"
+  },
+  {
+   "unit": 6,
+   "tu": "nuclear",
+   "loai": "adj",
+   "am": "/ˈnjuːkliə/",
+   "nghia": "hai thế hệ (trong một gia đình)"
+  },
+  {
+   "unit": 6,
+   "tu": "opportunity",
+   "loai": "n",
+   "am": "/ˌɒpəˈtjuːnəti/",
+   "nghia": "cơ hội"
+  },
+  {
+   "unit": 6,
+   "tu": "popularity",
+   "loai": "n",
+   "am": "/ˌpɒpjuˈlærəti/",
+   "nghia": "sự phổ biến"
+  },
+  {
+   "unit": 6,
+   "tu": "privacy",
+   "loai": "n",
+   "am": "/ˈprɪvəsi/",
+   "nghia": "sự riêng tư"
+  },
+  {
+   "unit": 6,
+   "tu": "promise",
+   "loai": "n, v",
+   "am": "/ˈprɒmɪs/",
+   "nghia": "lời hứa, hứa"
+  },
+  {
+   "unit": 6,
+   "tu": "pursue",
+   "loai": "v",
+   "am": "/pəˈsjuː/",
+   "nghia": "theo đuổi"
+  },
+  {
+   "unit": 6,
+   "tu": "replace",
+   "loai": "v",
+   "am": "/rɪˈpleɪs/",
+   "nghia": "thay thế"
+  },
+  {
+   "unit": 6,
+   "tu": "take notes",
+   "loai": "",
+   "am": "/teɪk nəʊts/",
+   "nghia": "ghi chép"
+  },
+  {
+   "unit": 6,
+   "tu": "trend",
+   "loai": "n",
+   "am": "/trend/",
+   "nghia": "xu hướng"
+  },
+  {
+   "unit": 6,
+   "tu": "western",
+   "loai": "adj",
+   "am": "/ˈwestən/",
+   "nghia": "thuộc phương Tây"
+  },
+  {
+   "unit": 7,
+   "tu": "access",
+   "loai": "n",
+   "am": "/ˈækses/",
+   "nghia": "tiếp cận, đến được"
+  },
+  {
+   "unit": 7,
+   "tu": "annual",
+   "loai": "adj",
+   "am": "/ˈænjuəl/",
+   "nghia": "(xảy ra) hằng năm"
+  },
+  {
+   "unit": 7,
+   "tu": "biodiversity",
+   "loai": "n",
+   "am": "/ˌbaɪəʊdaɪˈvɜːsəti/",
+   "nghia": "sự đa dạng sinh học"
+  },
+  {
+   "unit": 7,
+   "tu": "coral",
+   "loai": "n, adj",
+   "am": "/ˈkɒrəl/",
+   "nghia": "san hô"
+  },
+  {
+   "unit": 7,
+   "tu": "crazy (about something)",
+   "loai": "adj",
+   "am": "/ˈkreɪzi/",
+   "nghia": "thích mê"
+  },
+  {
+   "unit": 7,
+   "tu": "destination",
+   "loai": "n",
+   "am": "/ˌdestɪˈneɪʃn/",
+   "nghia": "điểm đến"
+  },
+  {
+   "unit": 7,
+   "tu": "ecosystem",
+   "loai": "n",
+   "am": "/ˈiːkəʊsɪstəm/",
+   "nghia": "hệ sinh thái"
+  },
+  {
+   "unit": 7,
+   "tu": "feature",
+   "loai": "n",
+   "am": "/ˈfiːtʃə/",
+   "nghia": "đặc điểm"
+  },
+  {
+   "unit": 7,
+   "tu": "locate",
+   "loai": "v",
+   "am": "/ləʊˈkeɪt/",
+   "nghia": "định vị, đặt ở"
+  },
+  {
+   "unit": 7,
+   "tu": "location",
+   "loai": "n",
+   "am": "/ləʊˈkeɪʃn/",
+   "nghia": "địa điểm, nơi chốn"
+  },
+  {
+   "unit": 7,
+   "tu": "majestic",
+   "loai": "adj",
+   "am": "/məˈdʒestɪk/",
+   "nghia": "uy nghi, tráng lệ"
+  },
+  {
+   "unit": 7,
+   "tu": "occur",
+   "loai": "v",
+   "am": "/əˈkɜː/",
+   "nghia": "xảy ra"
+  },
+  {
+   "unit": 7,
+   "tu": "paradise",
+   "loai": "n",
+   "am": "/ˈpærədaɪs/",
+   "nghia": "thiên đường, nơi đẹp tuyệt trần"
+  },
+  {
+   "unit": 7,
+   "tu": "peak",
+   "loai": "n",
+   "am": "/piːk/",
+   "nghia": "đỉnh, đỉnh núi"
+  },
+  {
+   "unit": 7,
+   "tu": "permission",
+   "loai": "n",
+   "am": "/pəˈmɪʃn/",
+   "nghia": "sự cho phép"
+  },
+  {
+   "unit": 7,
+   "tu": "permit",
+   "loai": "v",
+   "am": "/pəˈmɪt/",
+   "nghia": "cho phép"
+  },
+  {
+   "unit": 7,
+   "tu": "possess",
+   "loai": "v",
+   "am": "/pəˈzes/",
+   "nghia": "có, sở hữu"
+  },
+  {
+   "unit": 7,
+   "tu": "support",
+   "loai": "v",
+   "am": "/səˈpɔːt/",
+   "nghia": "ủng hộ, giúp đỡ"
+  },
+  {
+   "unit": 7,
+   "tu": "sustainable",
+   "loai": "adj",
+   "am": "/səˈsteɪnəbl/",
+   "nghia": "bền vững"
+  },
+  {
+   "unit": 7,
+   "tu": "travel destination",
+   "loai": "",
+   "am": "/ˈtrævl ˌdestɪˈneɪʃn/",
+   "nghia": "điểm đến du lịch"
+  },
+  {
+   "unit": 7,
+   "tu": "urgent",
+   "loai": "adj",
+   "am": "/ˈɜːdʒənt/",
+   "nghia": "gấp, cấp bách"
+  },
+  {
+   "unit": 8,
+   "tu": "agency",
+   "loai": "n",
+   "am": "/ˈeɪdʒənsi/",
+   "nghia": "hãng (du lịch)"
+  },
+  {
+   "unit": 8,
+   "tu": "agent",
+   "loai": "n",
+   "am": "/ˈeɪdʒənt/",
+   "nghia": "nhân viên hãng"
+  },
+  {
+   "unit": 8,
+   "tu": "brochure",
+   "loai": "n",
+   "am": "/ˈbrəʊʃə/",
+   "nghia": "quyển quảng cáo (du lịch)"
+  },
+  {
+   "unit": 8,
+   "tu": "domestic tourism",
+   "loai": "",
+   "am": "/dəˈmestɪk tʊərɪzəm/",
+   "nghia": "du lịch trong nước"
+  },
+  {
+   "unit": 8,
+   "tu": "estimate",
+   "loai": "v",
+   "am": "/ˈestɪmeɪt/",
+   "nghia": "ước tính"
+  },
+  {
+   "unit": 8,
+   "tu": "fixed",
+   "loai": "adj",
+   "am": "/fɪkst/",
+   "nghia": "cố định"
+  },
+  {
+   "unit": 8,
+   "tu": "food tourism",
+   "loai": "",
+   "am": "/fuːd ˈtʊərɪzəm/",
+   "nghia": "du lịch ẩm thực"
+  },
+  {
+   "unit": 8,
+   "tu": "graveyard",
+   "loai": "n",
+   "am": "/ˈɡreɪvjɑːd/",
+   "nghia": "nghĩa địa"
+  },
+  {
+   "unit": 8,
+   "tu": "holidaymaker",
+   "loai": "n",
+   "am": "/ˈhɒlədeɪmeɪkə/",
+   "nghia": "người đi nghỉ"
+  },
+  {
+   "unit": 8,
+   "tu": "homestay",
+   "loai": "n",
+   "am": "/ˈhəʊmsteɪ/",
+   "nghia": "nhà trọ"
+  },
+  {
+   "unit": 8,
+   "tu": "hop-on hop-off",
+   "loai": "n",
+   "am": "/hɒp ɒn hɒp ɒf/",
+   "nghia": "(tour) bằng xe buýt có thể lên, xuống tại nhiều điểm"
+  },
+  {
+   "unit": 8,
+   "tu": "hunt",
+   "loai": "v",
+   "am": "/hʌnt/",
+   "nghia": "săn tìm"
+  },
+  {
+   "unit": 8,
+   "tu": "itinerary",
+   "loai": "n",
+   "am": "/aɪˈtɪnərəri/",
+   "nghia": "lịch trình"
+  },
+  {
+   "unit": 8,
+   "tu": "loft",
+   "loai": "n",
+   "am": "/lɒft/",
+   "nghia": "gác mái"
+  },
+  {
+   "unit": 8,
+   "tu": "low season",
+   "loai": "n",
+   "am": "/ˈləʊ siːzn/",
+   "nghia": "mùa (du lịch) vắng khách"
+  },
+  {
+   "unit": 8,
+   "tu": "online app (application)",
+   "loai": "",
+   "am": "/ˌɒnˈlaɪn æp/ (/ˌæplɪˈkeɪʃn/)",
+   "nghia": "ứng dụng trên mạng"
+  },
+  {
+   "unit": 8,
+   "tu": "package holiday",
+   "loai": "n",
+   "am": "/ˈpækɪdʒ hɒlədeɪ/",
+   "nghia": "kì nghỉ trọn gói"
+  },
+  {
+   "unit": 8,
+   "tu": "ruinous",
+   "loai": "adj",
+   "am": "/ˈruːɪnəs/",
+   "nghia": "đổ nát"
+  },
+  {
+   "unit": 8,
+   "tu": "self-guided",
+   "loai": "",
+   "am": "/ˌself ˈɡaɪdɪd/",
+   "nghia": "tự tổ chức"
+  },
+  {
+   "unit": 8,
+   "tu": "shopping tourism",
+   "loai": "",
+   "am": "/ˈʃɒpɪŋ ˈtʊərɪzəm/",
+   "nghia": "du lịch mua sắm"
+  },
+  {
+   "unit": 8,
+   "tu": "smooth",
+   "loai": "adj",
+   "am": "/smuːð/",
+   "nghia": "trôi chảy"
+  },
+  {
+   "unit": 8,
+   "tu": "wander",
+   "loai": "v",
+   "am": "/ˈwɒndə/",
+   "nghia": "dạo chơi"
+  },
+  {
+   "unit": 8,
+   "tu": "world-famous",
+   "loai": "adj",
+   "am": "/ˌwɜːld ˈfeɪməs/",
+   "nghia": "nổi tiếng thế giới"
+  },
+  {
+   "unit": 8,
+   "tu": "work out",
+   "loai": "",
+   "am": "/wɜːk aʊt/",
+   "nghia": "soạn thảo, lên (kế hoạch)"
+  },
+  {
+   "unit": 9,
+   "tu": "bilingual",
+   "loai": "adj",
+   "am": "/baɪˈlɪŋɡwəl/",
+   "nghia": "sử dụng được hai ngôn ngữ"
+  },
+  {
+   "unit": 9,
+   "tu": "borrowed word",
+   "loai": "",
+   "am": "/ˈbɒrəʊd wɜːd/",
+   "nghia": "từ mượn"
+  },
+  {
+   "unit": 9,
+   "tu": "concentric",
+   "loai": "adj",
+   "am": "/kənˈsentrɪk/",
+   "nghia": "đồng tâm"
+  },
+  {
+   "unit": 9,
+   "tu": "consist",
+   "loai": "v",
+   "am": "/kənˈsɪst/",
+   "nghia": "bao gồm"
+  },
+  {
+   "unit": 9,
+   "tu": "copy",
+   "loai": "v",
+   "am": "/ˈkɒpi/",
+   "nghia": "chép lại"
+  },
+  {
+   "unit": 9,
+   "tu": "establish",
+   "loai": "v",
+   "am": "/ɪˈstæblɪʃ/",
+   "nghia": "thành lập"
+  },
+  {
+   "unit": 9,
+   "tu": "exchange student",
+   "loai": "",
+   "am": "/ɪksˈtʃeɪndʒ stjuːdnt/",
+   "nghia": "học sinh trao đổi"
+  },
+  {
+   "unit": 9,
+   "tu": "Expanding Circle",
+   "loai": "",
+   "am": "/ɪkˈspændɪŋ sɜːkl/",
+   "nghia": "vòng tròn mở rộng"
+  },
+  {
+   "unit": 9,
+   "tu": "first language",
+   "loai": "n",
+   "am": "/ˌfɜːst ˈlæŋɡwɪdʒ/",
+   "nghia": "ngôn ngữ thứ nhất"
+  },
+  {
+   "unit": 9,
+   "tu": "fluent",
+   "loai": "adj",
+   "am": "/ˈfluːənt/",
+   "nghia": "trôi chảy; thành thạo"
+  },
+  {
+   "unit": 9,
+   "tu": "go over",
+   "loai": "",
+   "am": "/ɡəʊ ˈəʊvə/",
+   "nghia": "ôn tập lại"
+  },
+  {
+   "unit": 9,
+   "tu": "immigrant",
+   "loai": "n",
+   "am": "/ˈɪmɪɡrənt/",
+   "nghia": "người nhập cư"
+  },
+  {
+   "unit": 9,
+   "tu": "Inner Circle",
+   "loai": "",
+   "am": "/ˌɪnə ˈsɜːkl/",
+   "nghia": "vòng tròn bên trong"
+  },
+  {
+   "unit": 9,
+   "tu": "look up",
+   "loai": "",
+   "am": "/lʊk ʌp/",
+   "nghia": "tra (từ điển)"
+  },
+  {
+   "unit": 9,
+   "tu": "mean",
+   "loai": "v",
+   "am": "/miːn/",
+   "nghia": "nghĩa là"
+  },
+  {
+   "unit": 9,
+   "tu": "model",
+   "loai": "n",
+   "am": "/ˈmɒdl/",
+   "nghia": "mô hình"
+  },
+  {
+   "unit": 9,
+   "tu": "official language",
+   "loai": "n",
+   "am": "/əˌfɪʃl ˈlæŋɡwɪdʒ/",
+   "nghia": "ngôn ngữ chính thức"
+  },
+  {
+   "unit": 9,
+   "tu": "Outer Circle",
+   "loai": "",
+   "am": "/ˌaʊtə ˈsɜːkl/",
+   "nghia": "vòng tròn bên ngoài"
+  },
+  {
+   "unit": 9,
+   "tu": "pick up",
+   "loai": "",
+   "am": "/pɪk ʌp/",
+   "nghia": "học (ngôn ngữ tự nhiên)"
+  },
+  {
+   "unit": 9,
+   "tu": "propose",
+   "loai": "v",
+   "am": "/prəˈpəʊz/",
+   "nghia": "đề xuất"
+  },
+  {
+   "unit": 9,
+   "tu": "second language",
+   "loai": "n",
+   "am": "/ˌsekənd ˈlæŋɡwɪdʒ/",
+   "nghia": "ngôn ngữ thứ hai"
+  },
+  {
+   "unit": 9,
+   "tu": "standard",
+   "loai": "n",
+   "am": "/ˈstændəd/",
+   "nghia": "chuẩn mực"
+  },
+  {
+   "unit": 9,
+   "tu": "translate",
+   "loai": "v",
+   "am": "/trænzˈleɪt/",
+   "nghia": "dịch"
+  },
+  {
+   "unit": 9,
+   "tu": "variety",
+   "loai": "n",
+   "am": "/vəˈraɪəti/",
+   "nghia": "biến thể"
+  },
+  {
+   "unit": 9,
+   "tu": "vocabulary",
+   "loai": "n",
+   "am": "/vəˈkæbjələri/",
+   "nghia": "từ vựng"
+  },
+  {
+   "unit": 10,
+   "tu": "affect",
+   "loai": "v",
+   "am": "/əˈfekt/",
+   "nghia": "gây ảnh hưởng"
+  },
+  {
+   "unit": 10,
+   "tu": "appreciate",
+   "loai": "v",
+   "am": "/əˈpriːʃieɪt/",
+   "nghia": "đánh giá cao"
+  },
+  {
+   "unit": 10,
+   "tu": "climate change",
+   "loai": "n",
+   "am": "/ˈklaɪmət tʃeɪndʒ/",
+   "nghia": "biến đổi khí hậu"
+  },
+  {
+   "unit": 10,
+   "tu": "droppings",
+   "loai": "n",
+   "am": "/ˈdrɒpɪŋz/",
+   "nghia": "phân (động vật)"
+  },
+  {
+   "unit": 10,
+   "tu": "essential",
+   "loai": "adj",
+   "am": "/ɪˈsenʃl/",
+   "nghia": "vô cùng quan trọng"
+  },
+  {
+   "unit": 10,
+   "tu": "ecological balance",
+   "loai": "",
+   "am": "/ˌiːkəˈlɒdʒɪkl ˈbæləns/",
+   "nghia": "cân bằng sinh thái"
+  },
+  {
+   "unit": 10,
+   "tu": "fascinating",
+   "loai": "adj",
+   "am": "/ˈfæsɪneɪtɪŋ/",
+   "nghia": "rất thú vị và hấp dẫn"
+  },
+  {
+   "unit": 10,
+   "tu": "fertiliser",
+   "loai": "n",
+   "am": "/ˈfɜːtəlaɪzə/",
+   "nghia": "phân bón"
+  },
+  {
+   "unit": 10,
+   "tu": "food chain",
+   "loai": "n",
+   "am": "/ˈfuːd tʃeɪn/",
+   "nghia": "chuỗi thức ăn"
+  },
+  {
+   "unit": 10,
+   "tu": "grassland",
+   "loai": "n",
+   "am": "/ˈɡrɑːslænd/",
+   "nghia": "khu vực đồng cỏ"
+  },
+  {
+   "unit": 10,
+   "tu": "habitat",
+   "loai": "n",
+   "am": "/ˈhæbɪtæt/",
+   "nghia": "môi trường sống của động thực vật"
+  },
+  {
+   "unit": 10,
+   "tu": "harm",
+   "loai": "v",
+   "am": "/hɑːm/",
+   "nghia": "làm hại"
+  },
+  {
+   "unit": 10,
+   "tu": "landform",
+   "loai": "n",
+   "am": "/ˈlændfɔːm/",
+   "nghia": "dạng địa hình, địa mạo"
+  },
+  {
+   "unit": 10,
+   "tu": "nature reserve",
+   "loai": "n",
+   "am": "/ˈneɪtʃə rɪzɜːv/",
+   "nghia": "khu bảo tồn thiên nhiên"
+  },
+  {
+   "unit": 10,
+   "tu": "orbit",
+   "loai": "v",
+   "am": "/ˈɔːbɪt/",
+   "nghia": "quay quanh quỹ đạo"
+  },
+  {
+   "unit": 10,
+   "tu": "outer space",
+   "loai": "n",
+   "am": "/ˌaʊtə ˈspeɪs/",
+   "nghia": "ngoài vũ trụ"
+  },
+  {
+   "unit": 10,
+   "tu": "pesticide",
+   "loai": "n",
+   "am": "/ˈpestɪsaɪd/",
+   "nghia": "thuốc trừ sâu"
+  },
+  {
+   "unit": 10,
+   "tu": "pole",
+   "loai": "n",
+   "am": "/pəʊl/",
+   "nghia": "cực (bắc / nam)"
+  },
+  {
+   "unit": 10,
+   "tu": "threat",
+   "loai": "n",
+   "am": "/θret/",
+   "nghia": "nỗi đe doạ"
+  },
+  {
+   "unit": 10,
+   "tu": "vital",
+   "loai": "adj",
+   "am": "/ˈvaɪtl/",
+   "nghia": "quan trọng mức sống còn"
+  },
+  {
+   "unit": 11,
+   "tu": "3D printer",
+   "loai": "n",
+   "am": "/ˌθriː diː ˈprɪntə/",
+   "nghia": "máy in 3D"
+  },
+  {
+   "unit": 11,
+   "tu": "aluminium",
+   "loai": "n",
+   "am": "/ˌæljəˈmɪniəm/",
+   "nghia": "nhôm"
+  },
+  {
+   "unit": 11,
+   "tu": "camcorder",
+   "loai": "n",
+   "am": "/ˈkæmkɔːdə/",
+   "nghia": "máy quay phim xách tay"
+  },
+  {
+   "unit": 11,
+   "tu": "cardboard",
+   "loai": "n",
+   "am": "/ˈkɑːdbɔːd/",
+   "nghia": "bìa cứng, các tông"
+  },
+  {
+   "unit": 11,
+   "tu": "copper",
+   "loai": "n",
+   "am": "/ˈkɒpə/",
+   "nghia": "đồng"
+  },
+  {
+   "unit": 11,
+   "tu": "e-reader",
+   "loai": "n",
+   "am": "/ˈiː riːdə/",
+   "nghia": "máy đọc sách điện tử"
+  },
+  {
+   "unit": 11,
+   "tu": "leaflet",
+   "loai": "n",
+   "am": "/ˈliːflət/",
+   "nghia": "tờ rơi (để quảng cáo)"
+  },
+  {
+   "unit": 11,
+   "tu": "plastic",
+   "loai": "n",
+   "am": "/ˈplæstɪk/",
+   "nghia": "chất dẻo"
+  },
+  {
+   "unit": 11,
+   "tu": "portable",
+   "loai": "adj",
+   "am": "/ˈpɔːtəbl/",
+   "nghia": "có thể mang theo, xách tay"
+  },
+  {
+   "unit": 11,
+   "tu": "portable music player",
+   "loai": "",
+   "am": "/ˈpɔːtəbl ˈmjuːzɪk ˌpleɪə/",
+   "nghia": "máy nghe nhạc cầm tay"
+  },
+  {
+   "unit": 11,
+   "tu": "robotic vacuum cleaner",
+   "loai": "",
+   "am": "/rəʊˈbɒtɪk ˈvækjuːm ˌkliːnə/",
+   "nghia": "robot hút bụi tự động"
+  },
+  {
+   "unit": 11,
+   "tu": "rubber",
+   "loai": "n",
+   "am": "/ˈrʌbə(r)/",
+   "nghia": "cao su"
+  },
+  {
+   "unit": 11,
+   "tu": "self-portrait",
+   "loai": "n",
+   "am": "/ˌself ˈpɔːtreɪt/",
+   "nghia": "ảnh chân dung tự chụp"
+  },
+  {
+   "unit": 11,
+   "tu": "smartwatch",
+   "loai": "n",
+   "am": "/ˈsmɑːtwɒtʃ/",
+   "nghia": "đồng hồ thông minh"
+  },
+  {
+   "unit": 11,
+   "tu": "steel",
+   "loai": "n",
+   "am": "/stiːl/",
+   "nghia": "thép"
+  },
+  {
+   "unit": 11,
+   "tu": "stylish",
+   "loai": "adj",
+   "am": "/ˈstaɪlɪʃ/",
+   "nghia": "hợp thời trang, kiểu cách"
+  },
+  {
+   "unit": 11,
+   "tu": "suck",
+   "loai": "v",
+   "am": "/sʌk/",
+   "nghia": "hút"
+  },
+  {
+   "unit": 11,
+   "tu": "touchscreen",
+   "loai": "n",
+   "am": "/ˈtʌtʃskriːn/",
+   "nghia": "màn hình cảm ứng"
+  },
+  {
+   "unit": 11,
+   "tu": "virtual",
+   "loai": "adj",
+   "am": "/ˈvɜːtʃuəl/",
+   "nghia": "ảo"
+  },
+  {
+   "unit": 11,
+   "tu": "window shade",
+   "loai": "n",
+   "am": "/ˈwɪndəʊ ʃeɪd/",
+   "nghia": "mành cửa sổ"
+  },
+  {
+   "unit": 11,
+   "tu": "wireless",
+   "loai": "adj",
+   "am": "/ˈwaɪələs/",
+   "nghia": "không dây, vô tuyến"
+  },
+  {
+   "unit": 12,
+   "tu": "agriculture engineering",
+   "loai": "",
+   "am": "/ˈæɡrɪkʌltʃə ˌendʒɪˈnɪərɪŋ/",
+   "nghia": "ngành kĩ sư nông nghiệp"
+  },
+  {
+   "unit": 12,
+   "tu": "assembly worker",
+   "loai": "n",
+   "am": "/əˈsembli ˈwɜːkə/",
+   "nghia": "công nhân dây chuyền"
+  },
+  {
+   "unit": 12,
+   "tu": "bartender",
+   "loai": "n",
+   "am": "/ˈbɑːtendə/",
+   "nghia": "thợ pha chế đồ uống có cồn"
+  },
+  {
+   "unit": 12,
+   "tu": "career",
+   "loai": "n",
+   "am": "/kəˈrɪə/",
+   "nghia": "sự nghiệp"
+  },
+  {
+   "unit": 12,
+   "tu": "cashier",
+   "loai": "n",
+   "am": "/kæˈʃɪə/",
+   "nghia": "thu ngân"
+  },
+  {
+   "unit": 12,
+   "tu": "decisive",
+   "loai": "adj",
+   "am": "/dɪˈsaɪsɪv/",
+   "nghia": "quyết đoán"
+  },
+  {
+   "unit": 12,
+   "tu": "demanding",
+   "loai": "adj",
+   "am": "/dɪˈmɑːndɪŋ/",
+   "nghia": "(yêu cầu) khắt khe, phức tạp"
+  },
+  {
+   "unit": 12,
+   "tu": "fabric",
+   "loai": "n",
+   "am": "/ˈfæbrɪk/",
+   "nghia": "vải vóc"
+  },
+  {
+   "unit": 12,
+   "tu": "garment worker",
+   "loai": "",
+   "am": "/ˈɡɑːmənt ˈwɜːkə/",
+   "nghia": "công nhân may"
+  },
+  {
+   "unit": 12,
+   "tu": "hand-eye coordination",
+   "loai": "",
+   "am": "/hænd aɪ kəʊˌɔːdɪˈneɪʃn/",
+   "nghia": "sự phối hợp tay và mắt"
+  },
+  {
+   "unit": 12,
+   "tu": "hands-on",
+   "loai": "adj",
+   "am": "/ˌhændz ˈɒn/",
+   "nghia": "có tính thực tiễn, thực hành"
+  },
+  {
+   "unit": 12,
+   "tu": "inquiring",
+   "loai": "adj",
+   "am": "/ɪnˈkwaɪərɪŋ/",
+   "nghia": "ham học hỏi, tìm tòi"
+  },
+  {
+   "unit": 12,
+   "tu": "knowledgeable",
+   "loai": "adj",
+   "am": "/ˈnɒlɪdʒəbl/",
+   "nghia": "am hiểu, thông thạo"
+  },
+  {
+   "unit": 12,
+   "tu": "mechanic",
+   "loai": "n",
+   "am": "/məˈkænɪk/",
+   "nghia": "thợ sửa chữa"
+  },
+  {
+   "unit": 12,
+   "tu": "orientation",
+   "loai": "n",
+   "am": "/ˌɔːriənˈteɪʃn/",
+   "nghia": "sự định hướng"
+  },
+  {
+   "unit": 12,
+   "tu": "repetitive",
+   "loai": "adj",
+   "am": "/rɪˈpetətɪv/",
+   "nghia": "lặp đi lặp lại"
+  },
+  {
+   "unit": 12,
+   "tu": "rewarding",
+   "loai": "adj",
+   "am": "/rɪˈwɔːdɪŋ/",
+   "nghia": "bổ ích, xứng đáng"
+  },
+  {
+   "unit": 12,
+   "tu": "sew",
+   "loai": "v",
+   "am": "/səʊ/",
+   "nghia": "khâu, may vá"
+  },
+  {
+   "unit": 12,
+   "tu": "software engineer",
+   "loai": "n",
+   "am": "/ˈsɒftweər endʒɪˈnɪə/",
+   "nghia": "kĩ sư phần mềm"
+  },
+  {
+   "unit": 12,
+   "tu": "surgeon",
+   "loai": "n",
+   "am": "/ˈsɜːdʒən/",
+   "nghia": "bác sĩ phẫu thuật"
+  },
+  {
+   "unit": 12,
+   "tu": "vocational",
+   "loai": "adj",
+   "am": "/vəʊˈkeɪʃənl/",
+   "nghia": "thuộc về nghề nghiệp, hướng nghiệp"
+  },
+  {
+   "unit": 12,
+   "tu": "well-paid",
+   "loai": "adj",
+   "am": "/ˌwel ˈpeɪd/",
+   "nghia": "được trả lương cao"
+  }
+ ]
+}
