@@ -2,7 +2,7 @@
  "nguon": "dethikhtn9",
  "mon": "Khoa học tự nhiên",
  "ten": "Đề thi Khoa học tự nhiên 9",
- "ban": 4,
+ "ban": 8,
  "cac_bai": [
   {
    "chuong": "Giữa học kì 1",
@@ -9280,6 +9280,348 @@
    ]
   },
   {
+   "chuong": "Cuối học kì 1",
+   "bai": "Đề cương học kì 1: Vật lí",
+   "de_thi": {
+    "ma": "K9CK1-DC1",
+    "nguon_goc": "loigiaihay.com, đăng 19/11/2024"
+   },
+   "cac_cau": [
+    {
+     "ma": "K9CK1-DC1.C1",
+     "nhan": "Câu 1",
+     "phan": "Phần 1. Trắc nghiệm",
+     "nhom": "",
+     "trung": "K9CK1-5.C1"
+    },
+    {
+     "ma": "K9CK1-DC1.C2",
+     "nhan": "Câu 2",
+     "phan": "Phần 1. Trắc nghiệm",
+     "nhom": "",
+     "trung": "K9CK1-5.C2"
+    },
+    {
+     "ma": "K9CK1-DC1.C3",
+     "nhan": "Câu 3",
+     "phan": "Phần 1. Trắc nghiệm",
+     "nhom": "",
+     "trung": "K9GK1-5.C28"
+    },
+    {
+     "ma": "K9CK1-DC1.C4",
+     "nhan": "Câu 4",
+     "phan": "Phần 1. Trắc nghiệm",
+     "nhom": "",
+     "trung": "K9CK1-5.C4"
+    },
+    {
+     "ma": "K9CK1-DC1.C5",
+     "nhan": "Câu 5",
+     "phan": "Phần 1. Trắc nghiệm",
+     "nhom": "",
+     "trung": "K9CK1-5.C5"
+    },
+    {
+     "ma": "K9CK1-DC1.C6",
+     "nhan": "Câu 6",
+     "phan": "Phần 1. Trắc nghiệm",
+     "nhom": "",
+     "trung": "K9CK1-5.C6"
+    },
+    {
+     "ma": "K9CK1-DC1.C7",
+     "nhan": "Câu 7",
+     "phan": "Phần 1. Trắc nghiệm",
+     "nhom": "",
+     "trung": "K9CK1-5.C7"
+    },
+    {
+     "ma": "K9CK1-DC1.C8",
+     "nhan": "Câu 8",
+     "phan": "Phần 1. Trắc nghiệm",
+     "nhom": "",
+     "trung": "K9CK1-4.C14"
+    },
+    {
+     "ma": "K9CK1-DC1.C9",
+     "nhan": "Câu 9",
+     "phan": "Phần 1. Trắc nghiệm",
+     "nhom": "",
+     "trung": "K9CK1-5.C9"
+    },
+    {
+     "ma": "K9CK1-DC1.C10",
+     "nhan": "Câu 10",
+     "phan": "Phần 1. Trắc nghiệm",
+     "nhom": "",
+     "trung": "K9CK1-5.C10"
+    },
+    {
+     "ma": "K9CK1-DC1.TL1",
+     "nhan": "Câu 1",
+     "phan": "Phần 2. Tự luận",
+     "nhom": "Câu 1. Tia sáng đỏ chiếu từ không khí đến mặt nước với góc tới i = 60°. Biết chiết suất của nước với tia sáng đỏ là 1,325, chiết suất của không khí lấy bằng 1.",
+     "trung": "K9CK1-5.TL1"
+    },
+    {
+     "ma": "K9CK1-DC1.TL2a",
+     "nhan": "Câu 2a",
+     "phan": "Phần 2. Tự luận",
+     "nhom": "Câu 2. Trong siêu thị, cô gái đẩy xe hàng với một lực F = 50 N theo phương nằm ngang trên quãng đường dài s = 15 m.",
+     "trung": "K9GK1-5.TL1a"
+    },
+    {
+     "ma": "K9CK1-DC1.TL2b",
+     "nhan": "Câu 2b",
+     "phan": "Phần 2. Tự luận",
+     "nhom": "Câu 2. Trong siêu thị, cô gái đẩy xe hàng với một lực F = 50 N theo phương nằm ngang trên quãng đường dài s = 15 m.",
+     "trung": "K9CK1-5.TL2b"
+    },
+    {
+     "ma": "K9CK1-DC1.TL2c",
+     "nhan": "Câu 2c",
+     "phan": "Phần 2. Tự luận",
+     "nhom": "Câu 2. Trong siêu thị, cô gái đẩy xe hàng với một lực F = 50 N theo phương nằm ngang trên quãng đường dài s = 15 m.",
+     "trung": "K9CK1-5.TL2c"
+    },
+    {
+     "ma": "K9CK1-DC1.TL3",
+     "nhan": "Câu 3",
+     "phan": "Phần 2. Tự luận",
+     "nhom": "Câu 3. Đặt vào hai đầu một điện trở R một hiệu điện thế U = 12 V, khi đó cường độ dòng điện chạy qua điện trở là 1,2 A.",
+     "de": "Câu 3. Đặt vào hai đầu một điện trở R một hiệu điện thế U = 12 V, khi đó cường độ dòng điện chạy qua điện trở là 1,2 A.\nNếu giữ nguyên hiệu điện thế nhưng muốn cường độ dòng điện qua điện trở là 0,8 A thì phải tăng điện trở thêm một lượng là bao nhiêu (theo Ω)?",
+     "dang": "CAU_NHO",
+     "dap_an": "5 Ω (R₁ = 10 Ω, R₂ = 15 Ω).",
+     "loai_dap_an": "DAP_SO",
+     "bai_sgk": 11,
+     "ghep": {
+      "kieu": "BIEU_THUC",
+      "sao": 3,
+      "hoi": "Câu 3. Đặt vào hai đầu một điện trở R một hiệu điện thế U = 12 V, khi đó cường độ dòng điện chạy qua điện trở là 1,2 A.\nNếu giữ nguyên hiệu điện thế nhưng muốn cường độ dòng điện qua điện trở là 0,8 A thì phải tăng điện trở thêm một lượng là bao nhiêu (theo Ω)?",
+      "dap": [
+       "5",
+       "5Ω"
+      ],
+      "phim": [
+       "Ω"
+      ],
+      "nhieu": [
+       "V",
+       "A"
+      ],
+      "loi_giai": [
+       "Điện trở ban đầu: R₁ = U : I₁ = 12 : 1,2 = 10 (Ω)",
+       "Điện trở cần có: R₂ = U : I₂ = 12 : 0,8 = 15 (Ω)",
+       "Phải tăng thêm: R₂ − R₁ = 15 − 10 = 5 (Ω)"
+      ]
+     }
+    },
+    {
+     "ma": "K9CK1-DC1.TL4",
+     "nhan": "Câu 4",
+     "phan": "Phần 2. Tự luận",
+     "nhom": "Câu 4. Vì sao khi cho nam châm quay trước một cuộn dây dẫn kín như thí nghiệm ở hình dưới đây thì trong cuộn dây xuất hiện dòng điện cảm ứng?",
+     "de": "Câu 4. Vì sao khi cho nam châm quay trước một cuộn dây dẫn kín như thí nghiệm ở hình dưới đây thì trong cuộn dây xuất hiện dòng điện cảm ứng?",
+     "dang": "CAU_NHO",
+     "dap_an": "Khi nam châm quay, số đường sức từ xuyên qua tiết diện cuộn dây tăng, giảm luân phiên (biến thiên). Số đường sức từ xuyên qua tiết diện cuộn dây dẫn kín biến thiên thì trong cuộn dây xuất hiện dòng điện cảm ứng.",
+     "loai_dap_an": "LOI_GIAI",
+     "bai_sgk": 14,
+     "hinh": [
+      "dethikhtn9/K9CK1-DC1.TL4.webp"
+     ],
+     "ghep": {
+      "kieu": "O",
+      "sao": 2,
+      "hoi": "Câu 4. Vì sao khi cho nam châm quay trước một cuộn dây dẫn kín như thí nghiệm ở hình dưới đây thì trong cuộn dây xuất hiện dòng điện cảm ứng?",
+      "dong": [
+       {
+        "chu": "Khi nam châm quay, số đường sức từ xuyên qua tiết diện cuộn dây {0}",
+        "o": [
+         {
+          "dung": [
+           "tăng, giảm luân phiên"
+          ],
+          "sai": [
+           "luôn giữ không đổi",
+           "tăng đều mãi, không giảm"
+          ]
+         }
+        ]
+       },
+       {
+        "chu": "Trong cuộn dây dẫn kín xuất hiện dòng điện cảm ứng khi số đường sức từ xuyên qua tiết diện cuộn dây {0}",
+        "o": [
+         {
+          "dung": [
+           "biến thiên"
+          ],
+          "sai": [
+           "rất lớn nhưng không đổi",
+           "bằng không"
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "ghi_chu": "Lời giải in dùng từ thông, định luật Faraday, suất điện động cảm ứng (ngoài SGK KHTN 9). Viết theo SGK Bài 14: số đường sức từ xuyên qua tiết diện cuộn dây biến thiên."
+    },
+    {
+     "ma": "K9CK1-DC1.TL5",
+     "nhan": "Câu 5",
+     "phan": "Phần 2. Tự luận",
+     "nhom": "Câu 5. Tại sao đốt nhiên liệu hoá thạch có hại cho môi trường?",
+     "de": "Câu 5. Tại sao đốt nhiên liệu hoá thạch có hại cho môi trường?\nChọn các lí do đúng.\nCó thể có nhiều phương án đúng, chọn hết các phương án đúng.",
+     "dang": "CAU_NHO",
+     "dap_an": "Đốt nhiên liệu hoá thạch thải ra khí CO₂ gây hiệu ứng nhà kính (Trái Đất nóng lên, băng ở hai cực tan, nước biển dâng, biến đổi khí hậu); thải ra các khí CO, NO, NO₂, SO₂ gây ô nhiễm không khí, hại sức khoẻ con người; tạo ra chất thải rắn gây ô nhiễm môi trường.",
+     "loai_dap_an": "LOI_GIAI",
+     "bai_sgk": 16,
+     "ghep": {
+      "kieu": "CHON",
+      "sao": 1,
+      "hoi": "Câu 5. Tại sao đốt nhiên liệu hoá thạch có hại cho môi trường?\nChọn các lí do đúng.\nCó thể có nhiều phương án đúng, chọn hết các phương án đúng.",
+      "cac": [
+       "Thải ra khí CO₂ gây hiệu ứng nhà kính, làm Trái Đất nóng lên, biến đổi khí hậu",
+       "Thải ra các khí CO, NO, NO₂, SO₂ gây ô nhiễm không khí, hại sức khoẻ con người",
+       "Tạo ra chất thải rắn, gây ô nhiễm môi trường xung quanh",
+       "Làm giảm lượng khí CO₂ trong không khí, khiến cây xanh thiếu nguyên liệu quang hợp",
+       "Làm Trái Đất lạnh đi, khiến băng ở hai cực dày thêm và mực nước biển hạ xuống"
+      ],
+      "dap": [
+       "A",
+       "B",
+       "C"
+      ],
+      "nhieu_dap": true
+     },
+     "ghi_chu": "Câu hỏi mở đổi thành câu chọn nhiều phương án. Ba lí do đúng theo SGK Bài 16 mục II; hai phương án sai nói ngược tác hại (giảm CO₂, Trái Đất lạnh đi)."
+    }
+   ]
+  },
+  {
+   "chuong": "Cuối học kì 1",
+   "bai": "Đề cương học kì 1: Hoá học",
+   "de_thi": {
+    "ma": "K9CK1-DC2",
+    "nguon_goc": "loigiaihay.com, đăng 19/11/2024"
+   },
+   "cac_cau": [
+    {
+     "ma": "K9CK1-DC2.C11",
+     "nhan": "Câu 11",
+     "phan": "Phần 1. Trắc nghiệm",
+     "nhom": "",
+     "trung": "K9CK1-4.C21"
+    },
+    {
+     "ma": "K9CK1-DC2.C12",
+     "nhan": "Câu 12",
+     "phan": "Phần 1. Trắc nghiệm",
+     "nhom": "",
+     "trung": "K9CK1-4.C22"
+    },
+    {
+     "ma": "K9CK1-DC2.C13",
+     "nhan": "Câu 13",
+     "phan": "Phần 1. Trắc nghiệm",
+     "nhom": "",
+     "trung": "K9CK1-4.C23"
+    },
+    {
+     "ma": "K9CK1-DC2.C14",
+     "nhan": "Câu 14",
+     "phan": "Phần 1. Trắc nghiệm",
+     "nhom": "",
+     "trung": "K9CK1-4.C24"
+    },
+    {
+     "ma": "K9CK1-DC2.C15",
+     "nhan": "Câu 15",
+     "phan": "Phần 1. Trắc nghiệm",
+     "nhom": "",
+     "trung": "K9CK1-4.C25"
+    },
+    {
+     "ma": "K9CK1-DC2.C16",
+     "nhan": "Câu 16",
+     "phan": "Phần 1. Trắc nghiệm",
+     "nhom": "",
+     "trung": "K9CK1-5.C20"
+    },
+    {
+     "ma": "K9CK1-DC2.C17",
+     "nhan": "Câu 17",
+     "phan": "Phần 1. Trắc nghiệm",
+     "nhom": "",
+     "trung": "K9CK1-5.C21"
+    },
+    {
+     "ma": "K9CK1-DC2.C18",
+     "nhan": "Câu 18",
+     "phan": "Phần 1. Trắc nghiệm",
+     "nhom": "",
+     "trung": "K9CK1-5.C22"
+    },
+    {
+     "ma": "K9CK1-DC2.C19",
+     "nhan": "Câu 19",
+     "phan": "Phần 1. Trắc nghiệm",
+     "nhom": "",
+     "trung": "K9CK1-5.C23"
+    },
+    {
+     "ma": "K9CK1-DC2.C20",
+     "nhan": "Câu 20",
+     "phan": "Phần 1. Trắc nghiệm",
+     "nhom": "",
+     "trung": "K9CK1-5.C24"
+    },
+    {
+     "ma": "K9CK1-DC2.TL6",
+     "nhan": "Câu 6",
+     "phan": "Phần 2. Tự luận",
+     "nhom": "Câu 6. Để đun sôi 2 L nước (khối lượng 2 kg) từ nhiệt độ ban đầu 25 °C, người ta đốt khí butane với hiệu suất sử dụng nhiệt 40%. Biết nhiệt lượng toả ra khi đốt cháy 1 mol butane là 2878 kJ; nhiệt lượng cần để 1 g nước lỏng tăng thêm 1 °C là 4,2 J.",
+     "trung": "K9CK1-5.TL3"
+    },
+    {
+     "ma": "K9CK1-DC2.TL7a",
+     "nhan": "Câu 7a",
+     "phan": "Phần 2. Tự luận",
+     "nhom": "Câu 7. Ngâm một lá sắt (iron) có khối lượng 2,5 gam trong 25 mL dung dịch CuSO₄ 15% có khối lượng riêng 1,12 g/mL. Sau một thời gian phản ứng, người ta lấy lá sắt ra khỏi dung dịch, rửa nhẹ, làm khô thì cân nặng 2,58 gam.",
+     "trung": "K9CK1-6.TL3a"
+    },
+    {
+     "ma": "K9CK1-DC2.TL7b",
+     "nhan": "Câu 7b",
+     "phan": "Phần 2. Tự luận",
+     "nhom": "Câu 7. Ngâm một lá sắt (iron) có khối lượng 2,5 gam trong 25 mL dung dịch CuSO₄ 15% có khối lượng riêng 1,12 g/mL. Sau một thời gian phản ứng, người ta lấy lá sắt ra khỏi dung dịch, rửa nhẹ, làm khô thì cân nặng 2,58 gam.",
+     "trung": "K9CK1-6.TL3b"
+    },
+    {
+     "ma": "K9CK1-DC2.TL8",
+     "nhan": "Câu 8",
+     "phan": "Phần 2. Tự luận",
+     "nhom": "Câu 8.",
+     "trung": "K9CK1-1.TLN3"
+    },
+    {
+     "ma": "K9CK1-DC2.TL9",
+     "nhan": "Câu 9",
+     "phan": "Phần 2. Tự luận",
+     "nhom": "Câu 9.",
+     "trung": "K9CK1-1.TLN4"
+    },
+    {
+     "ma": "K9CK1-DC2.TL10",
+     "nhan": "Câu 10",
+     "phan": "Phần 2. Tự luận",
+     "nhom": "Câu 10.",
+     "trung": "K9CK1-2.TLN4"
+    }
+   ]
+  },
+  {
    "chuong": "Giữa học kì 2",
    "bai": "Đề giữa kì 2 số 1",
    "de_thi": {
@@ -16083,6 +16425,1582 @@
       "nhieu_dap": true
      },
      "ghi_chu": "Câu hỏi mở, làm thành câu chọn nhiều theo các ví dụ của SGK Bài 48."
+    }
+   ]
+  },
+  {
+   "chuong": "Cuối học kì 2",
+   "bai": "Đề cương học kì 2: Vật lí",
+   "de_thi": {
+    "ma": "K9CK2-DC1",
+    "nguon_goc": "vietjack.com, phần xem trước miễn phí của đề cương ôn tập học kì 2 KHTN 9 Kết nối tri thức (tải 03/12/2026)"
+   },
+   "cac_cau": [
+    {
+     "ma": "K9CK2-DC1.OT1",
+     "nhan": "Câu 1",
+     "phan": "Câu hỏi ôn tập: Tự luận",
+     "nhom": "Câu 1: Đặt vào hai đầu điện trở R = 4 Ω một hiệu điện thế U = 12 V.",
+     "de": "Câu 1: Đặt vào hai đầu điện trở R = 4 Ω một hiệu điện thế U = 12 V.\nTính công suất tiêu thụ của điện trở (theo W).",
+     "dang": "CAU_NHO",
+     "dap_an": "P = 36 W (I = 3 A).",
+     "loai_dap_an": "DAP_SO",
+     "bai_sgk": 13,
+     "ghep": {
+      "kieu": "BIEU_THUC",
+      "sao": 2,
+      "hoi": "Câu 1: Đặt vào hai đầu điện trở R = 4 Ω một hiệu điện thế U = 12 V.\nTính công suất tiêu thụ của điện trở (theo W).",
+      "dap": [
+       "36",
+       "36W"
+      ],
+      "phim": [
+       "W"
+      ],
+      "nhieu": [
+       "J",
+       "A"
+      ],
+      "loi_giai": [
+       "I = U : R = 12 : 4 = 3 (A)",
+       "P = U · I = 12 · 3 = 36 (W)"
+      ]
+     },
+     "ghi_chu": "Trang in \"R = 4 W\" (chữ Ω gõ bằng phông Symbol hiện thành W): đúng là 4 Ω."
+    },
+    {
+     "ma": "K9CK2-DC1.OT2a",
+     "nhan": "Câu 2a",
+     "phan": "Câu hỏi ôn tập: Tự luận",
+     "nhom": "Câu 2: Cho cuộn dây có mắc hai bóng đèn LED song song (ngược cực nhau) vào hai đầu cuộn dây. Một nam châm thẳng đặt trước cuộn dây như hình dưới đây. Hãy cho biết bóng đèn LED có sáng trong mỗi trường hợp sau đây hay không? Giải thích vì sao?",
+     "de": "Câu 2: Cho cuộn dây có mắc hai bóng đèn LED song song (ngược cực nhau) vào hai đầu cuộn dây. Một nam châm thẳng đặt trước cuộn dây như hình dưới đây. Hãy cho biết bóng đèn LED có sáng trong mỗi trường hợp sau đây hay không? Giải thích vì sao?\na) Đặt nam châm đứng yên trước cuộn dây.",
+     "dang": "CAU_NHO",
+     "dap_an": "Đèn không sáng vì số đường sức từ xuyên qua tiết diện cuộn dây không đổi, không có dòng điện cảm ứng.",
+     "loai_dap_an": "LOI_GIAI",
+     "bai_sgk": 14,
+     "hinh": [
+      "dethikhtn9/K9CK2-DC1.OT2.webp"
+     ],
+     "ghep": {
+      "kieu": "O",
+      "sao": 2,
+      "hoi": "Câu 2: Cho cuộn dây có mắc hai bóng đèn LED song song (ngược cực nhau) vào hai đầu cuộn dây. Một nam châm thẳng đặt trước cuộn dây như hình dưới đây. Hãy cho biết bóng đèn LED có sáng trong mỗi trường hợp sau đây hay không? Giải thích vì sao?\na) Đặt nam châm đứng yên trước cuộn dây.",
+      "dong": [
+       {
+        "chu": "Đèn LED {0}",
+        "o": [
+         {
+          "dung": [
+           "không sáng"
+          ],
+          "sai": [
+           "sáng"
+          ],
+          "hai": true
+         }
+        ]
+       },
+       {
+        "chu": "Vì số đường sức từ xuyên qua tiết diện cuộn dây {0}",
+        "o": [
+         {
+          "dung": [
+           "không đổi"
+          ],
+          "sai": [
+           "tăng dần",
+           "giảm dần"
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "ma": "K9CK2-DC1.OT2b",
+     "nhan": "Câu 2b",
+     "phan": "Câu hỏi ôn tập: Tự luận",
+     "nhom": "Câu 2: Cho cuộn dây có mắc hai bóng đèn LED song song (ngược cực nhau) vào hai đầu cuộn dây. Một nam châm thẳng đặt trước cuộn dây như hình dưới đây. Hãy cho biết bóng đèn LED có sáng trong mỗi trường hợp sau đây hay không? Giải thích vì sao?",
+     "de": "Câu 2: Cho cuộn dây có mắc hai bóng đèn LED song song (ngược cực nhau) vào hai đầu cuộn dây. Một nam châm thẳng đặt trước cuộn dây như hình dưới đây. Hãy cho biết bóng đèn LED có sáng trong mỗi trường hợp sau đây hay không? Giải thích vì sao?\nb) Di chuyển nam châm ra xa hoặc lại gần cuộn dây.",
+     "dang": "CAU_NHO",
+     "dap_an": "Đèn sáng vì số đường sức từ xuyên qua tiết diện cuộn dây biến thiên (giảm khi nam châm ra xa, tăng khi lại gần), trong cuộn dây xuất hiện dòng điện cảm ứng.",
+     "loai_dap_an": "LOI_GIAI",
+     "bai_sgk": 14,
+     "hinh": [
+      "dethikhtn9/K9CK2-DC1.OT2.webp"
+     ],
+     "ghep": {
+      "kieu": "O",
+      "sao": 2,
+      "hoi": "Câu 2: Cho cuộn dây có mắc hai bóng đèn LED song song (ngược cực nhau) vào hai đầu cuộn dây. Một nam châm thẳng đặt trước cuộn dây như hình dưới đây. Hãy cho biết bóng đèn LED có sáng trong mỗi trường hợp sau đây hay không? Giải thích vì sao?\nb) Di chuyển nam châm ra xa hoặc lại gần cuộn dây.",
+      "dong": [
+       {
+        "chu": "Đèn LED {0}",
+        "o": [
+         {
+          "dung": [
+           "sáng"
+          ],
+          "sai": [
+           "không sáng"
+          ],
+          "hai": true
+         }
+        ]
+       },
+       {
+        "chu": "Vì số đường sức từ xuyên qua tiết diện cuộn dây {0}",
+        "o": [
+         {
+          "dung": [
+           "giảm khi nam châm ra xa, tăng khi lại gần"
+          ],
+          "sai": [
+           "không đổi",
+           "tăng khi nam châm ra xa, giảm khi lại gần"
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "ma": "K9CK2-DC1.OT2c",
+     "nhan": "Câu 2c",
+     "phan": "Câu hỏi ôn tập: Tự luận",
+     "nhom": "Câu 2: Cho cuộn dây có mắc hai bóng đèn LED song song (ngược cực nhau) vào hai đầu cuộn dây. Một nam châm thẳng đặt trước cuộn dây như hình dưới đây. Hãy cho biết bóng đèn LED có sáng trong mỗi trường hợp sau đây hay không? Giải thích vì sao?",
+     "de": "Câu 2: Cho cuộn dây có mắc hai bóng đèn LED song song (ngược cực nhau) vào hai đầu cuộn dây. Một nam châm thẳng đặt trước cuộn dây như hình dưới đây. Hãy cho biết bóng đèn LED có sáng trong mỗi trường hợp sau đây hay không? Giải thích vì sao?\nc) Xoay nam châm trước cuộn dây.",
+     "dang": "CAU_NHO",
+     "dap_an": "Hai đèn thay phiên nhau sáng vì số đường sức từ xuyên qua tiết diện cuộn dây tăng, giảm luân phiên, trong cuộn dây xuất hiện dòng điện xoay chiều.",
+     "loai_dap_an": "LOI_GIAI",
+     "bai_sgk": 14,
+     "hinh": [
+      "dethikhtn9/K9CK2-DC1.OT2.webp"
+     ],
+     "ghep": {
+      "kieu": "O",
+      "sao": 2,
+      "hoi": "Câu 2: Cho cuộn dây có mắc hai bóng đèn LED song song (ngược cực nhau) vào hai đầu cuộn dây. Một nam châm thẳng đặt trước cuộn dây như hình dưới đây. Hãy cho biết bóng đèn LED có sáng trong mỗi trường hợp sau đây hay không? Giải thích vì sao?\nc) Xoay nam châm trước cuộn dây.",
+      "dong": [
+       {
+        "chu": "Hai đèn LED {0}",
+        "o": [
+         {
+          "dung": [
+           "thay phiên nhau sáng"
+          ],
+          "sai": [
+           "không đèn nào sáng",
+           "cùng sáng liên tục"
+          ]
+         }
+        ]
+       },
+       {
+        "chu": "Vì số đường sức từ xuyên qua tiết diện cuộn dây {0}",
+        "o": [
+         {
+          "dung": [
+           "tăng, giảm luân phiên"
+          ],
+          "sai": [
+           "không đổi theo thời gian",
+           "tăng đều mãi, không giảm"
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "ghi_chu": "Như thí nghiệm 3 Bài 14 (Hình 14.4, hai đèn LED mắc song song, ngược cực)."
+    },
+    {
+     "ma": "K9CK2-DC1.OT3a",
+     "nhan": "Câu 3a",
+     "phan": "Câu hỏi ôn tập: Tự luận",
+     "nhom": "Câu 3: Đưa một cực của nam châm lại gần một cuộn dây dẫn kín. Hãy cho biết trong những trường hợp sau, trường hợp nào có thể tạo ra được dòng điện cảm ứng.",
+     "de": "Câu 3: Đưa một cực của nam châm lại gần một cuộn dây dẫn kín. Hãy cho biết trong những trường hợp sau, trường hợp nào có thể tạo ra được dòng điện cảm ứng.\na. Cho nam châm chuyển động tịnh tiến trong mặt phẳng tiết diện của cuộn dây.",
+     "dang": "CAU_NHO",
+     "bo_may": "đề in chữ và hình không khớp nhau, không xác định được đáp án",
+     "ghi_chu": "Chữ in \"chuyển động tịnh tiến trong mặt phẳng tiết diện\" nhưng hình in vẽ nam châm cắm giữa cuộn dây, mũi tên vòng tròn (quay). Mỗi cách hiểu cho một đáp án; nguồn không có đáp án."
+    },
+    {
+     "ma": "K9CK2-DC1.OT3b",
+     "nhan": "Câu 3b",
+     "phan": "Câu hỏi ôn tập: Tự luận",
+     "nhom": "Câu 3: Đưa một cực của nam châm lại gần một cuộn dây dẫn kín. Hãy cho biết trong những trường hợp sau, trường hợp nào có thể tạo ra được dòng điện cảm ứng.",
+     "de": "Câu 3: Đưa một cực của nam châm lại gần một cuộn dây dẫn kín. Hãy cho biết trong những trường hợp sau, trường hợp nào có thể tạo ra được dòng điện cảm ứng.\nb. Cho nam châm chuyển động đi xuống, chui qua mặt phẳng tiết diện của cuộn dây (hình dưới đây).",
+     "dang": "CAU_NHO",
+     "dap_an": "Có dòng điện cảm ứng vì khi nam châm lại gần rồi đi qua cuộn dây, số đường sức từ xuyên qua tiết diện cuộn dây biến thiên.",
+     "loai_dap_an": "LOI_GIAI",
+     "bai_sgk": 14,
+     "hinh": [
+      "dethikhtn9/K9CK2-DC1.OT3b.webp"
+     ],
+     "ghep": {
+      "kieu": "O",
+      "sao": 2,
+      "hoi": "Câu 3: Đưa một cực của nam châm lại gần một cuộn dây dẫn kín. Hãy cho biết trong những trường hợp sau, trường hợp nào có thể tạo ra được dòng điện cảm ứng.\nb. Cho nam châm chuyển động đi xuống, chui qua mặt phẳng tiết diện của cuộn dây (hình dưới đây).",
+      "dong": [
+       {
+        "chu": "Trong cuộn dây {0}",
+        "o": [
+         {
+          "dung": [
+           "có dòng điện cảm ứng"
+          ],
+          "sai": [
+           "không có dòng điện cảm ứng"
+          ],
+          "hai": true
+         }
+        ]
+       },
+       {
+        "chu": "Vì số đường sức từ xuyên qua tiết diện cuộn dây {0}",
+        "o": [
+         {
+          "dung": [
+           "biến thiên (tăng rồi giảm)"
+          ],
+          "sai": [
+           "giữ không đổi trong lúc đi qua",
+           "luôn bằng không ở mọi chỗ"
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "ma": "K9CK2-DC1.OT4a",
+     "nhan": "Câu 4a",
+     "phan": "Câu hỏi ôn tập: Tự luận",
+     "nhom": "Câu 4: Đặt một hiệu điện thế 12 V vào hai đầu một điện trở 8 Ω.",
+     "de": "Câu 4: Đặt một hiệu điện thế 12 V vào hai đầu một điện trở 8 Ω.\na. Tính công suất toả nhiệt trên điện trở (theo W).",
+     "dang": "CAU_NHO",
+     "dap_an": "P = 18 W.",
+     "loai_dap_an": "DAP_SO",
+     "bai_sgk": 13,
+     "ghep": {
+      "kieu": "BIEU_THUC",
+      "sao": 2,
+      "hoi": "Câu 4: Đặt một hiệu điện thế 12 V vào hai đầu một điện trở 8 Ω.\na. Tính công suất toả nhiệt trên điện trở (theo W).",
+      "dap": [
+       "18",
+       "18W"
+      ],
+      "phim": [
+       "W"
+      ],
+      "nhieu": [
+       "J",
+       "A"
+      ],
+      "loi_giai": [
+       "I = U : R = 12 : 8 = 1,5 (A)",
+       "P = U · I = 12 · 1,5 = 18 (W)"
+      ]
+     }
+    },
+    {
+     "ma": "K9CK2-DC1.OT4b",
+     "nhan": "Câu 4b",
+     "phan": "Câu hỏi ôn tập: Tự luận",
+     "nhom": "Câu 4: Đặt một hiệu điện thế 12 V vào hai đầu một điện trở 8 Ω.",
+     "de": "Câu 4: Đặt một hiệu điện thế 12 V vào hai đầu một điện trở 8 Ω.\nb. Tính nhiệt lượng toả ra trên điện trở sau 1 phút (theo J).",
+     "dang": "CAU_NHO",
+     "dap_an": "Q = 1080 J.",
+     "loai_dap_an": "DAP_SO",
+     "bai_sgk": 13,
+     "ghep": {
+      "kieu": "BIEU_THUC",
+      "sao": 2,
+      "hoi": "Câu 4: Đặt một hiệu điện thế 12 V vào hai đầu một điện trở 8 Ω.\nb. Tính nhiệt lượng toả ra trên điện trở sau 1 phút (theo J).",
+      "dap": [
+       "1080",
+       "1080J"
+      ],
+      "phim": [
+       "J"
+      ],
+      "nhieu": [
+       "W",
+       "N"
+      ],
+      "loi_giai": [
+       "t = 1 phút = 60 s",
+       "Q = P · t = 18 · 60 = 1080 (J)"
+      ]
+     }
+    },
+    {
+     "ma": "K9CK2-DC1.C1",
+     "nhan": "Câu 1",
+     "phan": "Đề minh hoạ, I. Trắc nghiệm khách quan",
+     "nhom": "",
+     "de": "Dòng điện xoay chiều là dòng điện\nA. luân phiên đổi chiều\nB. không đổi\nC. có chiều từ trái qua phải\nD. có một chiều cố định",
+     "dang": "TRAC_NGHIEM",
+     "dap_an": "A",
+     "loai_dap_an": "TN",
+     "bai_sgk": 14,
+     "ghep": {
+      "kieu": "CHON",
+      "sao": 1,
+      "hoi": "Dòng điện xoay chiều là dòng điện",
+      "cac": [
+       "luân phiên đổi chiều",
+       "không đổi",
+       "có chiều từ trái qua phải",
+       "có một chiều cố định"
+      ],
+      "dap": "A"
+     }
+    },
+    {
+     "ma": "K9CK2-DC1.C2",
+     "nhan": "Câu 2",
+     "phan": "Đề minh hoạ, I. Trắc nghiệm khách quan",
+     "nhom": "",
+     "de": "Trong đời sống sinh hoạt, người ta đã ứng dụng tác dụng nhiệt của dòng điện để tạo ra\nA. đèn LED\nB. bàn là điện\nC. đồng hồ quả lắc\nD. mô tơ trong máy bơm nước",
+     "dang": "TRAC_NGHIEM",
+     "dap_an": "B",
+     "loai_dap_an": "TN",
+     "bai_sgk": 15,
+     "ghep": {
+      "kieu": "CHON",
+      "sao": 1,
+      "hoi": "Trong đời sống sinh hoạt, người ta đã ứng dụng tác dụng nhiệt của dòng điện để tạo ra",
+      "cac": [
+       "đèn LED",
+       "bàn là điện",
+       "đồng hồ quả lắc",
+       "mô tơ trong máy bơm nước"
+      ],
+      "dap": "B"
+     }
+    },
+    {
+     "ma": "K9CK2-DC1.C3",
+     "nhan": "Câu 3",
+     "phan": "Đề minh hoạ, I. Trắc nghiệm khách quan",
+     "nhom": "",
+     "de": "Đâu không phải là ưu điểm của năng lượng hoá thạch?\nA. Nguồn sẵn có\nB. Không bị cạn kiệt\nC. Dễ khai thác\nD. Dễ vận chuyển, tích trữ với khối lượng lớn",
+     "dang": "TRAC_NGHIEM",
+     "dap_an": "B",
+     "loai_dap_an": "TN",
+     "bai_sgk": 16,
+     "ghep": {
+      "kieu": "CHON",
+      "sao": 1,
+      "hoi": "Đâu không phải là ưu điểm của năng lượng hoá thạch?",
+      "cac": [
+       "Nguồn sẵn có",
+       "Không bị cạn kiệt",
+       "Dễ khai thác",
+       "Dễ vận chuyển, tích trữ với khối lượng lớn"
+      ],
+      "dap": "B"
+     }
+    },
+    {
+     "ma": "K9CK2-DC1.C4",
+     "nhan": "Câu 4",
+     "phan": "Đề minh hoạ, I. Trắc nghiệm khách quan",
+     "nhom": "",
+     "de": "Cách nào dưới đây không tạo ra dòng điện cảm ứng trong ống dây dẫn kín?\nA. Quay nam châm vĩnh cửu trước ống dây dẫn kín\nB. Di chuyển ống dây dẫn kín ra xa nam châm vĩnh cửu\nC. Đặt nam châm vĩnh cửu đứng yên trước ống dây dẫn kín\nD. Đưa một cực của nam châm từ ngoài vào trong một cuộn dây dẫn kín",
+     "dang": "TRAC_NGHIEM",
+     "dap_an": "C",
+     "loai_dap_an": "TN",
+     "bai_sgk": 14,
+     "ghep": {
+      "kieu": "CHON",
+      "sao": 1,
+      "hoi": "Cách nào dưới đây không tạo ra dòng điện cảm ứng trong ống dây dẫn kín?",
+      "cac": [
+       "Quay nam châm vĩnh cửu trước ống dây dẫn kín",
+       "Di chuyển ống dây dẫn kín ra xa nam châm vĩnh cửu",
+       "Đặt nam châm vĩnh cửu đứng yên trước ống dây dẫn kín",
+       "Đưa một cực của nam châm từ ngoài vào trong một cuộn dây dẫn kín"
+      ],
+      "dap": "C"
+     },
+     "ghi_chu": "Đề in \"Cách nào dưới đây không thể tạo ra dòng điện xoay chiều?\": B, D chỉ tạo dòng điện cảm ứng một chiều trong lúc dịch chuyển, nên B, C, D đều không tạo ra dòng điện xoay chiều. Hỏi theo dòng điện cảm ứng cho còn một đáp án C (đáp án đề ra), thêm \"đứng yên\" vào C."
+    },
+    {
+     "ma": "K9CK2-DC1.TL17",
+     "nhan": "Câu 17",
+     "phan": "Đề minh hoạ, II. Tự luận",
+     "nhom": "Câu 17. Lấy ví dụ chứng tỏ việc đốt cháy các nhiên liệu hoá thạch có thể gây ô nhiễm môi trường.",
+     "de": "Câu 17. Lấy ví dụ chứng tỏ việc đốt cháy các nhiên liệu hoá thạch có thể gây ô nhiễm môi trường.\nVí dụ nào dưới đây đúng?\nCó thể có nhiều phương án đúng, chọn hết các phương án đúng.",
+     "dang": "CAU_NHO",
+     "dap_an": "Xe máy, ô tô chạy bằng xăng thải khí CO, NO₂; nhà máy nhiệt điện đốt than thải bụi, SO₂, xỉ than. Pin mặt trời không đốt nhiên liệu; rơm rạ không phải nhiên liệu hoá thạch.",
+     "loai_dap_an": "LOI_GIAI",
+     "bai_sgk": 16,
+     "ghep": {
+      "kieu": "CHON",
+      "sao": 1,
+      "hoi": "Câu 17. Lấy ví dụ chứng tỏ việc đốt cháy các nhiên liệu hoá thạch có thể gây ô nhiễm môi trường.\nVí dụ nào dưới đây đúng?\nCó thể có nhiều phương án đúng, chọn hết các phương án đúng.",
+      "cac": [
+       "Xe máy, ô tô chạy bằng xăng thải khí CO, NO₂ làm ô nhiễm không khí ở thành phố",
+       "Nhà máy nhiệt điện đốt than thải bụi, khí SO₂ và xỉ than ra môi trường xung quanh",
+       "Tấm pin mặt trời trên mái nhà biến năng lượng ánh sáng thành năng lượng điện",
+       "Đốt rơm rạ sau mùa gặt tạo nhiều khói bụi bay khắp cánh đồng và làng xóm"
+      ],
+      "dap": [
+       "A",
+       "B"
+      ],
+      "nhieu_dap": true
+     },
+     "ghi_chu": "Câu hỏi mở đổi thành câu chọn nhiều phương án. Hai ví dụ đúng theo SGK Bài 16 mục II; hai phương án sai: pin mặt trời (không đốt), đốt rơm rạ (gây ô nhiễm nhưng rơm không phải nhiên liệu hoá thạch)."
+    },
+    {
+     "ma": "K9CK2-DC1.TL18a",
+     "nhan": "Câu 18a",
+     "phan": "Đề minh hoạ, II. Tự luận",
+     "nhom": "Câu 18. Một bóng đèn có ghi 220 V - 45 W được mắc vào nguồn điện 220 V. Trung bình mỗi ngày bóng đèn hoạt động 4 h.",
+     "de": "Câu 18. Một bóng đèn có ghi 220 V - 45 W được mắc vào nguồn điện 220 V. Trung bình mỗi ngày bóng đèn hoạt động 4 h.\na. Công suất điện của bóng đèn đó là bao nhiêu? Tại sao?",
+     "dang": "CAU_NHO",
+     "dap_an": "P = 45 W, vì đèn được mắc vào đúng hiệu điện thế định mức 220 V nên đèn hoạt động bình thường, tiêu thụ đúng công suất định mức.",
+     "loai_dap_an": "LOI_GIAI",
+     "bai_sgk": 13,
+     "ghep": {
+      "kieu": "O",
+      "sao": 2,
+      "hoi": "Câu 18. Một bóng đèn có ghi 220 V - 45 W được mắc vào nguồn điện 220 V. Trung bình mỗi ngày bóng đèn hoạt động 4 h.\na. Công suất điện của bóng đèn đó là bao nhiêu? Tại sao?",
+      "dong": [
+       {
+        "chu": "Công suất điện của bóng đèn là {0}",
+        "o": [
+         {
+          "dung": [
+           "45 W"
+          ],
+          "sai": [
+           "220 W",
+           "180 W"
+          ]
+         }
+        ]
+       },
+       {
+        "chu": "vì {0}",
+        "o": [
+         {
+          "dung": [
+           "đèn được dùng đúng hiệu điện thế định mức 220 V"
+          ],
+          "sai": [
+           "đèn sáng trung bình 4 h mỗi ngày",
+           "nguồn điện có hiệu điện thế lớn hơn 45 V"
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "ma": "K9CK2-DC1.TL18b",
+     "nhan": "Câu 18b",
+     "phan": "Đề minh hoạ, II. Tự luận",
+     "nhom": "Câu 18. Một bóng đèn có ghi 220 V - 45 W được mắc vào nguồn điện 220 V. Trung bình mỗi ngày bóng đèn hoạt động 4 h.",
+     "de": "Câu 18. Một bóng đèn có ghi 220 V - 45 W được mắc vào nguồn điện 220 V. Trung bình mỗi ngày bóng đèn hoạt động 4 h.\nb. Tính năng lượng điện bóng đèn tiêu thụ trong 30 ngày (theo kWh).",
+     "dang": "CAU_NHO",
+     "dap_an": "W = 5400 Wh = 5,4 kWh.",
+     "loai_dap_an": "DAP_SO",
+     "bai_sgk": 13,
+     "ghep": {
+      "kieu": "BIEU_THUC",
+      "sao": 3,
+      "hoi": "Câu 18. Một bóng đèn có ghi 220 V - 45 W được mắc vào nguồn điện 220 V. Trung bình mỗi ngày bóng đèn hoạt động 4 h.\nb. Tính năng lượng điện bóng đèn tiêu thụ trong 30 ngày (theo kWh).",
+      "dap": [
+       "5,4",
+       "5,4kWh"
+      ],
+      "phim": [
+       "kWh"
+      ],
+      "nhieu": [
+       "W",
+       "J"
+      ],
+      "loi_giai": [
+       "Thời gian đèn sáng trong 30 ngày: t = 4 · 30 = 120 (h)",
+       "W = P · t = 45 · 120 = 5400 (Wh)",
+       "W = 5400 : 1000 = 5,4 (kWh)"
+      ]
+     },
+     "ghi_chu": "Đề in \"Tính năng lượng điện của bóng đèn đó trong 30 ngày\", thêm \"tiêu thụ\", \"(theo kWh)\" như số đếm công tơ điện ở SGK Bài 13."
+    }
+   ]
+  },
+  {
+   "chuong": "Cuối học kì 2",
+   "bai": "Đề cương học kì 2: Hoá học",
+   "de_thi": {
+    "ma": "K9CK2-DC2",
+    "nguon_goc": "vietjack.com, phần xem trước miễn phí của đề cương ôn tập học kì 2 KHTN 9 Kết nối tri thức (tải 03/12/2026)"
+   },
+   "cac_cau": [
+    {
+     "ma": "K9CK2-DC2.OT5",
+     "nhan": "Câu 5",
+     "phan": "Câu hỏi ôn tập: Tự luận",
+     "nhom": "Câu 5: Phân tử tinh bột được tạo thành do nhiều nhóm –C₆H₁₀O₅– (gọi là mắt xích) liên kết với nhau. Biết 1 mol tinh bột có khối lượng 380 kg.",
+     "de": "Câu 5: Phân tử tinh bột được tạo thành do nhiều nhóm –C6H10O5– (gọi là mắt xích) liên kết với nhau. Biết 1 mol tinh bột có khối lượng 380 kg.\nSố mắt xích trong phân tử tinh bột khoảng bao nhiêu (làm tròn đến hàng đơn vị)?",
+     "dang": "CAU_NHO",
+     "dap_an": "Khoảng 2346 mắt xích (380000 : 162).",
+     "loai_dap_an": "DAP_SO",
+     "bai_sgk": 30,
+     "ghep": {
+      "kieu": "BIEU_THUC",
+      "sao": 3,
+      "hoi": "Câu 5: Phân tử tinh bột được tạo thành do nhiều nhóm –C₆H₁₀O₅– (gọi là mắt xích) liên kết với nhau. Biết 1 mol tinh bột có khối lượng 380 kg.\nSố mắt xích trong phân tử tinh bột khoảng bao nhiêu (làm tròn đến hàng đơn vị)?",
+      "dap": [
+       "2346"
+      ],
+      "phim": [],
+      "nhieu": [],
+      "loi_giai": [
+       "Khối lượng mol của một mắt xích: M = 6 · 12 + 10 · 1 + 5 · 16 = 162 (g/mol)",
+       "Khối lượng 1 mol tinh bột: m = 380 · 1000 = 380000 (g)",
+       "Số mắt xích: 380000 : 162 ≈ 2346"
+      ]
+     },
+     "ghi_chu": "380 kg không chia hết cho 162 g/mol (380000 : 162 ≈ 2345,7), nên hỏi \"khoảng bao nhiêu\", làm tròn đến hàng đơn vị. \"-C6H10O5-\" viết gạch ngắn thành \"–C₆H₁₀O₅–\"."
+    },
+    {
+     "ma": "K9CK2-DC2.OT6",
+     "nhan": "Câu 6",
+     "phan": "Câu hỏi ôn tập: Tự luận",
+     "nhom": "Câu 6: Nguyên tố nhôm chiếm khoảng 8,23% khối lượng vỏ Trái Đất và tồn tại chủ yếu dưới dạng Al₂O₃. Người ta dùng 100 tấn quặng bauxite chứa 80% Al₂O₃ để điều chế Al bằng phương pháp điện phân nóng chảy, hiệu suất phản ứng là 85%.",
+     "de": "Câu 6: Nguyên tố nhôm chiếm khoảng 8,23% khối lượng vỏ Trái Đất và tồn tại chủ yếu dưới dạng Al2O3. Người ta dùng 100 tấn quặng bauxite chứa 80% Al2O3 để điều chế Al bằng phương pháp điện phân nóng chảy, hiệu suất phản ứng là 85%.\nTính khối lượng Al nguyên chất thu được (theo tấn).",
+     "dang": "CAU_NHO",
+     "dap_an": "36 tấn (80 tấn Al₂O₃, Al theo lí thuyết 42,35 tấn).",
+     "loai_dap_an": "DAP_SO",
+     "bai_sgk": 33,
+     "ghep": {
+      "kieu": "BIEU_THUC",
+      "sao": 4,
+      "hoi": "Câu 6: Nguyên tố nhôm chiếm khoảng 8,23% khối lượng vỏ Trái Đất và tồn tại chủ yếu dưới dạng Al₂O₃. Người ta dùng 100 tấn quặng bauxite chứa 80% Al₂O₃ để điều chế Al bằng phương pháp điện phân nóng chảy, hiệu suất phản ứng là 85%.\nTính khối lượng Al nguyên chất thu được (theo tấn).",
+      "dap": [
+       "36",
+       "36tấn"
+      ],
+      "phim": [
+       "tấn"
+      ],
+      "nhieu": [
+       "kg",
+       "mol"
+      ],
+      "loi_giai": [
+       "Khối lượng Al₂O₃ trong quặng: m = 100 · 0,8 = 80 (tấn)",
+       "2Al₂O₃ → 4Al + 3O₂ (điện phân nóng chảy): cứ 204 tấn Al₂O₃ tạo ra 108 tấn Al",
+       "Al theo lí thuyết: 80 · 108 : 204 ≈ 42,35 (tấn)",
+       "Hiệu suất 85% nên m Al = 80 · 108 : 204 · 0,85 = 36 (tấn)"
+      ]
+     },
+     "ghi_chu": "Đề in \"quặng bauxite với độ tinh khiết 80%\", viết rõ \"chứa 80% Al₂O₃\". Điện phân nóng chảy Al₂O₃ học ở Bài 20; câu hỏi về tài nguyên vỏ Trái Đất nên ghi Bài 33 (bài lớn hơn)."
+    },
+    {
+     "ma": "K9CK2-DC2.OT7",
+     "nhan": "Câu 7",
+     "phan": "Câu hỏi ôn tập: Tự luận",
+     "nhom": "Câu 7: Để sản xuất 23,9 kg thuỷ tinh có chứa Na₂O, CaO và SiO₂ (công thức viết dưới dạng Na₂O.CaO.6SiO₂), người ta nung hỗn hợp soda Na₂CO₃, đá vôi CaCO₃ và cát trắng SiO₂. Biết hiệu suất H = 90%.",
+     "de": "Câu 7: Để sản xuất 23,9 kg thuỷ tinh có chứa Na2O, CaO và SiO2 (công thức viết dưới dạng Na2O.CaO.6SiO2), người ta nung hỗn hợp soda Na2CO3, đá vôi CaCO3 và cát trắng SiO2. Biết hiệu suất H = 90%.\nKhối lượng Na2CO3, CaCO3 và SiO2 cần dùng là bao nhiêu?",
+     "dang": "CAU_NHO",
+     "dap_an": "n thuỷ tinh = 23,9 : 478 = 0,05 kmol. Theo lí thuyết cần 5,3 kg Na₂CO₃, 5 kg CaCO₃, 18 kg SiO₂; hiệu suất 90% nên cần 5,3 : 0,9 ≈ 5,89 kg Na₂CO₃, 5 : 0,9 ≈ 5,56 kg CaCO₃, 18 : 0,9 = 20 kg SiO₂.",
+     "loai_dap_an": "DAP_SO",
+     "bai_sgk": 34,
+     "ghep": {
+      "kieu": "O",
+      "sao": 3,
+      "hoi": "Câu 7: Để sản xuất 23,9 kg thuỷ tinh có chứa Na₂O, CaO và SiO₂ (công thức viết dưới dạng Na₂O.CaO.6SiO₂), người ta nung hỗn hợp soda Na₂CO₃, đá vôi CaCO₃ và cát trắng SiO₂. Biết hiệu suất H = 90%.\nKhối lượng Na₂CO₃, CaCO₃ và SiO₂ cần dùng là bao nhiêu?",
+      "dong": [
+       {
+        "chu": "Khối lượng Na₂CO₃ cần dùng: {0}",
+        "o": [
+         {
+          "dung": [
+           "5,89 kg"
+          ],
+          "sai": [
+           "5,3 kg",
+           "4,77 kg"
+          ]
+         }
+        ]
+       },
+       {
+        "chu": "Khối lượng CaCO₃ cần dùng: {0}",
+        "o": [
+         {
+          "dung": [
+           "5,56 kg"
+          ],
+          "sai": [
+           "5 kg",
+           "4,5 kg"
+          ]
+         }
+        ]
+       },
+       {
+        "chu": "Khối lượng SiO₂ cần dùng: {0}",
+        "o": [
+         {
+          "dung": [
+           "20 kg"
+          ],
+          "sai": [
+           "18 kg",
+           "16,2 kg"
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "ghi_chu": "Ba kết quả làm thành O ba dòng. Số nhiễu: quên hiệu suất (5,3; 5; 18) và nhân thay vì chia cho 90% (4,77; 4,5; 16,2). Thêm câu \"nung hỗn hợp soda, đá vôi, cát trắng\" theo SGK Bài 34 cho rõ nguyên liệu."
+    },
+    {
+     "ma": "K9CK2-DC2.C5",
+     "nhan": "Câu 5",
+     "phan": "Đề minh hoạ, I. Trắc nghiệm khách quan",
+     "nhom": "",
+     "de": "Alkene là những hydrocarbon có đặc điểm\nA. mạch hở, có một liên kết ba C≡C\nB. mạch vòng, có một liên kết đôi C=C\nC. mạch hở, có một liên kết đôi C=C\nD. mạch vòng, chỉ có liên kết đơn",
+     "dang": "TRAC_NGHIEM",
+     "dap_an": "C",
+     "loai_dap_an": "TN",
+     "bai_sgk": 24,
+     "ghep": {
+      "kieu": "CHON",
+      "sao": 1,
+      "hoi": "Alkene là những hydrocarbon có đặc điểm",
+      "cac": [
+       "mạch hở, có một liên kết ba C≡C",
+       "mạch vòng, có một liên kết đôi C=C",
+       "mạch hở, có một liên kết đôi C=C",
+       "mạch vòng, chỉ có liên kết đơn"
+      ],
+      "dap": "C"
+     }
+    },
+    {
+     "ma": "K9CK2-DC2.C6",
+     "nhan": "Câu 6",
+     "phan": "Đề minh hoạ, I. Trắc nghiệm khách quan",
+     "nhom": "",
+     "de": "Thành phần chính của dầu mỏ là\nA. dẫn xuất hydrocarbon\nB. hydrocarbon\nC. carbon\nD. NaCl",
+     "dang": "TRAC_NGHIEM",
+     "dap_an": "B",
+     "loai_dap_an": "TN",
+     "bai_sgk": 25,
+     "ghep": {
+      "kieu": "CHON",
+      "sao": 1,
+      "hoi": "Thành phần chính của dầu mỏ là",
+      "cac": [
+       "dẫn xuất hydrocarbon",
+       "hydrocarbon",
+       "carbon",
+       "NaCl"
+      ],
+      "dap": "B"
+     }
+    },
+    {
+     "ma": "K9CK2-DC2.C7",
+     "nhan": "Câu 7",
+     "phan": "Đề minh hoạ, I. Trắc nghiệm khách quan",
+     "nhom": "",
+     "de": "Cho một mẩu sodium vào ống nghiệm đựng ethylic alcohol. Hiện tượng quan sát được là\nA. có bọt khí màu nâu thoát ra\nB. mẩu sodium tan dần, không có bọt khí thoát ra\nC. mẩu sodium nằm dưới bề mặt chất lỏng và không tan\nD. có bọt khí không màu thoát ra và sodium tan dần",
+     "dang": "TRAC_NGHIEM",
+     "dap_an": "D",
+     "loai_dap_an": "TN",
+     "bai_sgk": 26,
+     "ghep": {
+      "kieu": "CHON",
+      "sao": 1,
+      "hoi": "Cho một mẩu sodium vào ống nghiệm đựng ethylic alcohol. Hiện tượng quan sát được là",
+      "cac": [
+       "có bọt khí màu nâu thoát ra",
+       "mẩu sodium tan dần, không có bọt khí thoát ra",
+       "mẩu sodium nằm dưới bề mặt chất lỏng và không tan",
+       "có bọt khí không màu thoát ra và sodium tan dần"
+      ],
+      "dap": "D"
+     },
+     "ghi_chu": "\"mẫu sodium\" viết \"mẩu sodium\" như SGK (\"mẩu natri\"). Khí thoát ra là hydrogen, không màu."
+    },
+    {
+     "ma": "K9CK2-DC2.C8",
+     "nhan": "Câu 8",
+     "phan": "Đề minh hoạ, I. Trắc nghiệm khách quan",
+     "nhom": "",
+     "de": "Acetic acid có công thức là\nA. HCOOH\nB. C2H5COOH\nC. CH2=CHCOOH\nD. CH3COOH",
+     "dang": "TRAC_NGHIEM",
+     "dap_an": "D",
+     "loai_dap_an": "TN",
+     "bai_sgk": 27,
+     "ghep": {
+      "kieu": "CHON",
+      "sao": 1,
+      "hoi": "Acetic acid có công thức là",
+      "cac": [
+       "HCOOH",
+       "C₂H₅COOH",
+       "CH₂=CHCOOH",
+       "CH₃COOH"
+      ],
+      "dap": "D"
+     }
+    },
+    {
+     "ma": "K9CK2-DC2.C9",
+     "nhan": "Câu 9",
+     "phan": "Đề minh hoạ, I. Trắc nghiệm khách quan",
+     "nhom": "",
+     "de": "Thành phần chính của đá vôi là\nA. CaSO3\nB. CaCl2\nC. CaCO3\nD. Ca(HCO3)2",
+     "dang": "TRAC_NGHIEM",
+     "dap_an": "C",
+     "loai_dap_an": "TN",
+     "bai_sgk": 34,
+     "ghep": {
+      "kieu": "CHON",
+      "sao": 1,
+      "hoi": "Thành phần chính của đá vôi là",
+      "cac": [
+       "CaSO₃",
+       "CaCl₂",
+       "CaCO₃",
+       "Ca(HCO₃)₂"
+      ],
+      "dap": "C"
+     }
+    },
+    {
+     "ma": "K9CK2-DC2.C10",
+     "nhan": "Câu 10",
+     "phan": "Đề minh hoạ, I. Trắc nghiệm khách quan",
+     "nhom": "",
+     "de": "Ở nhiệt độ thường, nhỏ vài giọt dung dịch iodine vào hồ tinh bột thấy xuất hiện màu\nA. nâu đỏ\nB. vàng\nC. xanh tím\nD. hồng",
+     "dang": "TRAC_NGHIEM",
+     "dap_an": "C",
+     "loai_dap_an": "TN",
+     "bai_sgk": 30,
+     "ghep": {
+      "kieu": "CHON",
+      "sao": 1,
+      "hoi": "Ở nhiệt độ thường, nhỏ vài giọt dung dịch iodine vào hồ tinh bột thấy xuất hiện màu",
+      "cac": [
+       "nâu đỏ",
+       "vàng",
+       "xanh tím",
+       "hồng"
+      ],
+      "dap": "C"
+     }
+    },
+    {
+     "ma": "K9CK2-DC2.C11",
+     "nhan": "Câu 11",
+     "phan": "Đề minh hoạ, I. Trắc nghiệm khách quan",
+     "nhom": "",
+     "de": "Polymer nào sau đây không phải là polymer thiên nhiên?\nA. Poly(vinyl chloride)\nB. Cellulose\nC. Protein\nD. Tinh bột",
+     "dang": "TRAC_NGHIEM",
+     "dap_an": "A",
+     "loai_dap_an": "TN",
+     "bai_sgk": 32,
+     "ghep": {
+      "kieu": "CHON",
+      "sao": 1,
+      "hoi": "Polymer nào sau đây không phải là polymer thiên nhiên?",
+      "cac": [
+       "Poly(vinyl chloride)",
+       "Cellulose",
+       "Protein",
+       "Tinh bột"
+      ],
+      "dap": "A"
+     }
+    },
+    {
+     "ma": "K9CK2-DC2.C12",
+     "nhan": "Câu 12",
+     "phan": "Đề minh hoạ, I. Trắc nghiệm khách quan",
+     "nhom": "",
+     "de": "Thành phần chủ yếu của các khoáng chất trong lớp vỏ cứng của vỏ Trái Đất là\nA. base và acid\nB. oxide và base\nC. oxide và muối\nD. oxide và acid",
+     "dang": "TRAC_NGHIEM",
+     "dap_an": "C",
+     "loai_dap_an": "TN",
+     "bai_sgk": 33,
+     "ghep": {
+      "kieu": "CHON",
+      "sao": 1,
+      "hoi": "Thành phần chủ yếu của các khoáng chất trong lớp vỏ cứng của vỏ Trái Đất là",
+      "cac": [
+       "base và acid",
+       "oxide và base",
+       "oxide và muối",
+       "oxide và acid"
+      ],
+      "dap": "C"
+     }
+    },
+    {
+     "ma": "K9CK2-DC2.TL19a",
+     "nhan": "Câu 19a",
+     "phan": "Đề minh hoạ, II. Tự luận",
+     "nhom": "Câu 19. Hoàn thành các phương trình hoá học sau:",
+     "de": "Câu 19. Hoàn thành các phương trình hoá học sau:\na. C6H12O6 + Ag2O → ... (dung dịch NH3, t°)",
+     "dang": "CAU_NHO",
+     "dap_an": "C₆H₁₂O₆ + Ag₂O → C₆H₁₂O₇ + 2Ag (dung dịch NH₃, t°)",
+     "loai_dap_an": "DAP_SO",
+     "bai_sgk": 29,
+     "ghep": {
+      "kieu": "BIEU_THUC",
+      "sao": 2,
+      "hoi": "Câu 19. Hoàn thành các phương trình hoá học sau:\na. C₆H₁₂O₆ + Ag₂O → ... (dung dịch NH₃, t°)",
+      "dap": [
+       "C₆H₁₂O₆+Ag₂O→C₆H₁₂O₇+2Ag"
+      ],
+      "phim": [
+       "C₆H₁₂O₆",
+       "Ag₂O",
+       "C₆H₁₂O₇",
+       "Ag"
+      ],
+      "nhieu": [
+       "AgNO₃",
+       "C₂H₅OH",
+       "H₂O"
+      ],
+      "loi_giai": [
+       "Glucose có phản ứng tráng bạc: tạo ra C₆H₁₂O₇ và bạc kim loại",
+       "C₆H₁₂O₆ + Ag₂O → C₆H₁₂O₇ + 2Ag (dung dịch NH₃, t°)"
+      ]
+     }
+    },
+    {
+     "ma": "K9CK2-DC2.TL19b",
+     "nhan": "Câu 19b",
+     "phan": "Đề minh hoạ, II. Tự luận",
+     "nhom": "Câu 19. Hoàn thành các phương trình hoá học sau:",
+     "de": "Câu 19. Hoàn thành các phương trình hoá học sau:\nb. C6H12O6 → ... (enzyme)",
+     "dang": "CAU_NHO",
+     "dap_an": "C₆H₁₂O₆ → 2C₂H₅OH + 2CO₂ (enzyme)",
+     "loai_dap_an": "DAP_SO",
+     "bai_sgk": 29,
+     "ghep": {
+      "kieu": "BIEU_THUC",
+      "sao": 2,
+      "hoi": "Câu 19. Hoàn thành các phương trình hoá học sau:\nb. C₆H₁₂O₆ → ... (enzyme)",
+      "dap": [
+       "C₆H₁₂O₆→2C₂H₅OH+2CO₂"
+      ],
+      "phim": [
+       "C₆H₁₂O₆",
+       "C₂H₅OH",
+       "CO₂"
+      ],
+      "nhieu": [
+       "H₂O",
+       "CH₃COOH",
+       "O₂"
+      ],
+      "loi_giai": [
+       "Glucose lên men (xúc tác enzyme) tạo thành ethylic alcohol và khí carbon dioxide",
+       "C₆H₁₂O₆ → 2C₂H₅OH + 2CO₂ (enzyme)"
+      ]
+     }
+    },
+    {
+     "ma": "K9CK2-DC2.TL20",
+     "nhan": "Câu 20",
+     "phan": "Đề minh hoạ, II. Tự luận",
+     "nhom": "Câu 20. Protein là gì? Cho biết ít nhất 4 vai trò của protein trong cơ thể con người.",
+     "de": "Câu 20. Protein là gì? Cho biết ít nhất 4 vai trò của protein trong cơ thể con người.",
+     "dang": "CAU_NHO",
+     "dap_an": "Protein là những hợp chất hữu cơ phức tạp có khối lượng phân tử rất lớn, gồm nhiều đơn vị amino acid liên kết với nhau bởi liên kết peptide. Vai trò: cấu trúc (cơ bắp, da, tóc), xúc tác (enzyme), nội tiết tố (hormone), vận chuyển (hemoglobin vận chuyển oxygen).",
+     "loai_dap_an": "LOI_GIAI",
+     "bai_sgk": 31,
+     "ghep": {
+      "kieu": "O",
+      "sao": 7,
+      "hoi": "Câu 20. Protein là gì? Cho biết ít nhất 4 vai trò của protein trong cơ thể con người.",
+      "dong": [
+       {
+        "chu": "Protein là những hợp chất hữu cơ phức tạp có khối lượng phân tử {0}",
+        "o": [
+         {
+          "dung": [
+           "rất lớn"
+          ],
+          "sai": [
+           "nhỏ, chỉ vài chục amu",
+           "bằng của glucose"
+          ]
+         }
+        ]
+       },
+       {
+        "chu": "gồm nhiều đơn vị {0} liên kết với nhau",
+        "o": [
+         {
+          "dung": [
+           "amino acid"
+          ],
+          "sai": [
+           "glucose",
+           "ethylic alcohol"
+          ]
+         }
+        ]
+       },
+       {
+        "chu": "bằng liên kết {0}",
+        "o": [
+         {
+          "dung": [
+           "peptide"
+          ],
+          "sai": [
+           "đôi C=C",
+           "ion"
+          ]
+         }
+        ]
+       },
+       {
+        "chu": "Cấu tạo nên cơ bắp, da, tóc: {0}",
+        "o": [
+         {
+          "dung": [
+           "vai trò cấu trúc"
+          ],
+          "sai": [
+           "vai trò xúc tác",
+           "vai trò vận chuyển"
+          ]
+         }
+        ]
+       },
+       {
+        "chu": "Các enzyme: {0}",
+        "o": [
+         {
+          "dung": [
+           "vai trò xúc tác"
+          ],
+          "sai": [
+           "vai trò cấu trúc",
+           "vai trò nội tiết tố"
+          ]
+         }
+        ]
+       },
+       {
+        "chu": "Các loại hormone: {0}",
+        "o": [
+         {
+          "dung": [
+           "vai trò nội tiết tố"
+          ],
+          "sai": [
+           "vai trò xúc tác",
+           "vai trò vận chuyển"
+          ]
+         }
+        ]
+       },
+       {
+        "chu": "Hemoglobin đưa oxygen đến các tế bào: {0}",
+        "o": [
+         {
+          "dung": [
+           "vai trò vận chuyển"
+          ],
+          "sai": [
+           "vai trò cấu trúc",
+           "vai trò nội tiết tố"
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "ghi_chu": "Câu hỏi mở đổi thành O bảy ô theo chữ SGK Bài 31: khái niệm (ba ô) và bốn vai trò."
+    },
+    {
+     "ma": "K9CK2-DC2.TL21",
+     "nhan": "Câu 21",
+     "phan": "Đề minh hoạ, II. Tự luận",
+     "nhom": "Câu 21. Theo em, nên sử dụng chất béo như thế nào cho phù hợp trong việc ăn uống hằng ngày để có cơ thể khoẻ mạnh, tránh được bệnh béo phì?",
+     "de": "Câu 21. Theo em, nên sử dụng chất béo như thế nào cho phù hợp trong việc ăn uống hằng ngày để có cơ thể khoẻ mạnh, tránh được bệnh béo phì?\nMỗi việc sau có nên làm không?",
+     "dang": "CAU_NHO",
+     "dap_an": "Hạn chế chất béo từ mỡ động vật và thực phẩm chế biến sẵn (chiên, nướng); ưu tiên chất béo từ dầu thực vật (dầu ô liu, dầu hạt cải, dầu hướng dương), chất béo giàu omega-3 từ cá (cá hồi, cá mòi); nấu ăn ở nhiệt độ thấp hoặc dùng cách nấu không cần dầu mỡ như luộc, hấp.",
+     "loai_dap_an": "LOI_GIAI",
+     "bai_sgk": 28,
+     "ghep": {
+      "kieu": "O",
+      "sao": 6,
+      "hoi": "Câu 21. Theo em, nên sử dụng chất béo như thế nào cho phù hợp trong việc ăn uống hằng ngày để có cơ thể khoẻ mạnh, tránh được bệnh béo phì?\nMỗi việc sau có nên làm không?",
+      "dong": [
+       {
+        "chu": "Hạn chế chất béo từ mỡ động vật như mỡ lợn, mỡ bò: {0}",
+        "o": [
+         {
+          "dung": [
+           "Nên làm"
+          ],
+          "sai": [
+           "Không nên"
+          ],
+          "hai": true
+         }
+        ]
+       },
+       {
+        "chu": "Ưu tiên dầu thực vật như dầu ô liu, dầu hướng dương: {0}",
+        "o": [
+         {
+          "dung": [
+           "Nên làm"
+          ],
+          "sai": [
+           "Không nên"
+          ],
+          "hai": true
+         }
+        ]
+       },
+       {
+        "chu": "Ăn cá giàu omega-3 như cá hồi, cá mòi: {0}",
+        "o": [
+         {
+          "dung": [
+           "Nên làm"
+          ],
+          "sai": [
+           "Không nên"
+          ],
+          "hai": true
+         }
+        ]
+       },
+       {
+        "chu": "Thường xuyên ăn đồ chiên rán, thức ăn nhanh: {0}",
+        "o": [
+         {
+          "dung": [
+           "Không nên"
+          ],
+          "sai": [
+           "Nên làm"
+          ],
+          "hai": true
+         }
+        ]
+       },
+       {
+        "chu": "Luộc, hấp thức ăn thay cho chiên rán: {0}",
+        "o": [
+         {
+          "dung": [
+           "Nên làm"
+          ],
+          "sai": [
+           "Không nên"
+          ],
+          "hai": true
+         }
+        ]
+       },
+       {
+        "chu": "Dùng nhiều bơ nhân tạo thay cho dầu thực vật: {0}",
+        "o": [
+         {
+          "dung": [
+           "Không nên"
+          ],
+          "sai": [
+           "Nên làm"
+          ],
+          "hai": true
+         }
+        ]
+       }
+      ]
+     },
+     "ghi_chu": "In gần y hệt SBT KHTN 9 bài 28.10: lấy lại khối ghép của SBT (sáu dòng Nên làm, Không nên)."
+    }
+   ]
+  },
+  {
+   "chuong": "Cuối học kì 2",
+   "bai": "Đề cương học kì 2: Sinh học",
+   "de_thi": {
+    "ma": "K9CK2-DC3",
+    "nguon_goc": "vietjack.com, phần xem trước miễn phí của đề cương ôn tập học kì 2 KHTN 9 Kết nối tri thức (tải 03/12/2026)"
+   },
+   "cac_cau": [
+    {
+     "ma": "K9CK2-DC3.OT8",
+     "nhan": "Câu 8",
+     "phan": "Câu hỏi ôn tập: Tự luận",
+     "nhom": "Câu 8: Sắp xếp các nội dung sau theo đúng quy trình tạo giống cây trồng biến đổi gene.",
+     "de": "Câu 8: Sắp xếp các nội dung sau theo đúng quy trình tạo giống cây trồng biến đổi gene.\n(1) Cài gene cần chuyển vào thể truyền tạo thể truyền tái tổ hợp.\n(2) Chuyển thể truyền mang gene cần chuyển vào hệ gene của cây.\n(3) Phân lập gene (gene cần chuyển) từ tế bào của loài cho gene.\n(4) Sàng lọc tế bào thực vật đã được chuyển gene thành công.\n(5) Nuôi cấy tế bào chuyển gene và cho tái sinh thành cây hoàn chỉnh.",
+     "dang": "CAU_NHO",
+     "dap_an": "(3) → (1) → (2) → (4) → (5).",
+     "loai_dap_an": "LOI_GIAI",
+     "bai_sgk": 48,
+     "ghep": {
+      "kieu": "BUOC",
+      "sao": 5,
+      "hoi": "Câu 8: Sắp xếp các nội dung sau theo đúng quy trình tạo giống cây trồng biến đổi gene.",
+      "buoc": [
+       "Phân lập gene (gene cần chuyển) từ tế bào của loài cho gene.",
+       "Cài gene cần chuyển vào thể truyền tạo thể truyền tái tổ hợp.",
+       "Chuyển thể truyền mang gene cần chuyển vào hệ gene của cây.",
+       "Sàng lọc tế bào thực vật đã được chuyển gene thành công.",
+       "Nuôi cấy tế bào chuyển gene và cho tái sinh thành cây hoàn chỉnh."
+      ],
+      "nhieu": [
+       "Gây đột biến tam bội cho cây để cây có thêm gene cần chuyển.",
+       "Lai cây cho gene với cây nhận gene bằng thụ phấn chéo."
+      ]
+     },
+     "ghi_chu": "In y hệt SBT KHTN 9 bài 48.1: lấy lại khối ghép của SBT (xếp năm bước, hai dòng nhiễu)."
+    },
+    {
+     "ma": "K9CK2-DC3.OT9",
+     "nhan": "Câu 9",
+     "phan": "Câu hỏi ôn tập: Tự luận",
+     "nhom": "Câu 9: Kể tên một số loại cây trồng và vật nuôi đã được chọn lọc nhân tạo mà em biết?",
+     "de": "Câu 9: Kể tên một số loại cây trồng và vật nuôi đã được chọn lọc nhân tạo mà em biết?\nNhững cây trồng, vật nuôi nào dưới đây là kết quả của chọn lọc nhân tạo?",
+     "dang": "CAU_NHO",
+     "dap_an": "Cây trồng: các giống cà chua ngày nay bắt nguồn từ cây cà chua hoang dại; từ giống ớt hoang dại ban đầu chọn lọc ra ớt Đà Lạt, ớt cảnh;... Vật nuôi: các giống lợn nhà bắt nguồn từ lợn rừng hoang dại; các giống chó cảnh, chó nhà, chó nghiệp vụ là kết quả chọn lọc từ loài hoang dại chó sói;...",
+     "loai_dap_an": "LOI_GIAI",
+     "bai_sgk": 49,
+     "ghep": {
+      "kieu": "O",
+      "sao": 6,
+      "hoi": "Câu 9: Kể tên một số loại cây trồng và vật nuôi đã được chọn lọc nhân tạo mà em biết?\nNhững cây trồng, vật nuôi nào dưới đây là kết quả của chọn lọc nhân tạo?",
+      "dong": [
+       {
+        "chu": "Bắp cải, su hào, súp lơ từ cây mù tạc hoang dại: {0}",
+        "o": [
+         {
+          "dung": [
+           "được chọn lọc nhân tạo"
+          ],
+          "sai": [
+           "không phải"
+          ],
+          "hai": true
+         }
+        ]
+       },
+       {
+        "chu": "Gà “siêu thịt” lớn nhanh, nặng cân: {0}",
+        "o": [
+         {
+          "dung": [
+           "được chọn lọc nhân tạo"
+          ],
+          "sai": [
+           "không phải"
+          ],
+          "hai": true
+         }
+        ]
+       },
+       {
+        "chu": "Các giống lợn nhà từ lợn rừng hoang dại: {0}",
+        "o": [
+         {
+          "dung": [
+           "được chọn lọc nhân tạo"
+          ],
+          "sai": [
+           "không phải"
+          ],
+          "hai": true
+         }
+        ]
+       },
+       {
+        "chu": "Các giống chó nhà, chó cảnh từ chó sói hoang dại: {0}",
+        "o": [
+         {
+          "dung": [
+           "được chọn lọc nhân tạo"
+          ],
+          "sai": [
+           "không phải"
+          ],
+          "hai": true
+         }
+        ]
+       },
+       {
+        "chu": "Cây đước mọc tự nhiên ở rừng ngập mặn: {0}",
+        "o": [
+         {
+          "dung": [
+           "không phải"
+          ],
+          "sai": [
+           "được chọn lọc nhân tạo"
+          ],
+          "hai": true
+         }
+        ]
+       },
+       {
+        "chu": "Hươu cao cổ có cổ dài sống ở thảo nguyên: {0}",
+        "o": [
+         {
+          "dung": [
+           "không phải"
+          ],
+          "sai": [
+           "được chọn lọc nhân tạo"
+          ],
+          "hai": true
+         }
+        ]
+       }
+      ]
+     },
+     "ghi_chu": "In y hệt SBT KHTN 9 bài 49.3: lấy lại khối ghép của SBT (câu kể tên đổi thành sáu dòng chọn)."
+    },
+    {
+     "ma": "K9CK2-DC3.OT10",
+     "nhan": "Câu 10",
+     "phan": "Câu hỏi ôn tập: Tự luận",
+     "nhom": "Câu 10: Những nhân tố nào dưới đây là nguyên nhân làm cho quần thể trở thành kho dự trữ nguồn biến dị di truyền vô cùng phong phú?",
+     "de": "Câu 10: Những nhân tố nào dưới đây là nguyên nhân làm cho quần thể trở thành kho dự trữ nguồn biến dị di truyền vô cùng phong phú?",
+     "dang": "CAU_NHO",
+     "dap_an": "(1), (2), (3).",
+     "loai_dap_an": "LOI_GIAI",
+     "bai_sgk": 50,
+     "ghep": {
+      "kieu": "O",
+      "sao": 4,
+      "hoi": "Câu 10: Những nhân tố nào dưới đây là nguyên nhân làm cho quần thể trở thành kho dự trữ nguồn biến dị di truyền vô cùng phong phú?",
+      "dong": [
+       {
+        "chu": "(1) Đột biến: {0}",
+        "o": [
+         {
+          "dung": [
+           "có"
+          ],
+          "sai": [
+           "không"
+          ],
+          "hai": true
+         }
+        ]
+       },
+       {
+        "chu": "(2) Giao phối: {0}",
+        "o": [
+         {
+          "dung": [
+           "có"
+          ],
+          "sai": [
+           "không"
+          ],
+          "hai": true
+         }
+        ]
+       },
+       {
+        "chu": "(3) Di - nhập gene: {0}",
+        "o": [
+         {
+          "dung": [
+           "có"
+          ],
+          "sai": [
+           "không"
+          ],
+          "hai": true
+         }
+        ]
+       },
+       {
+        "chu": "(4) Chọn lọc tự nhiên: {0}",
+        "o": [
+         {
+          "dung": [
+           "không"
+          ],
+          "sai": [
+           "có"
+          ],
+          "hai": true
+         }
+        ]
+       }
+      ]
+     },
+     "ghi_chu": "In y hệt SBT KHTN 9 bài 50.7: lấy lại khối ghép của SBT, đáp án theo SBT (1), (2), (3). SGK Bài 50: đột biến và biến dị tổ hợp qua giao phối tạo nên kho dự trữ biến dị; nguồn biến dị còn được bổ sung bởi sự di chuyển của cá thể, giao tử từ quần thể khác vào (di - nhập gene)."
+    },
+    {
+     "ma": "K9CK2-DC3.C13",
+     "nhan": "Câu 13",
+     "phan": "Đề minh hoạ, I. Trắc nghiệm khách quan",
+     "nhom": "",
+     "de": "Kiểu hình mắt dẹt ở ruồi giấm là kết quả của đột biến nào sau đây?\nA. Mất đoạn nhiễm sắc thể\nB. Lặp đoạn nhiễm sắc thể X\nC. Đảo đoạn nhiễm sắc thể X\nD. Chuyển đoạn nhiễm sắc thể",
+     "dang": "TRAC_NGHIEM",
+     "dap_an": "B",
+     "loai_dap_an": "TN",
+     "bai_sgk": 46,
+     "ghep": {
+      "kieu": "CHON",
+      "sao": 1,
+      "hoi": "Kiểu hình mắt dẹt ở ruồi giấm là kết quả của đột biến nào sau đây?",
+      "cac": [
+       "Mất đoạn nhiễm sắc thể",
+       "Lặp đoạn nhiễm sắc thể X",
+       "Đảo đoạn nhiễm sắc thể X",
+       "Chuyển đoạn nhiễm sắc thể"
+      ],
+      "dap": "B"
+     }
+    },
+    {
+     "ma": "K9CK2-DC3.C14",
+     "nhan": "Câu 14",
+     "phan": "Đề minh hoạ, I. Trắc nghiệm khách quan",
+     "nhom": "",
+     "de": "Nhân tố nào sau đây không phải là nhân tố tiến hoá?\nA. Đột biến\nB. Chọn lọc tự nhiên\nC. Giao phối ngẫu nhiên\nD. Di – nhập gene",
+     "dang": "TRAC_NGHIEM",
+     "dap_an": "C",
+     "loai_dap_an": "TN",
+     "bai_sgk": 50,
+     "ghep": {
+      "kieu": "CHON",
+      "sao": 1,
+      "hoi": "Nhân tố nào sau đây không phải là nhân tố tiến hoá?",
+      "cac": [
+       "Đột biến",
+       "Chọn lọc tự nhiên",
+       "Giao phối ngẫu nhiên",
+       "Di – nhập gene"
+      ],
+      "dap": "C"
+     },
+     "ghi_chu": "SGK Bài 50 kể nhân tố tiến hoá: đột biến, di - nhập gene, chọn lọc tự nhiên, yếu tố ngẫu nhiên, giao phối KHÔNG ngẫu nhiên."
+    },
+    {
+     "ma": "K9CK2-DC3.C15",
+     "nhan": "Câu 15",
+     "phan": "Đề minh hoạ, I. Trắc nghiệm khách quan",
+     "nhom": "",
+     "de": "Hầu hết người mắc hội chứng Turner là do đột biến làm thay đổi\nA. số lượng NST theo hướng giảm đi\nB. cấu trúc NST\nC. số lượng NST theo hướng tăng lên\nD. cấu trúc của gene",
+     "dang": "TRAC_NGHIEM",
+     "dap_an": "A",
+     "loai_dap_an": "TN",
+     "bai_sgk": 47,
+     "ghep": {
+      "kieu": "CHON",
+      "sao": 1,
+      "hoi": "Hầu hết người mắc hội chứng Turner là do đột biến làm thay đổi",
+      "cac": [
+       "số lượng NST theo hướng giảm đi",
+       "cấu trúc NST",
+       "số lượng NST theo hướng tăng lên",
+       "cấu trúc của gene"
+      ],
+      "dap": "A"
+     },
+     "ghi_chu": "Đề in \"Bệnh turner là một dạng đột biến làm thay đổi về\". SGK Bài 47: hầu hết người mắc hội chứng Turner thiếu một NST giới tính X, còn lại do mất đoạn NST X (đột biến cấu trúc), nên B cũng đúng với một số người. Thêm \"Hầu hết\" cho còn một đáp án A; \"bệnh turner\" viết \"hội chứng Turner\" như SGK."
+    },
+    {
+     "ma": "K9CK2-DC3.C16",
+     "nhan": "Câu 16",
+     "phan": "Đề minh hoạ, I. Trắc nghiệm khách quan",
+     "nhom": "",
+     "de": "Luật Hôn nhân và Gia đình của nước ta quy định cấm kết hôn giữa những người có quan hệ huyết thống trong phạm vi\nA. 5 đời\nB. 4 đời\nC. 3 đời\nD. 2 đời",
+     "dang": "TRAC_NGHIEM",
+     "dap_an": "C",
+     "loai_dap_an": "TN",
+     "bai_sgk": 47,
+     "ghep": {
+      "kieu": "CHON",
+      "sao": 1,
+      "hoi": "Luật Hôn nhân và Gia đình của nước ta quy định cấm kết hôn giữa những người có quan hệ huyết thống trong phạm vi",
+      "cac": [
+       "5 đời",
+       "4 đời",
+       "3 đời",
+       "2 đời"
+      ],
+      "dap": "C"
+     },
+     "ghi_chu": "Cùng ý với K9GK2-4.TLN4 (câu trả lời ngắn, không có phương án) nên không ghi trùng."
+    },
+    {
+     "ma": "K9CK2-DC3.TL22",
+     "nhan": "Câu 22",
+     "phan": "Đề minh hoạ, II. Tự luận",
+     "nhom": "Câu 22. Ở lúa, gene A quy định tính trạng thân cao, allele a quy định tính trạng thân thấp; gene B quy định tính trạng chín sớm, allele b quy định tính trạng chín muộn. Cho lúa thân cao, chín sớm giao phấn với lúa thân thấp, chín muộn. Thế hệ con xuất hiện 2 kiểu hình với tỉ lệ 1 cây thân cao, chín sớm : 1 cây thân thấp, chín muộn.",
+     "de": "Câu 22. Ở lúa, gene A quy định tính trạng thân cao, allele a quy định tính trạng thân thấp; gene B quy định tính trạng chín sớm, allele b quy định tính trạng chín muộn. Cho lúa thân cao, chín sớm giao phấn với lúa thân thấp, chín muộn. Thế hệ con xuất hiện 2 kiểu hình với tỉ lệ 1 cây thân cao, chín sớm : 1 cây thân thấp, chín muộn.\nXác định quy luật di truyền chi phối sự di truyền của 2 tính trạng trên.",
+     "dang": "CAU_NHO",
+     "dap_an": "Phép lai phân tích P: A-B- × aabb. Thân cao : thân thấp = 1 : 1 nên P: Aa × aa; chín sớm : chín muộn = 1 : 1 nên P: Bb × bb. Nếu các gene phân li độc lập thì phép lai phân tích cơ thể dị hợp 2 cặp gene cho tỉ lệ kiểu hình 1 : 1 : 1 : 1, nhưng kết quả là 1 : 1 nên hai tính trạng di truyền liên kết.",
+     "loai_dap_an": "LOI_GIAI",
+     "bai_sgk": 45,
+     "ghep": {
+      "kieu": "O",
+      "sao": 4,
+      "hoi": "Câu 22. Ở lúa, gene A quy định tính trạng thân cao, allele a quy định tính trạng thân thấp; gene B quy định tính trạng chín sớm, allele b quy định tính trạng chín muộn. Cho lúa thân cao, chín sớm giao phấn với lúa thân thấp, chín muộn. Thế hệ con xuất hiện 2 kiểu hình với tỉ lệ 1 cây thân cao, chín sớm : 1 cây thân thấp, chín muộn.\nXác định quy luật di truyền chi phối sự di truyền của 2 tính trạng trên.",
+      "dong": [
+       {
+        "chu": "Thân cao : thân thấp = 1 : 1 nên P: {0}",
+        "o": [
+         {
+          "dung": [
+           "Aa × aa"
+          ],
+          "sai": [
+           "AA × aa",
+           "Aa × Aa"
+          ]
+         }
+        ]
+       },
+       {
+        "chu": "Chín sớm : chín muộn = 1 : 1 nên P: {0}",
+        "o": [
+         {
+          "dung": [
+           "Bb × bb"
+          ],
+          "sai": [
+           "BB × bb",
+           "Bb × Bb"
+          ]
+         }
+        ]
+       },
+       {
+        "chu": "Nếu hai cặp gene phân li độc lập, đời con có tỉ lệ kiểu hình {0}",
+        "o": [
+         {
+          "dung": [
+           "1 : 1 : 1 : 1"
+          ],
+          "sai": [
+           "1 : 1",
+           "9 : 3 : 3 : 1"
+          ]
+         }
+        ]
+       },
+       {
+        "chu": "Đời con chỉ có tỉ lệ 1 : 1, nên hai tính trạng di truyền theo quy luật {0}",
+        "o": [
+         {
+          "dung": [
+           "di truyền liên kết"
+          ],
+          "sai": [
+           "phân li độc lập",
+           "phân li"
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "ghi_chu": "In gần y hệt SBT KHTN 9 bài 45.8a: lấy lại khối ghép của SBT. \"gene a\", \"gene b\" viết \"allele a\", \"allele b\" như SGK."
+    },
+    {
+     "ma": "K9CK2-DC3.TL23",
+     "nhan": "Câu 23",
+     "phan": "Đề minh hoạ, II. Tự luận",
+     "nhom": "Câu 23. Một gia đình ông A đã có 4 người con gái. Mặc dù đã trên 40 tuổi nhưng vợ chồng vẫn tiếp tục kế hoạch sinh thêm con với hi vọng sinh con trai. Hai vợ chồng đã thực hiện các biện pháp hỗ trợ và lựa chọn giới tính thai nhi.",
+     "de": "Câu 23. Một gia đình ông A đã có 4 người con gái. Mặc dù đã trên 40 tuổi nhưng vợ chồng vẫn tiếp tục kế hoạch sinh thêm con với hi vọng sinh con trai. Hai vợ chồng đã thực hiện các biện pháp hỗ trợ và lựa chọn giới tính thai nhi.\nNhững hành vi nào không đúng với Luật Hôn nhân và Gia đình, chính sách dân số và các tiêu chí về hôn nhân dựa trên di truyền học? Những hành vi đó dẫn đến hệ luỵ gì?",
+     "dang": "CAU_NHO",
+     "dap_an": "Hành vi không đúng: sinh quá hai con; lựa chọn giới tính thai nhi; sinh con khi tuổi cao (trên 40 tuổi). Hệ luỵ: suy giảm sức khoẻ của người mẹ; ảnh hưởng đến việc nuôi dạy các con và kinh tế gia đình; sinh con khi tuổi cao làm tăng nguy cơ sinh con mang bệnh, tật di truyền; mất cân bằng giới tính kéo theo những vấn đề về bình đẳng giới, an ninh, xã hội.",
+     "loai_dap_an": "LOI_GIAI",
+     "bai_sgk": 47,
+     "ghep": {
+      "kieu": "O",
+      "sao": 4,
+      "hoi": "Câu 23. Một gia đình ông A đã có 4 người con gái. Mặc dù đã trên 40 tuổi nhưng vợ chồng vẫn tiếp tục kế hoạch sinh thêm con với hi vọng sinh con trai. Hai vợ chồng đã thực hiện các biện pháp hỗ trợ và lựa chọn giới tính thai nhi.\nNhững hành vi nào không đúng với Luật Hôn nhân và Gia đình, chính sách dân số và các tiêu chí về hôn nhân dựa trên di truyền học? Những hành vi đó dẫn đến hệ luỵ gì?",
+      "dong": [
+       {
+        "chu": "Vợ chồng đã trên 40 tuổi vẫn tiếp tục sinh con: {0}",
+        "o": [
+         {
+          "dung": [
+           "trái tiêu chí không nên sinh con quá muộn"
+          ],
+          "sai": [
+           "trái quy định hôn nhân một vợ một chồng",
+           "trái quy định về độ tuổi kết hôn"
+          ]
+         }
+        ]
+       },
+       {
+        "chu": "Thực hiện các biện pháp lựa chọn giới tính thai nhi: {0}",
+        "o": [
+         {
+          "dung": [
+           "bị Luật Hôn nhân và Gia đình nghiêm cấm"
+          ],
+          "sai": [
+           "được Luật cho phép nếu gia đình đồng ý",
+           "chỉ bị cấm khi sinh con đầu lòng"
+          ]
+         }
+        ]
+       },
+       {
+        "chu": "Sinh con khi mẹ tuổi cao làm {0}",
+        "o": [
+         {
+          "dung": [
+           "tăng nguy cơ con mang bệnh, tật di truyền"
+          ],
+          "sai": [
+           "giảm nguy cơ con mang bệnh, tật di truyền",
+           "chắc chắn sinh được con trai"
+          ]
+         }
+        ]
+       },
+       {
+        "chu": "Lựa chọn giới tính thai nhi dẫn tới {0}",
+        "o": [
+         {
+          "dung": [
+           "mất cân bằng giới tính, kéo theo vấn đề xã hội"
+          ],
+          "sai": [
+           "cân bằng giới tính tốt hơn trong xã hội",
+           "tăng sức khoẻ của người mẹ khi mang thai"
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "ghi_chu": "In gần y hệt SBT KHTN 9 bài 47.11 (đề minh hoạ thêm \"ông A\"): lấy lại khối ghép của SBT."
     }
    ]
   }

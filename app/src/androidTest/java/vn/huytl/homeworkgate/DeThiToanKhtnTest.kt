@@ -60,13 +60,15 @@ class DeThiToanKhtnTest {
         assertTrue(NganHang.boDeThi().map { it.nguon }.containsAll(listOf("dethitoan8", "dethikhtn8")))
         // Lop 9 (3/12/2026): du ca nam, de vao 10 xep sau cuoi ki 2.
         assertEquals(
-            (1..5).map { "K9GK1-$it" } + (1..6).map { "K9CK1-$it" } + (1..6).map { "K9GK2-$it" } +
-                (1..3).map { "K9CK2-$it" },
+            (1..5).map { "K9GK1-$it" } + (1..6).map { "K9CK1-$it" } + (1..2).map { "K9CK1-DC$it" } +
+                (1..6).map { "K9GK2-$it" } + (1..3).map { "K9CK2-$it" } + (1..3).map { "K9CK2-DC$it" },
             cua(LichKiemTra.KHTN, Lop.LOP_9).map { it.ma }
         )
         assertEquals(
-            (1..5).map { "T9GK1-$it" } + (1..5).map { "T9CK1-$it" } + (1..2).map { "T9CK1-DC$it" } +
-                (1..5).map { "T9GK2-$it" } + (1..5).map { "T9CK2-$it" } +
+            // De khao sat dau nam (KS) xep truoc cac de giua ki 1 (3/12/2026).
+            (1..4).map { "T9GK1-KS$it" } + (1..5).map { "T9GK1-$it" } + (1..5).map { "T9CK1-$it" } +
+                (1..2).map { "T9CK1-DC$it" } + (1..5).map { "T9GK2-$it" } + (1..5).map { "T9CK2-$it" } +
+                (1..3).map { "T9CK2-DC$it" } +
                 // De vao 10: 4 de cua So, 48 de tham khao 16 cum (2026), 15 de Tan Phu, 19 de Cu Chi,
                 // 12 de Quan 7 (2025). Moi tuyen tap mot dai ma rieng nen co cho trong (68, 69, 89).
                 ((1..67) + (70..88) + (90..101)).map { "TV10-$it" },
