@@ -50,15 +50,19 @@ object PhanHoc {
 
     /**
      * Quyen danh so bai lai tu dau trong cung mot mon: so bai cong them bay nhieu de khong trung
-     * quyen dung truoc. Chi Dia li 8 ([LSDL]).
+     * quyen dung truoc. Dia li 8 ([LSDL]), va Dia li 9 khai san ngay 30/11/2026 theo cung luat.
      */
-    private val CONG_SO_BAI = mapOf("lsdl8dl" to 100)
+    private val CONG_SO_BAI = mapOf("lsdl8dl" to 100, "lsdl9dl" to 100)
 
     /** So cong them cho so bai in cua quyen [nguon], xem [CONG_SO_BAI]. */
     fun congSoBai(nguon: String): Int = CONG_SO_BAI[nguon] ?: 0
 
-    /** Bo tu vung cua mon Tieng Anh, xem [BoTuVung]. */
+    /** Bo tu vung cua mon Tieng Anh lop 8, xem [BoTuVung]. Lop khac xem [boTiengAnh]. */
     const val BO_TIENG_ANH = "anh8"
+
+    /** Bo tu vung Tieng Anh cua lop [lop] (30/11/2026): "anh8", "anh9". */
+    fun boTiengAnh(lop: Int): String =
+        BoTuVung.BO.firstOrNull { it.mon == TIENG_ANH && it.lop == lop }?.bo ?: BO_TIENG_ANH
 
     data class Phan(
         /** Trung ma bo the cung phan. Phan Sinh khong co bo. */
@@ -79,7 +83,9 @@ object PhanHoc {
          * So chuong cua phan, cho muc khong mang so bai ("Ôn tập chương III", "Luyện tập chung"):
          * cau o do van phai roi vao mot dong Luyen tap, xem [phanCuaCau].
          */
-        val cacChuong: Set<Int> = emptySet()
+        val cacChuong: Set<Int> = emptySet(),
+        /** Lop cua phan (30/11/2026), xem [Lop]. Khong ghi la lop 8. */
+        val lop: Int = Lop.LOP_8
     ) {
         fun chua(so: Int): Boolean = cacKhoang.any { so in it }
 
@@ -89,6 +95,48 @@ object PhanHoc {
         /** Moi so bai cua phan, theo thu tu sach. */
         val cacSo: List<Int> get() = cacKhoang.flatMap { it }
     }
+
+    /**
+     * KHOANG BAI CAC PHAN LOP 9, theo muc luc sach Ket noi tri thuc (doc ngay 30/11/2026, ghi o
+     * ghep-nhap/lop9/MUC_LUC.md ngoai git). Toan 9, Lich su va Dia li 9 la ban tai ban 2026; KHTN 9
+     * chi tim duoc ban mau thang 12/2023, nen khi Le Hoa co sach giay thi so lai muc luc (anh Huy chup,
+     * KE_HOACH_LOP9 muc 2). Gom mot cho cho de sua: doi thi sua o day va o [CHUONG_LOP9], roi chay
+     * Lop9Test.
+     *
+     * Khoang sai thi cau roi vao phan khac hay khong vao phan nao, nen phai dung truoc khi nap SGK,
+     * SBT lop 9. Dong Luyen tap cua mot phan chi hien khi phan co cau
+     * ([vn.huytl.homeworkgate.ui.LuyenTapActivity] bo dong tong 0).
+     *  - Toan 9 (32 bai, trang mo chuong nao cung in nhan phan): Dai so gom ca Thong ke (Chuong VII)
+     *    va Xac suat (Chuong VIII) nhu lop 8, tuc Chuong I-III (Bai 1-10), VI-VIII (Bai 18-26); Hinh
+     *    hoc Chuong IV, V (Bai 11-17), IX, X (Bai 27-32).
+     *  - KHTN 9 (51 bai): sach xep Vat li truoc (Chuong I-V, Bai 2-17), roi Hoa (Chuong VI-X, Bai
+     *    18-35, ke ca Chuong X khai thac tai nguyen tu vo Trai Dat), roi Sinh (Chuong XI-XIV, Bai
+     *    36-51). Bai 1 la bai mo dau, khong thuoc chuong nao: tinh vao phan dung dau sach nhu lop 8
+     *    (lop 8 bai mo dau vao Hoa vi Hoa dung dau), o day la Vat li; trang Bai 1 cung in mau cua Li.
+     *  - Lich su 9: Bai 1-21 (Chuong 1-7). Dia li 9 danh lai so tu 1: Bai 1-21 (Chuong 1-3), cong
+     *    100 ([CONG_SO_BAI]). Ba chu de chung nam o quyen lsdl9cd, khong vao phan nao.
+     *
+     * Hai bang nay phai dung TRUOC [TAT_CA] trong file: object khoi tao thuoc tinh theo thu tu viet,
+     * dat sau thi luc dung [TAT_CA] chung con null.
+     */
+    private val KHOANG_LOP9: Map<String, List<IntRange>> = mapOf(
+        "toan9ds" to listOf(1..10, 18..26),
+        "toan9hh" to listOf(11..17, 27..32),
+        "khtn9li" to listOf(1..17),
+        "khtn9hoa" to listOf(18..35),
+        "khtn9sinh" to listOf(36..51),
+        "lsdl9ls" to listOf(1..21),
+        "lsdl9dl" to listOf(101..121)
+    )
+
+    /** So chuong cua cac phan lop 9, cung nguon voi [KHOANG_LOP9]. Xem [Phan.cacChuong]. */
+    private val CHUONG_LOP9: Map<String, Set<Int>> = mapOf(
+        "toan9ds" to setOf(1, 2, 3, 6, 7, 8),
+        "toan9hh" to setOf(4, 5, 9, 10),
+        "khtn9li" to setOf(1, 2, 3, 4, 5),
+        "khtn9hoa" to setOf(6, 7, 8, 9, 10),
+        "khtn9sinh" to setOf(11, 12, 13, 14)
+    )
 
     /**
      * KHTN 8 Ket noi tri thuc: Chuong I, II la Hoa (Bai 1-12, ke ca bai mo dau ve hoa
@@ -124,15 +172,48 @@ object PhanHoc {
         ),
         Phan(
             "lsdl8dl", LSDL, "Địa lí 8", "Địa", "Địa lí", listOf(101..112), listOf("lsdl8dl")
+        ),
+        // ---- LOP 9 (30/11/2026, Ba Huy chot). KHOANG BAI LA TAM, xem [KHOANG_LOP9].
+        Phan(
+            "toan9ds", TOAN, "Toán 9 Đại số", "Đại số", "Đại số", KHOANG_LOP9.getValue("toan9ds"),
+            listOf("toan9t1", "toan9t2"), boThe = "toan9ct", cacChuong = CHUONG_LOP9.getValue("toan9ds"),
+            lop = Lop.LOP_9
+        ),
+        Phan(
+            "toan9hh", TOAN, "Toán 9 Hình học", "Hình học", "Hình học", KHOANG_LOP9.getValue("toan9hh"),
+            listOf("toan9t1", "toan9t2"), boThe = "toan9ct", cacChuong = CHUONG_LOP9.getValue("toan9hh"),
+            lop = Lop.LOP_9
+        ),
+        // Bo the KHTN 9 (02/12/2026) trung ma phan nhu lop 8, xem [BoThe.BO].
+        Phan(
+            "khtn9li", KHTN, "KHTN 9 phần Vật lí", "Lí", "Vật lí", KHOANG_LOP9.getValue("khtn9li"),
+            listOf("khtn9"), "khtn9li", cacChuong = CHUONG_LOP9.getValue("khtn9li"), lop = Lop.LOP_9
+        ),
+        Phan(
+            "khtn9hoa", KHTN, "KHTN 9 phần Hoá học", "Hoá", "Hoá học", KHOANG_LOP9.getValue("khtn9hoa"),
+            listOf("khtn9"), "khtn9hoa", cacChuong = CHUONG_LOP9.getValue("khtn9hoa"), lop = Lop.LOP_9
+        ),
+        Phan(
+            "khtn9sinh", KHTN, "KHTN 9 phần Sinh học", "Sinh", "Sinh học", KHOANG_LOP9.getValue("khtn9sinh"),
+            listOf("khtn9"), cacChuong = CHUONG_LOP9.getValue("khtn9sinh"), lop = Lop.LOP_9
+        ),
+        Phan(
+            "lsdl9ls", LSDL, "Lịch sử 9", "Sử", "Lịch sử", KHOANG_LOP9.getValue("lsdl9ls"), listOf("lsdl9ls"),
+            lop = Lop.LOP_9
+        ),
+        Phan(
+            "lsdl9dl", LSDL, "Địa lí 9", "Địa", "Địa lí", KHOANG_LOP9.getValue("lsdl9dl"), listOf("lsdl9dl"),
+            lop = Lop.LOP_9
         )
     )
 
-    fun cuaMon(mon: String): List<Phan> = TAT_CA.filter { it.mon == mon }
+    /** Cac phan cua mon [mon] o lop [lop], theo thu tu sach. */
+    fun cuaMon(mon: String, lop: Int = Lop.LOP_8): List<Phan> = TAT_CA.filter { it.mon == mon && it.lop == lop }
 
     fun theoMa(ma: String): Phan? = TAT_CA.firstOrNull { it.ma == ma }
 
-    /** Phan chua bai so [so] cua mon [mon]. */
-    fun cuaBai(mon: String, so: Int): Phan? = cuaMon(mon).firstOrNull { it.chua(so) }
+    /** Phan chua bai so [so] cua mon [mon] o lop [lop]. */
+    fun cuaBai(mon: String, so: Int, lop: Int = Lop.LOP_8): Phan? = cuaMon(mon, lop).firstOrNull { it.chua(so) }
 
     /** Cac phan dung bo the [bo]: KHTN mot phan, bo Toan hai phan. */
     fun cuaBoThe(bo: String): List<Phan> = TAT_CA.filter { it.boThe == bo }
@@ -187,9 +268,11 @@ object PhanHoc {
      * ôn tập cuối năm" khong thuoc chuong nao).
      */
     fun phanCuaCau(cau: CauHoi): Phan? {
-        soBaiCua(cau)?.let { return cuaBai(cau.mon, it) }
+        // Lop theo quyen cua cau (30/11/2026): Bai 3 cua Toan 9 thuoc phan lop 9, khong phai lop 8.
+        val lop = Lop.cuaNguon(cau.nguon)
+        soBaiCua(cau)?.let { return cuaBai(cau.mon, it, lop) }
         val ch = soChuong(cau.chuong) ?: return null
-        return cuaMon(cau.mon).firstOrNull { ch in it.cacChuong }
+        return cuaMon(cau.mon, lop).firstOrNull { ch in it.cacChuong }
     }
 
     /** Ten cac bai cua phan, theo thu tu sach, lay tu SGK trong kho. */
@@ -202,13 +285,13 @@ object PhanHoc {
     /**
      * Cac bai (Tieng Anh: so Unit) lop da hoc cua mot mon, theo dung cac o con danh dau. null
      * khi con chua chon lan nao: luc do ben goi hoi con truoc, khong doan. Tap rong la con noi
-     * chua hoc bai nao.
+     * chua hoc bai nao. Moi lop mot tap rieng (30/11/2026), xem [HocToi].
      */
-    fun baiDaHoc(context: Context, mon: String): Set<Int>? = HocToi.daHoc(context, mon)
+    fun baiDaHoc(context: Context, mon: String, lop: Int = Lop.LOP_8): Set<Int>? = HocToi.daHoc(context, mon, lop)
 
-    /** Cac bai da hoc cua mot phan. null khi mon chua chon. */
+    /** Cac bai da hoc cua mot phan, theo lop cua phan. null khi mon chua chon. */
     fun baiDaHocCuaPhan(context: Context, phan: Phan): Set<Int>? =
-        baiDaHoc(context, phan.mon)?.filter { phan.chua(it) }?.toSet()
+        baiDaHoc(context, phan.mon, phan.lop)?.filter { phan.chua(it) }?.toSet()
 
     /**
      * Bai cao nhat da danh dau cua phan: "moc" de xep bai gan lop dang hoc len truoc. null khi
@@ -216,8 +299,8 @@ object PhanHoc {
      */
     fun mocCuaPhan(context: Context, phan: Phan): Int? = baiDaHocCuaPhan(context, phan)?.maxOrNull()
 
-    /** Mon nay con chua chon bai da hoc lan nao. */
-    fun chuaChon(context: Context, mon: String): Boolean = baiDaHoc(context, mon) == null
+    /** Mon nay (o lop [lop]) con chua chon bai da hoc lan nao. */
+    fun chuaChon(context: Context, mon: String, lop: Int = Lop.LOP_8): Boolean = baiDaHoc(context, mon, lop) == null
 
     /** "1–4, 6, 10–12": cac so lien nhau gop thanh khoang. */
     fun gon(cac: Collection<Int>): String {
@@ -240,25 +323,25 @@ object PhanHoc {
      * Cac bai de con danh dau, chia theo chuong, theo thu tu sach. Toan, KHTN lay ten bai trong
      * SGK; Tieng Anh moi Unit cua bo tu vung mot o, kem ten Unit neu sach bai tap co.
      */
-    fun cacNhom(context: Context, mon: String): List<Nhom> {
+    fun cacNhom(context: Context, mon: String, lop: Int = Lop.LOP_8): List<Nhom> {
         if (mon == TIENG_ANH) {
-            val tenUnit = NganHang.sachBaiTapCua(TIENG_ANH).flatMap { NganHang.cacBai(context, it.nguon) }
+            val tenUnit = NganHang.sachBaiTapCua(TIENG_ANH, lop).flatMap { NganHang.cacBai(context, it.nguon) }
                 .mapNotNull { b -> SO_UNIT.find(b.bai)?.groupValues?.get(1)?.toIntOrNull()?.let { it to b.bai } }
                 .toMap()
-            val cacUnit = KhoBai.get(context).cacTuCua(BO_TIENG_ANH).map { it.unit }.filter { it > 0 }
+            val cacUnit = KhoBai.get(context).cacTuCua(boTiengAnh(lop)).map { it.unit }.filter { it > 0 }
             val tatCa = (cacUnit + tenUnit.keys).distinct().sorted()
             if (tatCa.isEmpty()) return emptyList()
             return listOf(Nhom("", tatCa.map { u -> u to (tenUnit[u] ?: "Unit $u") }))
         }
         if (mon == NGU_VAN) {
             // Moi tap mot nhom, moi bai lon ("Bài 6. Chân dung cuộc sống") mot o.
-            return NganHang.sachGiaoKhoaCua(mon).map { s ->
+            return NganHang.sachGiaoKhoaCua(mon, lop).map { s ->
                 val cacBai = NganHang.cacBai(context, s.nguon).map { it.chuong }.distinct()
                     .mapNotNull { ch -> soBai(ch)?.let { it to ch } }
-                Nhom(s.ten.substringAfterLast(" 8 ").replaceFirstChar { it.uppercase() }, cacBai)
+                Nhom(s.ten.substringAfterLast(" ${s.lop} ").replaceFirstChar { it.uppercase() }, cacBai)
             }.filter { it.cacBai.isNotEmpty() }
         }
-        val sgk = cuaMon(mon).flatMap { it.sgk }.distinct()
+        val sgk = cuaMon(mon, lop).flatMap { it.sgk }.distinct()
         val ra = mutableListOf<Nhom>()
         val daCo = mutableSetOf<Int>()
         sgk.forEach { ng ->
@@ -266,7 +349,7 @@ object PhanHoc {
                 val so = (soBai(b.bai) ?: return@forEach) + congSoBai(ng)
                 if (!daCo.add(so)) return@forEach
                 // Lich su va Dia li: hai phan deu co "Chương 1", nen ten nhom ghi them ten phan.
-                val ten = if (mon == LSDL) "${cuaBai(mon, so)?.tenDai ?: ""}: ${b.chuong}" else b.chuong
+                val ten = if (mon == LSDL) "${cuaBai(mon, so, lop)?.tenDai ?: ""}: ${b.chuong}" else b.chuong
                 if (ra.isEmpty() || ra.last().ten != ten) ra += Nhom(ten, emptyList())
                 val cuoi = ra.removeAt(ra.size - 1)
                 ra += cuoi.copy(cacBai = cuoi.cacBai + (so to b.bai))

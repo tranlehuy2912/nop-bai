@@ -329,3 +329,32 @@ Luật mở đề Toán, KHTN (`GiaiDe.taoDeThi`):
 - Mỗi môn tối đa một đề đang mở, như mục trên. Nhiều đề cùng đủ phạm vi thì đề rộng hơn mở trước, cùng độ rộng thì theo thứ tự trong file. Đề mở ra giữ 30 ngày, hết hạn mà chưa nộp thì lượt sau mở lại. Ba Huy mở được mọi đề bằng lệnh `MODETHI`.
 
 Với đề Toán, KHTN, `kiem.py` kiểm thêm: không có `den_unit`; `phut` nếu có thì 10 tới 150; khoá sau mã đề chỉ gồm chữ không dấu, số, gạch ngang; mọi câu có `nhan` không rỗng; câu có `ghep` có `bai_sgk` trong khoảng bài của môn; câu trắc nghiệm để `nhom` rỗng thì không bị lưu ý; `hoi` của câu có `nhom` mà không bắt đầu bằng `nhom` rồi xuống dòng thì in lưu ý. Khoảng bài của từng môn nằm ở `BAI_SGK_CUOI` trong `kiem.py`, phải khớp `PhanHoc.TAT_CA`. Kiểm một file nằm ngoài app, như đề mẫu để thử, thì thêm `--hinh <thư mục hình>`.
+
+## Lớp 9: tên nguồn và mã đề (từ 30/11/2026)
+
+Anh Huy chốt ngày 30/11/2026 soạn đủ phần lớp 9 như lớp 8, mở bằng công tắc "Mở phần lớp 9" (`kho/Lop.kt`). App đã khai sẵn mọi quyển lớp 9 trong `NganHang.SACH`, `BoThe.BO`, `BoTuVung.BO`. Quyển nào chưa có file trong `assets` thì app coi như không có, nên soạn xong quyển nào chỉ cần đặt file đúng tên dưới đây, tăng `ban`, rồi chạy test như lớp 8. Không sửa khai báo trong Kotlin.
+
+| Sách | `nguon` (cũng là tên file) |
+|---|---|
+| SGK Toán 9 tập một, tập hai | `toan9t1`, `toan9t2` |
+| SBT Toán 9 tập một, tập hai | `sbttoan9t1`, `sbttoan9t2` |
+| SGK, SBT KHTN 9 | `khtn9`, `sbtkhtn9` |
+| SGK, SBT Tiếng Anh 9 | `anh9`, `sbtanh9` |
+| SGK Ngữ văn 9 tập một, tập hai | `van9t1`, `van9t2` |
+| SGK Lịch sử và Địa lí 9 | `lsdl9ls`, `lsdl9dl` (số bài Địa lí cộng 100 như lớp 8), `lsdl9cd` nếu sách có chủ đề chung |
+| Bộ đề | `dethitoan9`, `dethikhtn9`, `dethianh9`, `dethivan9` |
+| Thẻ công thức Toán 9 | `toan9ct` trong `assets/hocthuoc/` |
+| Từ vựng Tiếng Anh 9 | `anh9` trong `assets/tuvung/` |
+
+Bộ thẻ KHTN 9 (02/12/2026) là `khtn9li` (Vật lí) và `khtn9hoa` (Hoá học) trong `assets/hocthuoc/`, trùng mã phần, đã khai trong `BoThe.BO` (phân biệt hoa thường như hai bộ KHTN 8) và `PhanHoc.TAT_CA`. Phần Sinh không có bộ thẻ.
+
+Khoảng bài của các phần lớp 9 nằm ở `PhanHoc.KHOANG_LOP9`, theo mục lục đọc ngày 30/11/2026 (`ghep-nhap/lop9/MUC_LUC.md`): Toán Đại số Bài 1-10, 18-26, Hình học Bài 11-17, 27-32; KHTN Vật lí Bài 1-17 (Bài 1 là bài mở đầu), Hoá Bài 18-35, Sinh Bài 36-51; Lịch sử Bài 1-21, Địa lí Bài 1-21 (cộng 100). SGK KHTN 9 chỉ có bản mẫu 12/2023, nên khi có sách giấy thì so lại mục lục. Câu rơi vào phần nào là tính theo bảng này.
+
+`kiem.py` biết số bài SGK lớp 9 qua `BAI_SGK_CUOI_LOP9` (Toán 32, KHTN 51, Ngữ văn 10), dùng cho file đề có `nguon` kết bằng số 9.
+
+Mã đề lớp 9 không được trùng mã đề lớp 8, vì mã đề là khoá của đề đã mở và của lệnh `MODETHI`. Hai đề trùng mã thì app giữ đề lớp 8 và bỏ đề lớp 9.
+
+- Đề giữa kì, cuối kì lớp 9: chèn số 9 sau chữ môn. Toán `T9GK1-N`, `T9CK1-N`, `T9GK2-N`, `T9CK2-N`. KHTN `K9GK1-N`... Tiếng Anh `9GK1-N`, `9CK1-N`... Đề cương thì như lớp 8, ví dụ `T9CK1-DC1`.
+- Đề thi vào lớp 10 TP.HCM: Toán `TV10-N`, Ngữ văn `VV10-N`, Tiếng Anh `V10-N`, N là số thứ tự của đề trong file. Trang Luyện tập xếp các đề này vào ô "Thi vào lớp 10", sau bốn kỳ của khu môn lớp 9. Ngữ văn lớp 9 chỉ có ô này.
+- `phut`: đề không in giờ thì đề vào 10 Toán và Ngữ văn là 120 phút, Tiếng Anh 90 phút. Đề giữa kì, cuối kì giữ như lớp 8.
+- Phạm vi mở đề giữ luật lớp 8 nhưng xét bài đã học của lớp 9: `bai_sgk` là số bài SGK lớp 9, `den_unit` là Unit của sách Tiếng Anh 9. Đề Ngữ văn ghi `bai_sgk` là số bài Ngữ văn 9 ("Bài 3. ..."). Đề không ghi `bai_sgk` thì coi như thi cả năm: đề mở khi Lê Hòa đã đánh dấu đủ Bài 1 tới Bài 10 Ngữ văn 9.

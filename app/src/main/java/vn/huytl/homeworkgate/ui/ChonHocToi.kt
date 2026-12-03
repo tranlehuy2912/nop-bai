@@ -10,6 +10,7 @@ import androidx.core.content.ContextCompat
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import vn.huytl.homeworkgate.R
 import vn.huytl.homeworkgate.kho.HocToi
+import vn.huytl.homeworkgate.kho.Lop
 import vn.huytl.homeworkgate.kho.PhanHoc
 
 /**
@@ -27,6 +28,9 @@ import vn.huytl.homeworkgate.kho.PhanHoc
  * Bam "Xong" moi ghi, ke ca khi khong o nao duoc danh dau: luc do la con noi chua hoc bai nao,
  * khac voi chua chon. "Để sau" hay cham ra ngoai thi khong ghi gi; mon chua chon lan nao thi
  * van chua vao duoc.
+ *
+ * MOI LOP MOT HOP (30/11/2026): [lop] chon tap bai cua lop do ([HocToi]). Tu luc mo phan lop 9,
+ * tieu de ghi ro lop ("Toán 9: lớp đã học những bài nào?", [Lop.nhan]).
  */
 object ChonHocToi {
 
@@ -34,11 +38,17 @@ object ChonHocToi {
      * Hoi cac bai lop da hoc cua [mon]. Bam "Xong" thi ghi lai roi goi [xong]; bam "Để sau"
      * hay dong hop thi goi [huy] (man nao can lui ra thi dua [huy] vao).
      */
-    fun hoiMon(activity: Activity, mon: String, huy: () -> Unit = {}, xong: () -> Unit) {
-        val cacNhom = PhanHoc.cacNhom(activity, mon)
+    fun hoiMon(
+        activity: Activity,
+        mon: String,
+        lop: Int = Lop.LOP_8,
+        huy: () -> Unit = {},
+        xong: () -> Unit
+    ) {
+        val cacNhom = PhanHoc.cacNhom(activity, mon, lop)
         if (cacNhom.isEmpty()) return huy()
         val laAnh = mon == PhanHoc.TIENG_ANH
-        val dangChon = (PhanHoc.baiDaHoc(activity, mon) ?: emptySet()).toMutableSet()
+        val dangChon = (PhanHoc.baiDaHoc(activity, mon, lop) ?: emptySet()).toMutableSet()
         val mat = activity.resources.displayMetrics.density
         fun Int.dp(): Int = (this * mat).toInt()
         val mauChu = ContextCompat.getColor(activity, R.color.ink)
@@ -48,7 +58,7 @@ object ChonHocToi {
             orientation = LinearLayout.VERTICAL
             setPadding(24.dp(), 24.dp(), 24.dp(), 8.dp())
             addView(TextView(activity).apply {
-                text = "${PhanHoc.tenNgan(mon)}: lớp đã học những ${if (laAnh) "Unit" else "bài"} nào?"
+                text = "${PhanHoc.tenNgan(mon)}${Lop.nhan(activity, lop)}: lớp đã học những ${if (laAnh) "Unit" else "bài"} nào?"
                 textSize = 20f
                 setTypeface(typeface, Typeface.BOLD)
                 setTextColor(mauChu)
@@ -134,7 +144,7 @@ object ChonHocToi {
             .setPositiveButton("Xong") { _, _ ->
                 daXong = true
                 // Chi giu so bai co trong danh sach: tap cu co the con bai ma SGK khong co.
-                HocToi.datDaHoc(activity, mon, dangChon.filter { it in oBai.keys }.toSet())
+                HocToi.datDaHoc(activity, mon, dangChon.filter { it in oBai.keys }.toSet(), lop)
                 xong()
             }
             .setNegativeButton("Để sau", null)

@@ -27,7 +27,9 @@ object BoTuVung {
         val bo: String,
         val mon: String,
         val ten: String,
-        val file: String
+        val file: String,
+        /** Lop cua bo (30/11/2026), xem [Lop]. Khong ghi la lop 8. */
+        val lop: Int = Lop.LOP_8
     )
 
     val BO = listOf(
@@ -36,6 +38,15 @@ object BoTuVung {
             mon = "Tiếng Anh",
             ten = "Từ vựng Tiếng Anh 8",
             file = "tuvung/anh8.json"
+        ),
+        // Tu vung Tieng Anh 9 Global Success (30/11/2026, khai san): file chua co thi bo nay nhu khong
+        // co. Bo Tieng Anh cua mot lop lay qua [PhanHoc.boTiengAnh].
+        Bo(
+            bo = "anh9",
+            mon = "Tiếng Anh",
+            ten = "Từ vựng Tiếng Anh 9",
+            file = "tuvung/anh9.json",
+            lop = Lop.LOP_9
         )
     )
 
@@ -46,6 +57,8 @@ object BoTuVung {
         val kho = KhoBai.get(context)
         val sp = Prefs.get(context).raw()
         BO.forEach { bo ->
+            // Bo khai san ma chua co file (lop 9): bo qua im lang.
+            if (!Lop.coFile(context, bo.file)) return@forEach
             val doc = runCatching { doc(context, bo) }.getOrElse { e ->
                 Log.w(TAG, "khong doc duoc ${bo.file}: ${e.message}")
                 return@forEach

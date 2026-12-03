@@ -181,7 +181,8 @@ class ManualBang {
         val kho = KhoBai.get(context)
         ra(JSONObject().apply {
             put("k", "kho")
-            put("sach", JSONArray(NganHang.SACH.map { sa ->
+            // Chi quyen da co file: sach lop 9 khai san tu 30/11/2026, file soan dan.
+            put("sach", JSONArray(NganHang.SACH.filter { NganHang.coTrongMay(context, it) }.map { sa ->
                 val (xong, tong) = NganHang.tienBo(context, sa.nguon)
                 JSONObject().put("nguon", sa.nguon).put("mon", sa.mon)
                     .put("ten", sa.ten).put("daXong", xong).put("tongCau", tong)

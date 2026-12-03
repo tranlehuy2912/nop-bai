@@ -23,6 +23,7 @@ import vn.huytl.homeworkgate.data.LamTrenMay
 import vn.huytl.homeworkgate.databinding.StActivityCauDaLamBinding
 import vn.huytl.homeworkgate.kho.Ghep
 import vn.huytl.homeworkgate.kho.NganHang
+import vn.huytl.homeworkgate.kho.Lop
 import vn.huytl.homeworkgate.kho.PhanHoc
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -67,6 +68,9 @@ class CauDaLamActivity : AppCompatActivity() {
     private lateinit var b: StActivityCauDaLamBinding
     private var mon = ""
 
+    /** Lop cua cac cau (30/11/2026): moi lop cua trang Luyen tap mot dong "Câu đã làm đúng". */
+    private var lop = Lop.LOP_8
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         b = StActivityCauDaLamBinding.inflate(layoutInflater)
@@ -78,9 +82,13 @@ class CauDaLamActivity : AppCompatActivity() {
         }
         b.nutQuayLai.setOnClickListener { finish() }
         mon = intent.getStringExtra(EXTRA_MON).orEmpty()
-        b.phuDe.text = GiaiDe.tenMon(mon)
+        lop = intent.getIntExtra(EXTRA_LOP, Lop.LOP_8)
+        b.phuDe.text = tenMonLop()
         nap()
     }
+
+    /** "Toán", hay "Toán 9" tu luc mo phan lop 9 ([Lop.nhan]). */
+    private fun tenMonLop(): String = GiaiDe.tenMon(mon) + Lop.nhan(this, lop)
 
     /** Mot bai (hay mot de thi) va cac cau da lam dung cua no, theo thu tu in. */
     private data class Bai(val ten: String, val cac: List<LamTrenMay.CauDung>)
@@ -92,9 +100,9 @@ class CauDaLamActivity : AppCompatActivity() {
         lifecycleScope.launch {
             val ct = this@CauDaLamActivity
             val cac = withContext(Dispatchers.IO) {
-                runCatching { LamTrenMay.cauDaLamDung(ct, mon) }.getOrDefault(emptyList())
+                runCatching { LamTrenMay.cauDaLamDung(ct, mon, lop) }.getOrDefault(emptyList())
             }
-            b.phuDe.text = "${GiaiDe.tenMon(mon)} · ${cac.size} câu"
+            b.phuDe.text = "${tenMonLop()} · ${cac.size} câu"
             ve(gom(cac))
         }
     }
@@ -108,10 +116,10 @@ class CauDaLamActivity : AppCompatActivity() {
                 .map { (ten, cs) -> Bai(ten, cs) }
         val (deThi, sach) = cac.partition { NganHang.sachTheoNguon(it.cau.nguon)?.deThi == true }
         val ra = mutableListOf<Muc>()
-        val cacPhan = PhanHoc.cuaMon(mon)
+        val cacPhan = PhanHoc.cuaMon(mon, lop)
         if (cacPhan.isEmpty()) {
             // Ngu van chi co SGK, khong co sach bai tap.
-            ra += Muc(if (NganHang.sachBaiTapCua(mon).isEmpty()) "SÁCH GIÁO KHOA" else "SÁCH BÀI TẬP", cacBai(sach))
+            ra += Muc(if (NganHang.sachBaiTapCua(mon, lop).isEmpty()) "SÁCH GIÁO KHOA" else "SÁCH BÀI TẬP", cacBai(sach))
         } else {
             cacPhan.forEach { p -> ra += Muc(p.tenDai.uppercase(), cacBai(sach.filter { PhanHoc.phanCuaCau(it.cau) == p })) }
             // Muc "Bài tập ôn tập cuối năm" khong thuoc chuong nao nen khong vao phan nao.
@@ -306,11 +314,14 @@ class CauDaLamActivity : AppCompatActivity() {
 
     companion object {
         private const val EXTRA_MON = "mon"
+        private const val EXTRA_LOP = "lop"
 
         private val GIO = SimpleDateFormat("HH:mm 'ngày' dd/MM", Locale("vi", "VN"))
 
-        fun mo(activity: Activity, mon: String) {
-            activity.startActivity(Intent(activity, CauDaLamActivity::class.java).putExtra(EXTRA_MON, mon))
+        fun mo(activity: Activity, mon: String, lop: Int = Lop.LOP_8) {
+            activity.startActivity(
+                Intent(activity, CauDaLamActivity::class.java).putExtra(EXTRA_MON, mon).putExtra(EXTRA_LOP, lop)
+            )
         }
 
         /** Cac buoc con da xep, theo dung cach [KhungGhep] ghi vao so cai (noi bang " | "). */

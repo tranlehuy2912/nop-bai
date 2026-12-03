@@ -39,6 +39,12 @@ import vn.huytl.homeworkgate.data.Prefs
  * lai mot lan. Khoa nay vai tuan moi ghi mot lan nen khong can vao KHOA_BO_QUA cua
  * [vn.huytl.homeworkgate.dongbo.DongBo]: DongBo nghe thay, dung lai ban trang thai, thay
  * giong ban vua day thi bo luot ghi.
+ *
+ * MOI LOP MOT TAP (Ba Huy chot 30/11/2026). Lop 8 va lop 9 deu co "Bài 1", "Unit 1" ma la bai
+ * khac nhau, nen moi lop mot khoa rieng: lop 8 giu nguyen khoa cu ("da_hoc_toan"), lop 9 la
+ * "da_hoc_toan_lop9" ([khoaDaHoc]). Lop 9 luc dau la chua chon (null) va khong co chuyen moc cu:
+ * Le Hoa tu danh dau khi bat dau hoc lop 9. Hop chon va dong nhat ky ghi ro lop ("Toán 9") tu luc
+ * mo phan lop 9 ([Lop.nhan]).
  */
 object HocToi {
 
@@ -48,12 +54,14 @@ object HocToi {
      */
     const val CHUA_HOC_BAI_NAO = ""
 
-    /** Cac bai (Tieng Anh: Unit) lop da hoc cua [mon], null khi con chua chon lan nao. */
-    fun daHoc(context: Context, mon: String): Set<Int>? {
+    /** Cac bai (Tieng Anh: Unit) lop da hoc cua [mon] o lop [lop], null khi con chua chon lan nao. */
+    fun daHoc(context: Context, mon: String, lop: Int = Lop.LOP_8): Set<Int>? {
         val ma = maMon(mon) ?: return null
         val sp = Prefs.get(context).raw()
-        val khoa = khoaDaHoc(ma)
+        val khoa = khoaDaHoc(ma, lop)
         if (sp.contains(khoa)) return docTap(sp.getString(khoa, "").orEmpty())
+        // Moc cu (truoc 2/10/2026) chi co o lop 8.
+        if (lop != Lop.LOP_8) return null
         val cu = mocCu(context, mon) ?: return null
         // Ghi luon de lan sau doc thang khoa moi, va de con doi bai thi so voi tap nay.
         sp.edit().putString(khoa, viet(cu)).commit()
@@ -67,12 +75,12 @@ object HocToi {
      * commit() chu khong apply(): con chon xong la bat dau luot ngay, va tien trinh bi
      * giet truoc khi apply() kip xuong dia thi lan sau may lai hoi.
      */
-    fun datDaHoc(context: Context, mon: String, cac: Set<Int>) {
-        val cu = daHoc(context, mon)
+    fun datDaHoc(context: Context, mon: String, cac: Set<Int>, lop: Int = Lop.LOP_8) {
+        val cu = daHoc(context, mon, lop)
         val moi = cac.filter { it > 0 }.toSortedSet()
         if (cu == moi) return
-        ghiDaHoc(context, mon, moi)
-        ghiNhatKy(context, mon, moi, cu)
+        ghiDaHoc(context, mon, moi, lop)
+        ghiNhatKy(context, mon, moi, cu, lop)
     }
 
     /*
@@ -82,16 +90,16 @@ object HocToi {
      * da de lai dung nam dong nhu vay.
      */
 
-    internal fun ghiDaHoc(context: Context, mon: String, cac: Set<Int>) {
+    internal fun ghiDaHoc(context: Context, mon: String, cac: Set<Int>, lop: Int = Lop.LOP_8) {
         val ma = maMon(mon) ?: return
-        Prefs.get(context).raw().edit().putString(khoaDaHoc(ma), viet(cac)).commit()
+        Prefs.get(context).raw().edit().putString(khoaDaHoc(ma, lop), viet(cac)).commit()
     }
 
-    /** Xoa lua chon cua [mon], ca khoa cu, de test bat dau tu "chua chon". */
-    internal fun xoa(context: Context, mon: String) {
+    /** Xoa lua chon cua [mon] o lop [lop] (lop 8: ca khoa cu), de test bat dau tu "chua chon". */
+    internal fun xoa(context: Context, mon: String, lop: Int = Lop.LOP_8) {
         val ma = maMon(mon) ?: return
-        val ed = Prefs.get(context).raw().edit().remove(khoaDaHoc(ma))
-        khoaCu(mon).forEach { ed.remove(it) }
+        val ed = Prefs.get(context).raw().edit().remove(khoaDaHoc(ma, lop))
+        if (lop == Lop.LOP_8) khoaCu(mon).forEach { ed.remove(it) }
         ed.commit()
     }
 
@@ -100,10 +108,10 @@ object HocToi {
      * in trong sach, "Sử: Bài 1–3 / Địa: Bài 6, 8": trong tap, Bai 6 Dia li la so 106
      * ([PhanHoc.congSoBai]), in thang ra thi con doc thay "Bài 106" (thay ngay 29/11/2026).
      */
-    fun moTa(mon: String, cac: Set<Int>): String = when {
+    fun moTa(mon: String, cac: Set<Int>, lop: Int = Lop.LOP_8): String = when {
         cac.isEmpty() -> if (mon == PhanHoc.TIENG_ANH) "chưa học Unit nào" else "chưa học bài nào"
         mon == PhanHoc.TIENG_ANH -> "Unit " + PhanHoc.gon(cac)
-        mon == PhanHoc.LSDL -> PhanHoc.cuaMon(mon).mapNotNull { p ->
+        mon == PhanHoc.LSDL -> PhanHoc.cuaMon(mon, lop).mapNotNull { p ->
             val cong = p.sgk.firstOrNull()?.let { PhanHoc.congSoBai(it) } ?: 0
             cac.filter { p.chua(it) }.map { it - cong }.takeIf { it.isNotEmpty() }
                 ?.let { "${p.tenNgan}: Bài ${PhanHoc.gon(it)}" }
@@ -117,10 +125,11 @@ object HocToi {
      * Ghi ca cai cu vi thu Ba Huy can nhin la buoc nhay. Tu Bai 4 len Bai 9 trong mot
      * toi la chuyen dang hoi con, con tu Bai 4 len Bai 6 sau hai tuan thi khong.
      */
-    private fun ghiNhatKy(context: Context, mon: String, moi: Set<Int>, cu: Set<Int>?) {
+    private fun ghiNhatKy(context: Context, mon: String, moi: Set<Int>, cu: Set<Int>?, lop: Int) {
         val ten = context.getString(R.string.child_name)
-        val truoc = if (cu == null) "lần đầu chọn" else "trước đó ${moTa(mon, cu)}"
-        DayLog.add(context, "$ten chọn bài đã học ${PhanHoc.tenNgan(mon)}: ${moTa(mon, moi)} ($truoc)")
+        val truoc = if (cu == null) "lần đầu chọn" else "trước đó ${moTa(mon, cu, lop)}"
+        val tenMon = PhanHoc.tenNgan(mon) + Lop.nhan(context, lop)
+        DayLog.add(context, "$ten chọn bài đã học $tenMon: ${moTa(mon, moi, lop)} ($truoc)")
     }
 
     /**
@@ -168,7 +177,9 @@ object HocToi {
 
     private fun viet(cac: Set<Int>): String = cac.filter { it > 0 }.sorted().joinToString(",")
 
-    private fun khoaDaHoc(ma: String) = "da_hoc_$ma"
+    /** Lop 8 giu khoa cu "da_hoc_toan"; lop khac them duoi: "da_hoc_toan_lop9" (30/11/2026). */
+    private fun khoaDaHoc(ma: String, lop: Int = Lop.LOP_8) =
+        if (lop == Lop.LOP_8) "da_hoc_$ma" else "da_hoc_${ma}_lop$lop"
 
     /** Khoa cua moc cu, truoc 2/10/2026: moi phan (ma phan trung ma bo the) va moi bo tu. */
     private fun khoaTheCu(ma: String) = "hoc_toi_the_$ma"

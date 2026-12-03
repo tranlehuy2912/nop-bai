@@ -338,8 +338,15 @@ sealed class Ghep {
             return noiLai(gon, cham)
         }
 
-        /** Dau noi hai ve. Thu tu cac ve giu nguyen, chi thu tu trong tung ve la khong ke. */
-        private const val NOI_VE = "=→<>≤≥≠"
+        /**
+         * Dau noi hai ve. Thu tu cac ve giu nguyen, chi thu tu trong tung ve la khong ke.
+         *
+         * "⇄" (phan ung thuan nghich, ester hoa KHTN 9 Bai 27, them 01/12/2026): truoc do thieu
+         * dau nay nen ca phuong trinh thanh mot ve, cac chat hai ben "⇄" xep chung mot cho, va
+         * "H₂O + CH₃COOH + C₃H₇OH ⇄ ester" (nuoc sai ve) van duoc cham dung. Giu cung luat voi
+         * NOI_VE ben tools/ghep/kiem.py.
+         */
+        private const val NOI_VE = "=→⇄<>≤≥≠"
 
         /**
          * Tach [s] theo cac ky tu trong [cat] nam ngoai ngoac, tra cac manh kem chuoi dau da

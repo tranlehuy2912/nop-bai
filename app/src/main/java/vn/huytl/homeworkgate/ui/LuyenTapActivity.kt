@@ -7,6 +7,7 @@ import android.os.Bundle
 import android.view.View
 import android.widget.LinearLayout
 import android.widget.TextView
+import android.widget.Toast
 import androidx.core.content.res.ResourcesCompat
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
@@ -29,6 +30,7 @@ import vn.huytl.homeworkgate.kho.BoThe
 import vn.huytl.homeworkgate.kho.DeGiai
 import vn.huytl.homeworkgate.kho.HocToi
 import vn.huytl.homeworkgate.kho.KhoBai
+import vn.huytl.homeworkgate.kho.Lop
 import vn.huytl.homeworkgate.kho.NganHang
 import vn.huytl.homeworkgate.kho.PhanHoc
 import java.util.Calendar
@@ -90,6 +92,15 @@ import java.util.Calendar
  * Kiem tra, de on), "Luyện tập" (SGK, tung phan, Cau da lam dung), "Đề thi thử" (bon ky), moi
  * viec mot o mau cua mon, ba cot (de thi bon cot). Dong "Bài đã học" dau moi khu thanh nut nho
  * duoi hang mon. Thu tu va luat cua tung viec giu nguyen nhu cac doan tren; chi cach ve doi.
+ *
+ * LOP 8 VA LOP 9 (Ba Huy chot 30/11/2026). Mo phan lop 9 ([Lop]) thi trang mo o lop 9, tieu de ghi
+ * "Luyện tập lớp 9", cuoi hang tieu de co nut "Lớp 8" de xem phan lop 8 y nhu truoc; o lop 8 nut ghi
+ * "Lớp 9" de quay lai. Moi lan mo trang la bat dau o lop 9. Trong khu mon cua lop nao thi Bai da
+ * hoc, Kiem tra, Lam bai tap trong SGK, Luyen tap tung phan, Cau da lam dung, de on va de thi thu
+ * deu cua lop do. Rieng On tap gom cau den hen cua ca hai lop (Ba Huy: cau lop 8 toi hen van hien
+ * o On tap), giong nhau o hai lop. Lop 9 them o "Thi vào lớp 10" sau bon ky ([GiaiDe.cacKy]); khu Ngu
+ * van lop 9 chi co ky do. Chua co du lieu lop 9 thi khu lop 9 chi con On tap va Cau da lam dung, vi
+ * dong nao khong co cau thi an. Tat phan lop 9 thi trang y nhu truoc, khong co nut nao moi.
  */
 class LuyenTapActivity : AppCompatActivity() {
 
@@ -97,6 +108,12 @@ class LuyenTapActivity : AppCompatActivity() {
 
     /** Cac khu doc o lan [nap] cuoi. Doi mon chi ve lai tu day, khong doc kho lai. */
     private var cacKhu: List<Khu> = emptyList()
+
+    /**
+     * Lop dang xem. Dat o [onCreate]: moi lan mo trang la lop dang hoc ([Lop.dangHoc]), xoay man thi
+     * giu. Tat phan lop 9 thi luon la 8.
+     */
+    private var lopXem = Lop.LOP_8
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -109,13 +126,50 @@ class LuyenTapActivity : AppCompatActivity() {
         }
         b.nutQuayLai.setOnClickListener { finish() }
         savedInstanceState?.getString(KHOA_MON)?.takeIf { it in KHU }?.let { monDangChon = it }
-        b.nutDaHoc.setOnClickListener { ChonHocToi.hoiMon(this, monDangChon) { nap() } }
+        lopXem = savedInstanceState?.getInt(KHOA_LOP)?.takeIf { it in Lop.cacLopMo(this) } ?: Lop.dangHoc(this)
+        b.nutDaHoc.setOnClickListener { hoiDaHoc(monDangChon) }
+        b.nutLop.setOnClickListener {
+            lopXem = if (lopXem == Lop.LOP_9) Lop.LOP_8 else Lop.LOP_9
+            cacKhu = emptyList()
+            veLop()
+            nap()
+        }
+        veLop()
         veHangMon()
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
         outState.putString(KHOA_MON, monDangChon)
+        outState.putInt(KHOA_LOP, lopXem)
+    }
+
+    /**
+     * Tieu de va nut doi lop. Chua mo phan lop 9 thi tieu de "Luyện tập", khong co nut (nhu truoc
+     * 30/11/2026). Mo roi thi tieu de ghi lop dang xem, nut ghi lop kia.
+     */
+    private fun veLop() {
+        if (!Lop.moLop9(this)) {
+            lopXem = Lop.LOP_8
+            b.tieuDe.text = "Luyện tập"
+            b.nutLop.visibility = View.GONE
+            return
+        }
+        b.tieuDe.text = "Luyện tập lớp $lopXem"
+        b.nutLop.text = if (lopXem == Lop.LOP_9) "Lớp 8" else "Lớp 9"
+        b.nutLop.visibility = View.VISIBLE
+    }
+
+    /**
+     * Hop danh dau bai da hoc cua [mon] o lop dang xem. Lop chua co sach nao trong may (lop 9 luc
+     * cac tac tu dang soan) thi hop khong co o nao, nen bao mot cau thay vi khong lam gi.
+     */
+    private fun hoiDaHoc(mon: String) {
+        if (PhanHoc.cacNhom(this, mon, lopXem).isEmpty()) {
+            Toast.makeText(this, "Máy chưa có sách ${GiaiDe.tenMon(mon)} lớp $lopXem.", Toast.LENGTH_LONG).show()
+            return
+        }
+        ChonHocToi.hoiMon(this, mon, lopXem) { nap() }
     }
 
     /** Hang nut mon: mon dang chon dam mau, mon khac nhat di. Bam la ve lai viec cua mon do. */
@@ -142,6 +196,8 @@ class LuyenTapActivity : AppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
+        // Ba Huy vua tat phan lop 9 tu xa luc trang dang mo: ve lai lop 8, an nut.
+        veLop()
         nap()
     }
 
@@ -157,6 +213,8 @@ class LuyenTapActivity : AppCompatActivity() {
     /** Nhung gi mot khu mon can, doc mot lan cho mot lan ve. */
     private data class Khu(
         val mon: String,
+        /** Lop cua khu (30/11/2026): moi viec trong khu la cua lop nay, tru On tap. */
+        val lop: Int,
         /** Bai da hoc cua mon, null khi chua chon. */
         val daHoc: Set<Int>?,
         val daOn: Int,
@@ -180,16 +238,23 @@ class LuyenTapActivity : AppCompatActivity() {
     )
 
     private fun nap() {
+        val lop = lopXem
         lifecycleScope.launch {
             val ct = this@LuyenTapActivity
             val cac = withContext(Dispatchers.IO) {
                 val bayGio = System.currentTimeMillis()
                 runCatching { GiaiDe.taoNeuCan(ct) }
+                // De on, de thi cua lop dang xem (30/11/2026). Lop cua de theo nguon cua no.
                 val dangMo = runCatching { GiaiDe.dangMo(ct, bayGio) }.getOrDefault(emptyList())
+                    .filter { Lop.cuaNguon(it.nguon) == lop }
                 val xong = runCatching { GiaiDe.xongHomNay(ct, bayGio) }.getOrDefault(emptyList())
+                    .filter { Lop.cuaNguon(it.nguon) == lop }
                 val deThi = runCatching { GiaiDe.tinhTrangDeThi(ct, bayGio) }.getOrDefault(emptyList())
-                KHU.map { mon -> docKhu(ct, mon, bayGio, dangMo, xong, deThi) }
+                    .filter { it.de.lop == lop }
+                KHU.map { mon -> docKhu(ct, mon, lop, bayGio, dangMo, xong, deThi) }
             }
+            // Bam doi lop lien hai lan: ket qua cua lop cu ve muon thi bo.
+            if (lop != lopXem) return@launch
             cacKhu = cac
             veMon()
         }
@@ -198,6 +263,7 @@ class LuyenTapActivity : AppCompatActivity() {
     private fun docKhu(
         ct: Context,
         mon: String,
+        lop: Int,
         bayGio: Long,
         dangMo: List<DeGiai>,
         xong: List<DeGiai>,
@@ -208,27 +274,27 @@ class LuyenTapActivity : AppCompatActivity() {
         val kiemTraXong: Boolean
         var hetTu = false
         if (mon == PhanHoc.TIENG_ANH) {
-            val tu = runCatching { kho.tinhTrangTu(PhanHoc.BO_TIENG_ANH, LuatTuVung.LAN_DUNG_DE_TINH) }
+            val tu = runCatching { kho.tinhTrangTu(PhanHoc.boTiengAnh(lop), LuatTuVung.LAN_DUNG_DE_TINH) }
                 .getOrDefault(emptyList())
             kiemTra = if (tu.isEmpty()) null
             else tu.count { it.tinh == LuatTuVung.TinhTrang.DA_THUOC } to tu.size
             // Tu 11/10/2026 tu da thuoc chi ra khi den hen, nen co ngay khong con tu nao de hoi:
             // dong o dang xong nhu het the. Chua chon Unit thi chua xong, vao la duoc hoi chon.
-            val daHocAnh = PhanHoc.baiDaHoc(ct, mon)
+            val daHocAnh = PhanHoc.baiDaHoc(ct, mon, lop)
             hetTu = tu.isNotEmpty() && !daHocAnh.isNullOrEmpty() &&
                 tu.none { it.denLuot && LuatTuVung.daHoc(it.tu.unit, daHocAnh) }
             kiemTraXong = hetTu || runCatching {
                 kho.giayTuVungTu(moc0Gio()) >= LuatTuVung.GIAY_TRAN_MOI_NGAY
             }.getOrDefault(false)
         } else {
-            val bang = runCatching { BoThe.bang(ct, mon) }.getOrDefault(emptyList())
+            val bang = runCatching { BoThe.bang(ct, mon, lop) }.getOrDefault(emptyList())
             kiemTra = if (bang.isEmpty()) null else bang.sumOf { it.soThuoc } to bang.sumOf { it.tongThe }
             // Het the hom nay ma bo nao cung da chon: dong o dang da xong. Con bo chua chon thi
             // chua xong, vao la duoc hoi chon bai.
             kiemTraXong = bang.isNotEmpty() && bang.none { it.hocToi == null } && bang.sumOf { it.soDenLuot } == 0
         }
         val sgk = runCatching {
-            val quyen = NganHang.sachGiaoKhoaCua(mon)
+            val quyen = NganHang.sachGiaoKhoaCua(mon, lop).filter { NganHang.coTrongMay(ct, it) }
             if (quyen.isEmpty()) return@runCatching null
             // Van chi dem cau lam tren may, nhu man bai SGK ([BaiSgkActivity.tienBo]).
             val tienBo = quyen.map { BaiSgkActivity.tienBo(ct, mon, it) }
@@ -237,16 +303,18 @@ class LuyenTapActivity : AppCompatActivity() {
                 tenSach = gonTenSach(quyen.map { it.ten }),
                 daLam = tienBo.sumOf { it.first },
                 tong = tienBo.sumOf { it.second },
-                dangLam = GiaiDe.baiSgkDangLam(ct, mon, bayGio = bayGio).size
+                dangLam = GiaiDe.baiSgkDangLam(ct, mon, bayGio = bayGio, lop = lop).size
             )
         }.getOrNull()
-        val dem = runCatching { LamTrenMay.demTheoPhan(ct, mon) }.getOrDefault(emptyMap())
+        val dem = runCatching { LamTrenMay.demTheoPhan(ct, mon, lop) }.getOrDefault(emptyMap())
         // Tieng Anh, Ngu van khong chia phan: mot dong Luyen tap cho ca mon.
-        val luyen = if (PhanHoc.cuaMon(mon).isEmpty()) listOf(Luyen(null, dem[""]?.first ?: 0, dem[""]?.second ?: 0))
-        else PhanHoc.cuaMon(mon).map { p -> Luyen(p, dem[p.ma]?.first ?: 0, dem[p.ma]?.second ?: 0) }
+        val cacPhan = PhanHoc.cuaMon(mon, lop)
+        val luyen = if (cacPhan.isEmpty()) listOf(Luyen(null, dem[""]?.first ?: 0, dem[""]?.second ?: 0))
+        else cacPhan.map { p -> Luyen(p, dem[p.ma]?.first ?: 0, dem[p.ma]?.second ?: 0) }
         return Khu(
             mon = mon,
-            daHoc = PhanHoc.baiDaHoc(ct, mon),
+            lop = lop,
+            daHoc = PhanHoc.baiDaHoc(ct, mon, lop),
             daOn = LamTrenMay.soDaOnHomNay(ct, mon, bayGio),
             conOn = LamTrenMay.soCauOn(ct, bayGio, mon),
             kiemTra = kiemTra,
@@ -255,7 +323,7 @@ class LuyenTapActivity : AppCompatActivity() {
             // Phan chua soan cau nao thi khong co gi de bam: an dong.
             luyen = luyen.filter { it.tong > 0 },
             sgk = sgk,
-            soDung = LamTrenMay.soCauDaLamDung(ct, mon),
+            soDung = LamTrenMay.soCauDaLamDung(ct, mon, lop),
             deOn = dangMo.filter { it.mon == mon && it.loai != GiaiDe.LOAI_DE_THI && !it.daBatDau },
             deOnXong = xong.filter { it.mon == mon && it.loai != GiaiDe.LOAI_DE_THI }
                 .map { it to runCatching { GiaiDe.diem(ct, it) }.getOrDefault(0 to 0) },
@@ -279,12 +347,13 @@ class LuyenTapActivity : AppCompatActivity() {
     )
 
     private fun veMon() {
-        val k = cacKhu.firstOrNull { it.mon == monDangChon } ?: return
+        val k = cacKhu.firstOrNull { it.mon == monDangChon && it.lop == lopXem } ?: return
         val mon = k.mon
+        val lop = k.lop
         val ten = GiaiDe.tenMon(mon)
 
         // Nut Bai da hoc cua mon (truoc 16/11/2026 la dong dau moi khu). Chua chon thi chu do.
-        b.nutDaHoc.text = k.daHoc?.let { HocToi.moTa(mon, it).replaceFirstChar { c -> c.uppercase() } }
+        b.nutDaHoc.text = k.daHoc?.let { HocToi.moTa(mon, it, lop).replaceFirstChar { c -> c.uppercase() } }
             ?: "Chưa chọn"
         b.nutDaHoc.setTextColor(ContextCompat.getColor(this, if (k.daHoc == null) R.color.alert else R.color.ink))
         b.nutDaHoc.setCompoundDrawablesRelativeWithIntrinsicBounds(0, 0, R.drawable.st_ic_but, 0)
@@ -323,8 +392,8 @@ class LuyenTapActivity : AppCompatActivity() {
                 tong = tong,
                 xong = k.kiemTraXong
             ) {
-                if (laAnh) startActivity(Intent(this, DoTuVungActivity::class.java))
-                else HocThuocActivity.mo(this, mon)
+                if (laAnh) DoTuVungActivity.mo(this, lop)
+                else HocThuocActivity.mo(this, mon, lop)
             }
         }
         k.deOn.forEach { de ->
@@ -354,7 +423,7 @@ class LuyenTapActivity : AppCompatActivity() {
                 phu = if (sg.dangLam > 0) "Đang làm ${sg.dangLam} bài" else sg.tenSach,
                 da = sg.daLam,
                 tong = sg.tong
-            ) { BaiSgkActivity.mo(this, mon) }
+            ) { BaiSgkActivity.mo(this, mon, lop) }
         }
         // Phan chua co bai nao danh dau thi bam la hoi danh dau truoc: vao man lam bai luc do chi
         // gap cau "het cau".
@@ -371,8 +440,8 @@ class LuyenTapActivity : AppCompatActivity() {
                 da = l.daLam,
                 tong = l.tong
             ) {
-                if (coBai) LamBaiActivity.moLamThem(this, mon, l.phan)
-                else ChonHocToi.hoiMon(this, mon) { nap() }
+                if (coBai) LamBaiActivity.moLamThem(this, mon, l.phan, lop)
+                else hoiDaHoc(mon)
             }
         }
         luyen += O(
@@ -380,15 +449,20 @@ class LuyenTapActivity : AppCompatActivity() {
             ten = "Câu đã làm đúng",
             phu = if (k.soDung == 0) "Chưa có câu nào" else "Xem lại đề và lời giải",
             so = "${k.soDung} câu"
-        ) { CauDaLamActivity.mo(this, mon) }
+        ) { CauDaLamActivity.mo(this, mon, lop) }
         nhom("Luyện tập", luyen, 3)
 
-        // ---- De thi thu: bon o theo ky. Mon chua co bo de nao (Ngu van) thi khong co nhom nay.
-        if (NganHang.boDeThi().none { it.mon == mon }) return
-        val deThi = GiaiDe.CAC_KY.map { (ky, tenKy) ->
+        // ---- De thi thu: bon o theo ky. Mon chua co bo de nao (Ngu van lop 8, moi mon lop 9 khi chua
+        // co file de) thi khong co nhom nay. Lop 9 them o "Thi vào lớp 10" ([GiaiDe.cacKy], 30/11/2026).
+        if (NganHang.boDeThi(lop).none { it.mon == mon && NganHang.coTrongMay(this, it) }) return
+        val deThi = GiaiDe.cacKy(mon, lop).map { (ky, tenKy) ->
             val cua = k.deThi.filter { GiaiDe.kyCua(it.de) == ky }
-            val tenDong = "Đề thi thử $tenKy môn $ten"
-            val tenO = tenKy.replaceFirstChar { it.uppercase() }
+            val laVao10 = ky == GiaiDe.KY_VAO_10.first
+            val tenDong = if (laVao10) "Đề thi $tenKy môn $ten" else "Đề thi thử $tenKy môn $ten"
+            // O cua ky vao 10 ghi "Thi vào lớp 10": nhom da ten "Đề thi thử", va chu "Đề thi vào lớp 10"
+            // xuong hai dong o o bon cot (chup tren may ao 30/11/2026). Hop danh sach de van ghi du
+            // "Đề thi vào lớp 10 môn Toán".
+            val tenO = if (laVao10) "Thi $tenKy" else tenKy.replaceFirstChar { it.uppercase() }
             if (cua.isEmpty()) {
                 return@map O(hinh = R.drawable.st_ic_giai_de, ten = tenO, phu = "Chưa có đề", nhat = true)
             }
@@ -531,7 +605,8 @@ class LuyenTapActivity : AppCompatActivity() {
      */
     private fun loiDeKhoa(t: GiaiDe.TinhTrangDeThi): String =
         GiaiDe.cauDeKhoa(t.de, t.thieu) +
-            " Lớp học tới đó rồi thì đánh dấu thêm ở nút Bài đã học của môn ${GiaiDe.tenMon(t.de.mon)}."
+            " Lớp học tới đó rồi thì đánh dấu thêm ở nút Bài đã học của môn ${GiaiDe.tenMon(t.de.mon)}" +
+            Lop.nhan(this, t.de.lop) + "."
 
     private fun chonDeThi(t: GiaiDe.TinhTrangDeThi) {
         t.dangMo?.let { return GiaiDeActivity.mo(this, it.id) }
@@ -583,6 +658,7 @@ class LuyenTapActivity : AppCompatActivity() {
         private val KHU = listOf(PhanHoc.TOAN, PhanHoc.KHTN, PhanHoc.TIENG_ANH, PhanHoc.NGU_VAN, PhanHoc.LSDL)
 
         private const val KHOA_MON = "mon"
+        private const val KHOA_LOP = "lop"
 
         /**
          * Mon dang chon, giu trong tien trinh: ra trang khac roi quay lai (hay xoay man) van

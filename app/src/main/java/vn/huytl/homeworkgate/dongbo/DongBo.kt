@@ -559,7 +559,9 @@ object DongBo {
      * Tieng Anh. Ban moi doc [banCacDeThi].
      */
     private fun banDeThi(cac: List<GiaiDe.TinhTrangDeThi>): List<Map<String, Any>> =
-        cac.filter { it.de.laTiengAnh }.map { t ->
+        // Chi lop 8: Bang dieu khien ban cu doc truong nay khong biet lop, de Anh lop 9 vao day thi
+        // nam lan trong hang de Anh lop 8 (30/11/2026).
+        cac.filter { it.de.laTiengAnh && it.de.lop == vn.huytl.homeworkgate.kho.Lop.LOP_8 }.map { t ->
             mapOf(
                 "ma" to t.de.ma,
                 "ten" to t.de.ten,
@@ -591,7 +593,9 @@ object DongBo {
                 "toiDa" to (t.lanCuoi?.saoToiDa ?: -1),
                 "nopLuc" to (t.lanCuoi?.nopLuc ?: 0L),
                 "phut" to t.de.phut,
-                "doRong" to t.de.doRong
+                "doRong" to t.de.doRong,
+                // Lop cua de (30/11/2026): Bang dieu khien ban moi tach hang theo lop khi co de lop 9.
+                Duong.F_LOP to t.de.lop
             )
         }
 
@@ -780,7 +784,9 @@ object DongBo {
             CaiDatPin.PHUT_DUNG to prefs.pinPhutDung,
             CaiDatPin.APPS to prefs.tamDungPackages.sorted(),
             CaiDatPin.JOKERS to Jokers.tinhTrang(context),
-            CaiDatPin.CO_QUYEN to TruyCapTuXa.coQuyen(context)
+            CaiDatPin.CO_QUYEN to TruyCapTuXa.coQuyen(context),
+            // Mo phan lop 9 (30/11/2026), xem kho/Lop.
+            Duong.F_MO_LOP9 to prefs.moLop9
         )
     }
 

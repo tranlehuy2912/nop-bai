@@ -53,7 +53,13 @@ object NganHang {
          * o man chon sach luc nop bai ([sachCua] bo qua), va khong phai sach bai tap nen
          * lam them, luyen, de tuan khong rut cau cua no ([sachBaiTapCua] bo qua).
          */
-        val deThi: Boolean = false
+        val deThi: Boolean = false,
+        /**
+         * Lop cua quyen (30/11/2026, Ba Huy chot): 8 hay 9, xem [Lop]. Khong ghi la lop 8, nen cac
+         * quyen cu khong phai sua. Quyen lop 9 chi hien khi da mo phan lop 9, va chi khi file da co
+         * trong assets ([coTrongMay]).
+         */
+        val lop: Int = Lop.LOP_8
     )
 
     /**
@@ -298,21 +304,91 @@ object NganHang {
             mon = PhanHoc.LSDL,
             ten = "SGK Lịch sử và Địa lí 8 chủ đề chung",
             file = "nganhang/lsdl8cd.json"
+        ),
+        /*
+         * LOP 9 (30/11/2026, Ba Huy chot): khai san ca bo, ten nguon theo ghep-nhap/lop9/KE_HOACH_LOP9.md
+         * muc 3 va tools/ghep/DINH_DANG.md. Bo Ket noi tri thuc, Tieng Anh Global Success, nhu lop 8.
+         * File chua co thi quyen do nhu khong co ([coTrongMay]): khong nap, khong hien dong nao. Cac
+         * tac tu soan xong quyen nao thi chi viec dat file vao assets/nganhang/, khong sua o day.
+         * Thu tu giu nhu lop 8: tap mot truoc tap hai, SGK truoc SBT, bo de sau sach cua mon.
+         */
+        Sach(nguon = "toan9t1", mon = PhanHoc.TOAN, ten = "SGK Toán 9 tập một", file = "nganhang/toan9t1.json", lop = Lop.LOP_9),
+        Sach(nguon = "toan9t2", mon = PhanHoc.TOAN, ten = "SGK Toán 9 tập hai", file = "nganhang/toan9t2.json", lop = Lop.LOP_9),
+        Sach(
+            nguon = "sbttoan9t1", mon = PhanHoc.TOAN, ten = "SBT Toán 9 tập một", file = "nganhang/sbttoan9t1.json",
+            baiTap = true, lop = Lop.LOP_9
+        ),
+        Sach(
+            nguon = "sbttoan9t2", mon = PhanHoc.TOAN, ten = "SBT Toán 9 tập hai", file = "nganhang/sbttoan9t2.json",
+            baiTap = true, lop = Lop.LOP_9
+        ),
+        Sach(nguon = "khtn9", mon = PhanHoc.KHTN, ten = "SGK Khoa học tự nhiên 9", file = "nganhang/khtn9.json", lop = Lop.LOP_9),
+        Sach(
+            nguon = "sbtkhtn9", mon = PhanHoc.KHTN, ten = "SBT Khoa học tự nhiên 9", file = "nganhang/sbtkhtn9.json",
+            baiTap = true, lop = Lop.LOP_9
+        ),
+        Sach(nguon = "anh9", mon = PhanHoc.TIENG_ANH, ten = "SGK Tiếng Anh 9", file = "nganhang/anh9.json", lop = Lop.LOP_9),
+        Sach(
+            nguon = "sbtanh9", mon = PhanHoc.TIENG_ANH, ten = "SBT Tiếng Anh 9", file = "nganhang/sbtanh9.json",
+            baiTap = true, lop = Lop.LOP_9
+        ),
+        // Bo de lop 9: de giua ki, cuoi ki (Toan, KHTN, Tieng Anh) va de thi vao lop 10 TP.HCM (Toan,
+        // Ngu van, Tieng Anh), cung mot file moi mon. Ngu van chi co de vao 10. Ma de xem
+        // [vn.huytl.homeworkgate.data.GiaiDe.kyCua] va DINH_DANG.md.
+        Sach(
+            nguon = "dethitoan9", mon = PhanHoc.TOAN, ten = "Đề thi Toán 9", file = "nganhang/dethitoan9.json",
+            deThi = true, lop = Lop.LOP_9
+        ),
+        Sach(
+            nguon = "dethikhtn9", mon = PhanHoc.KHTN, ten = "Đề thi Khoa học tự nhiên 9", file = "nganhang/dethikhtn9.json",
+            deThi = true, lop = Lop.LOP_9
+        ),
+        Sach(
+            nguon = "dethianh9", mon = PhanHoc.TIENG_ANH, ten = "Đề thi Tiếng Anh 9", file = "nganhang/dethianh9.json",
+            deThi = true, lop = Lop.LOP_9
+        ),
+        Sach(
+            nguon = "dethivan9", mon = PhanHoc.NGU_VAN, ten = "Đề thi Ngữ văn 9", file = "nganhang/dethivan9.json",
+            deThi = true, lop = Lop.LOP_9
+        ),
+        Sach(nguon = "van9t1", mon = PhanHoc.NGU_VAN, ten = "SGK Ngữ văn 9 tập một", file = "nganhang/van9t1.json", lop = Lop.LOP_9),
+        Sach(nguon = "van9t2", mon = PhanHoc.NGU_VAN, ten = "SGK Ngữ văn 9 tập hai", file = "nganhang/van9t2.json", lop = Lop.LOP_9),
+        Sach(
+            nguon = "lsdl9ls", mon = PhanHoc.LSDL, ten = "SGK Lịch sử và Địa lí 9 phần Lịch sử",
+            file = "nganhang/lsdl9ls.json", lop = Lop.LOP_9
+        ),
+        Sach(
+            nguon = "lsdl9dl", mon = PhanHoc.LSDL, ten = "SGK Lịch sử và Địa lí 9 phần Địa lí",
+            file = "nganhang/lsdl9dl.json", lop = Lop.LOP_9
+        ),
+        // Chi khi sach giay lop 9 co chu de chung nhu lop 8; khong co thi file nay khong bao gio co.
+        Sach(
+            nguon = "lsdl9cd", mon = PhanHoc.LSDL, ten = "SGK Lịch sử và Địa lí 9 chủ đề chung",
+            file = "nganhang/lsdl9cd.json", lop = Lop.LOP_9
         )
     )
 
+    /*
+     * Cac ham chon quyen theo mon duoi day nhan them lop (30/11/2026), mac dinh lop 8 de cho goi
+     * cu va test cu khong doi. Chung tra theo khai bao, ke ca quyen chua co file: cho nao ve dong
+     * cho Le Hoa bam thi loc them [coTrongMay].
+     */
+
     /** Cac quyen sach cua mot mon, khong ke bo de thi (xem [Sach.deThi]). */
-    fun sachCua(mon: String): List<Sach> = SACH.filter { it.mon == mon && !it.deThi }
+    fun sachCua(mon: String, lop: Int = Lop.LOP_8): List<Sach> =
+        SACH.filter { it.mon == mon && it.lop == lop && !it.deThi }
 
     /** Cac quyen sach bai tap cua mot mon, theo thu tu tap. Xem [Sach.baiTap]. */
-    fun sachBaiTapCua(mon: String): List<Sach> = SACH.filter { it.mon == mon && it.baiTap }
+    fun sachBaiTapCua(mon: String, lop: Int = Lop.LOP_8): List<Sach> =
+        SACH.filter { it.mon == mon && it.lop == lop && it.baiTap }
 
     /**
      * Cac quyen SGK cua mot mon (khong phai sach bai tap, khong phai bo de), theo thu tu tap.
      * Cho dong "Làm bài tập trong SGK" o trang Luyen tap, xem
      * [vn.huytl.homeworkgate.ui.BaiSgkActivity].
      */
-    fun sachGiaoKhoaCua(mon: String): List<Sach> = SACH.filter { it.mon == mon && !it.baiTap && !it.deThi }
+    fun sachGiaoKhoaCua(mon: String, lop: Int = Lop.LOP_8): List<Sach> =
+        SACH.filter { it.mon == mon && it.lop == lop && !it.baiTap && !it.deThi }
 
     /**
      * Cac quyen Luyen tap rut cau moi: SGK roi sach bai tap, dung thu tu trong [SACH] (Ba Huy
@@ -320,15 +396,26 @@ object NganHang {
      * cho bai co giao. Nay bai co giao cung lam tren may, cau con lam truoc o Luyen tap thi
      * luc co giao toi cau do da xong, khong tinh gio lan hai (Ba Huy chap nhan).
      */
-    fun sachLuyenTapCua(mon: String): List<Sach> = SACH.filter { it.mon == mon && !it.deThi }
+    fun sachLuyenTapCua(mon: String, lop: Int = Lop.LOP_8): List<Sach> =
+        SACH.filter { it.mon == mon && it.lop == lop && !it.deThi }
 
-    /** Cac bo de thi in san, moi mon. Xem [Sach.deThi] va [DeThi]. */
-    fun boDeThi(): List<Sach> = SACH.filter { it.deThi }
+    /** Cac bo de thi in san cua mot lop, moi mon. Xem [Sach.deThi] va [DeThi]. */
+    fun boDeThi(lop: Int = Lop.LOP_8): List<Sach> = SACH.filter { it.deThi && it.lop == lop }
+
+    /** Moi bo de thi cua moi lop, cho [DeThi] doc mot lan. */
+    fun moiBoDeThi(): List<Sach> = SACH.filter { it.deThi }
 
     fun sachTheoNguon(nguon: String): Sach? = SACH.firstOrNull { it.nguon == nguon }
 
-    /** Mon nay da co sach trong may chua. */
-    fun coSach(mon: String): Boolean = sachCua(mon).isNotEmpty()
+    /**
+     * File cua quyen da co trong app chua (30/11/2026). Quyen lop 9 khai san truoc khi soan, nen
+     * moi cho ve dong cho con bam loc qua day: chua co file thi khong co dong nao.
+     */
+    fun coTrongMay(context: Context, sach: Sach): Boolean = Lop.coFile(context, sach.file)
+
+    /** Mon nay da co sach cua lop [lop] trong may chua. */
+    fun coSach(context: Context, mon: String, lop: Int = Lop.LOP_8): Boolean =
+        sachCua(mon, lop).any { coTrongMay(context, it) }
 
     /**
      * Nap cac quyen chua co hoac da cu vao kho. Goi luc app khoi dong.
@@ -341,6 +428,8 @@ object NganHang {
         val kho = KhoBai.get(context)
         val sp = Prefs.get(context).raw()
         SACH.forEach { sach ->
+            // Quyen khai san ma chua co file (lop 9, 30/11/2026): bo qua im lang, khong phai loi.
+            if (!coTrongMay(context, sach)) return@forEach
             val khoaBan = "nganhang_ban_${sach.nguon}"
             // Doc truoc rieng so ban o dau file, khoi phai phan tich ca quyen (8 quyen,
             // 1,3 MB) moi lan app khoi dong chi de biet la khong co gi moi.
@@ -489,11 +578,14 @@ object NganHang {
      * Bo cac muc khong mang so bai: "Ôn tập chương", "Bài tập ôn tập cuối năm" cua SBT (de danh
      * cho Giai de), "Luyện tập chung", "Bài tập cuối chương" cua SGK. Ten muc khong phai mot
      * bai nen khong thuoc bai da hoc nao; cau SGK cua cac muc nay lam o "Làm bài tập trong SGK".
+     *
+     * [lop] (30/11/2026): sach va bai da hoc cua lop do. Lop 8 va lop 9 deu co "Bài 1" ma la hai
+     * bai khac nhau, nen tap bai da hoc tach theo lop ([HocToi]).
      */
-    fun cauSachDaHoc(context: Context, mon: String): List<CauHoi> {
-        val daHoc = PhanHoc.baiDaHoc(context, mon) ?: return emptyList()
+    fun cauSachDaHoc(context: Context, mon: String, lop: Int = Lop.LOP_8): List<CauHoi> {
+        val daHoc = PhanHoc.baiDaHoc(context, mon, lop) ?: return emptyList()
         val kho = KhoBai.get(context)
-        return sachLuyenTapCua(mon).flatMap { kho.cacCauCuaNguon(it.nguon) }
+        return sachLuyenTapCua(mon, lop).flatMap { kho.cacCauCuaNguon(it.nguon) }
             .filter { c -> PhanHoc.soBaiCua(c)?.let { it in daHoc } == true }
     }
 
@@ -511,13 +603,13 @@ object NganHang {
      * lop vua hoc). Luyen tap xep bai cu truoc, xem
      * [vn.huytl.homeworkgate.data.LamTrenMay.cauLamThem].
      */
-    fun khoangCachMoc(context: Context, mon: String, bai: String): Int {
+    fun khoangCachMoc(context: Context, mon: String, bai: String, lop: Int = Lop.LOP_8): Int {
         val so = PhanHoc.soBai(bai) ?: return Int.MAX_VALUE
         if (mon == PhanHoc.TIENG_ANH) {
-            val unit = PhanHoc.baiDaHoc(context, mon)?.maxOrNull() ?: return Int.MAX_VALUE
+            val unit = PhanHoc.baiDaHoc(context, mon, lop)?.maxOrNull() ?: return Int.MAX_VALUE
             return unit - so
         }
-        val phan = PhanHoc.cuaBai(mon, so) ?: return Int.MAX_VALUE
+        val phan = PhanHoc.cuaBai(mon, so, lop) ?: return Int.MAX_VALUE
         val moc = PhanHoc.mocCuaPhan(context, phan) ?: return Int.MAX_VALUE
         return moc - so
     }
@@ -526,9 +618,9 @@ object NganHang {
      * Nhu [khoangCachMoc] nhung nho ket qua tung bai. Dung trong sortedBy: ham chon o do
      * chay hai lan moi lan so sanh, ma moi lan doc moc hoc la mot lan giai ma prefs.
      */
-    fun boDoKhoangCach(context: Context, mon: String): (String) -> Int {
+    fun boDoKhoangCach(context: Context, mon: String, lop: Int = Lop.LOP_8): (String) -> Int {
         val nho = HashMap<String, Int>()
-        return { bai -> nho.getOrPut(bai) { khoangCachMoc(context, mon, bai) } }
+        return { bai -> nho.getOrPut(bai) { khoangCachMoc(context, mon, bai, lop) } }
     }
 
     fun cacTrang(context: Context, nguon: String): List<TrangSach> =

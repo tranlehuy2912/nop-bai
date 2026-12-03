@@ -28,6 +28,7 @@ import vn.huytl.homeworkgate.kho.CauHoi
 import android.widget.ScrollView
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import vn.huytl.homeworkgate.kho.KhoBai
+import vn.huytl.homeworkgate.kho.Lop
 import vn.huytl.homeworkgate.kho.NganHang
 import vn.huytl.homeworkgate.kho.PhamVi
 import vn.huytl.homeworkgate.kho.TrangSach
@@ -75,6 +76,12 @@ class ChonBaiActivity : AppCompatActivity() {
     private var buoc = Buoc.MON
     private var mon: String = ""
     private var sach: NganHang.Sach? = null
+
+    /**
+     * Lop dang hoc (Ba Huy chot 30/11/2026): mo phan lop 9 thi man nay chi con sach lop 9. Mon lop
+     * 9 chua co file sach nao thi nam o dong "Bài môn khác" nhu mon chua co sach.
+     */
+    private val lop by lazy { Lop.dangHoc(this) }
 
     /**
      * Cac trang con dang chon, theo dung thu tu con bam.
@@ -191,9 +198,9 @@ class ChonBaiActivity : AppCompatActivity() {
          * 29/9/2026): mot lan chup chung, bam vao thi chon mon. Truoc do moi mon mot dong,
          * muoi hai dong chup y het nhau. Mon nao sau nay co sach thi tu hien thanh dong rieng.
          */
-        val coSachHomNay = homNay.filter { NganHang.coSach(it) }
-        val coSachKhac = conLai.filter { NganHang.coSach(it) }
-        val chuaCoSach = (homNay + conLai).filterNot { NganHang.coSach(it) }
+        val coSachHomNay = homNay.filter { NganHang.coSach(this, it, lop) }
+        val coSachKhac = conLai.filter { NganHang.coSach(this, it, lop) }
+        val chuaCoSach = (homNay + conLai).filterNot { NganHang.coSach(this, it, lop) }
         if (coSachHomNay.isNotEmpty()) {
             themChuong("Học hôm nay")
             coSachHomNay.forEach { themMon(it) }
@@ -229,9 +236,9 @@ class ChonBaiActivity : AppCompatActivity() {
      * "Làm bài tập trong SGK" ([LamTrenMay.CHI_TREN_MAY]).
      */
     private fun themMon(ten: String) {
-        val coSach = NganHang.coSach(ten)
+        val coSach = NganHang.coSach(this, ten, lop)
         val sgkTrenMay = ten in LamTrenMay.MON
-        val coSgk = NganHang.sachGiaoKhoaCua(ten).isNotEmpty()
+        val coSgk = NganHang.sachGiaoKhoaCua(ten, lop).any { NganHang.coTrongMay(this, it) }
         // Van khong nop anh nua (Ba Huy chot 12/10/2026): bam la vao thang bai SGK lam tren may.
         val chiTrenMay = ten in LamTrenMay.CHI_TREN_MAY && coSgk
         themDong(
@@ -247,7 +254,7 @@ class ChonBaiActivity : AppCompatActivity() {
         ) {
             mon = ten
             if (chiTrenMay) {
-                BaiSgkActivity.mo(this, ten)
+                BaiSgkActivity.mo(this, ten, lop)
                 // Nhu dong "Bài trong SGK": lam xong bam quay lai thi ve man chinh.
                 finish()
             } else if (coSach && (!sgkTrenMay || coSgk)) {
@@ -276,7 +283,7 @@ class ChonBaiActivity : AppCompatActivity() {
 
         if (mon in LamTrenMay.MON) return veSachTrenMay()
 
-        val quyen = NganHang.sachCua(mon)
+        val quyen = NganHang.sachCua(mon, lop).filter { NganHang.coTrongMay(this, it) }
         quyen.forEach { s ->
             val dong = themDong(ten = s.ten, phu = "Chọn đúng trang, máy chấm chắc hơn") {
                 sach = s
@@ -317,7 +324,7 @@ class ChonBaiActivity : AppCompatActivity() {
             ten = "Bài trong SGK",
             phu = "Làm trên máy, mở Luyện tập › Làm bài tập trong SGK"
         ) {
-            BaiSgkActivity.mo(this, mon)
+            BaiSgkActivity.mo(this, mon, lop)
             // Dong man khai bai: lam xong bai SGK, bam quay lai thi ve man chinh, khong ve lai
             // giua chung man nay.
             finish()

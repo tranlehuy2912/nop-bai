@@ -235,6 +235,18 @@ class Prefs private constructor(private val sp: SharedPreferences) {
         get() = sp.getBoolean(KEY_CHO_NOP_ANH, false)
         set(v) = sp.edit().putBoolean(KEY_CHO_NOP_ANH, v).commit().let {}
 
+    /**
+     * Mo phan lop 9 (Ba Huy chot 30/11/2026): bat thi lop dang hoc la 9, trang Luyen tap mo o lop
+     * 9 va co nut "Lớp 8"; tat thi moi thu ve nhu lop 8, khong cau, de, dong nao cua lop 9 hien
+     * ra. Doi bang lenh CAIDAT (muc [vn.huytl.homeworkgate.dongbo.Duong.F_MO_LOP9]) hay cong tac o
+     * man phu huynh, ca hai qua [vn.huytl.homeworkgate.kho.Lop.datMoLop9] de ghi nhat ky. Mac dinh
+     * tat: Ba Huy dinh mo khoang thang 5/2027, khi du lieu lop 9 da soan xong. commit() vi con vua
+     * doi la ve lai trang ngay, tien trinh chet truoc khi apply() xuong dia thi lan sau ve lop cu.
+     */
+    var moLop9: Boolean
+        get() = sp.getBoolean(KEY_MO_LOP9, false)
+        set(v) = sp.edit().putBoolean(KEY_MO_LOP9, v).commit().let {}
+
     /** Chan luon app Settings va trung tam bao mat cua Xiaomi. */
     var lockSystemSettings: Boolean
         get() = sp.getBoolean(KEY_LOCK_SETTINGS, true)
@@ -465,6 +477,7 @@ class Prefs private constructor(private val sp: SharedPreferences) {
         private const val KEY_NHAC = "nhac_packages"
         private const val KEY_LOCK_SETTINGS = "lock_settings"
         private const val KEY_CHO_NOP_ANH = "cho_nop_anh"
+        private const val KEY_MO_LOP9 = "mo_lop9"
         private const val KEY_TG_OFFSET = "tg_offset"
         private const val KEY_HEARTBEAT = "heartbeat_wall"
         private const val KEY_HEARTBEAT_MSG = "heartbeat_msg"

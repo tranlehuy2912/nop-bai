@@ -11,6 +11,7 @@ import org.junit.runner.RunWith
 import vn.huytl.homeworkgate.data.LichKiemTra
 import vn.huytl.homeworkgate.kho.DeThi
 import vn.huytl.homeworkgate.kho.KhoBai
+import vn.huytl.homeworkgate.kho.Lop
 import vn.huytl.homeworkgate.kho.NganHang
 import vn.huytl.homeworkgate.kho.PhanHoc
 
@@ -34,6 +35,9 @@ class DeThiToanKhtnTest {
 
     private fun cua(mon: String): List<DeThi.De> = DeThi.tatCa(context).filter { it.mon == mon }
 
+    /** Rieng mot lop (3/12/2026): tu khi co bo de lop 9, [cua] ra ca hai lop. */
+    private fun cua(mon: String, lop: Int): List<DeThi.De> = cua(mon).filter { it.lop == lop }
+
     /**
      * Giua ki 1 (buoc 4.4, 1/10/2026) roi cuoi ki 1 (buoc 4.5, 2/10/2026), du ca hai luot. Hoc ki 2
      * (buoc 4.9, tu 7/10/2026) gop dan tung lo, xep sau hoc ki 1: danh sach lon dan theo tung lo.
@@ -43,14 +47,25 @@ class DeThiToanKhtnTest {
         assertEquals(
             (1..10).map { "KGK1-$it" } + (1..10).map { "KCK1-$it" } + (1..2).map { "KCK1-DC$it" } +
                 (1..7).map { "KGK2-$it" } + (1..5).map { "KCK2-$it" } + (1..2).map { "KCK2-DC$it" },
-            cua(LichKiemTra.KHTN).map { it.ma }
+            cua(LichKiemTra.KHTN, Lop.LOP_8).map { it.ma }
         )
         assertEquals(
             (1..8).map { "TGK1-$it" } + (1..8).map { "TCK1-$it" } + (1..3).map { "TCK1-DC$it" } +
                 (1..10).map { "TGK2-$it" } + (1..7).map { "TCK2-$it" } + (1..3).map { "TCK2-DC$it" },
-            cua(LichKiemTra.TOAN).map { it.ma }
+            cua(LichKiemTra.TOAN, Lop.LOP_8).map { it.ma }
         )
         assertTrue(NganHang.boDeThi().map { it.nguon }.containsAll(listOf("dethitoan8", "dethikhtn8")))
+        // Lop 9 (3/12/2026): du ca nam, de vao 10 xep sau cuoi ki 2.
+        assertEquals(
+            (1..5).map { "K9GK1-$it" } + (1..6).map { "K9CK1-$it" } + (1..6).map { "K9GK2-$it" } +
+                (1..3).map { "K9CK2-$it" },
+            cua(LichKiemTra.KHTN, Lop.LOP_9).map { it.ma }
+        )
+        assertEquals(
+            (1..5).map { "T9GK1-$it" } + (1..5).map { "T9CK1-$it" } + (1..2).map { "T9CK1-DC$it" } +
+                (1..5).map { "T9GK2-$it" } + (1..5).map { "T9CK2-$it" } + (1..4).map { "TV10-$it" },
+            cua(LichKiemTra.TOAN, Lop.LOP_9).map { it.ma }
+        )
         assertTrue("de thi khong hien o man chon sach", NganHang.sachCua(LichKiemTra.TOAN).none { it.deThi })
     }
 
@@ -64,7 +79,8 @@ class DeThiToanKhtnTest {
                     assertEquals("${de.ma}: phan $ma thuoc mon", mon, phan?.mon)
                     assertTrue("${de.ma}: Bai $bai thuoc phan $ma", phan!!.chua(bai))
                 }
-                assertEquals("${de.ma}: de khong in gio", DeThi.phutMacDinh(mon), de.phut)
+                // Theo ma de (3/12/2026): de vao 10 Toan 120 phut.
+                assertEquals("${de.ma}: de khong in gio", DeThi.phutMacDinh(mon, de.ma), de.phut)
                 assertTrue("${de.ma}: it nhat 3 cau lam tren may", de.cauIds.size >= 3)
                 assertTrue("${de.ma}: moi cau co nhan", de.cacMuc.all { it.nhan.isNotBlank() })
                 val trongKho = kho.cacCauTheoId(de.cauIds).associateBy { it.id }

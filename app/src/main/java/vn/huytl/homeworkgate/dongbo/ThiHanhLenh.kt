@@ -839,6 +839,14 @@ object ThiHanhLenh {
                 prefs.khoaHoc = moi
                 "Giờ đi học của tablet: ${KhoaHoc.moTa(moi)}."
             }
+            // Mo phan lop 9 (30/11/2026, Ba Huy chot), xem kho/Lop. Nhat ky ghi "Ba Huy mở phần lớp 9."
+            // trong Lop.datMoLop9, nen tra ve truoc dong "Ba Huy đổi cài đặt" chung o cuoi ham.
+            Duong.F_MO_LOP9 -> {
+                val v = giaTri as? Boolean ?: return "Giá trị không phải bật/tắt."
+                vn.huytl.homeworkgate.kho.Lop.datMoLop9(context, v)
+                DongBo.dayCaiDat(context)
+                return vn.huytl.homeworkgate.kho.Lop.cauTinhTrang(v)
+            }
             CaiDatPin.BAT -> {
                 val v = giaTri as? Boolean ?: return "Giá trị không phải bật/tắt."
                 prefs.pinBat = v

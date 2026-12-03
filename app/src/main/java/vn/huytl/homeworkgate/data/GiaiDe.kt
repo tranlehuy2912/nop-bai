@@ -15,6 +15,7 @@ import vn.huytl.homeworkgate.kho.DeGiai
 import vn.huytl.homeworkgate.kho.DeThi
 import vn.huytl.homeworkgate.kho.Ghep
 import vn.huytl.homeworkgate.kho.KhoBai
+import vn.huytl.homeworkgate.kho.Lop
 import vn.huytl.homeworkgate.kho.NganHang
 import vn.huytl.homeworkgate.kho.PhanHoc
 import vn.huytl.homeworkgate.kho.TraLoi
@@ -64,6 +65,12 @@ import vn.huytl.homeworkgate.kho.TraLoi
  * CAU NAO DUOC VAO DE. Chi cau lam duoc tren may (co "ghep"), chua tung lam, khong nam
  * trong de khac con han, cung mot quyen. Moi de co it nhat mot cau khong phai trac nghiem.
  * De cu (truoc 29/9/2026, [DeGiai.trenMay] = false) van chay theo luat cu cho toi het han.
+ *
+ * THEO LOP DANG HOC (Ba Huy chot 30/11/2026). De tuan, de on kiem tra va de thi tu mo lay sach, bai
+ * da hoc, bo de cua lop dang hoc ([Lop.dangHoc]): mo phan lop 9 thi chi ra de lop 9. Le Hoa van mo
+ * tay duoc de thi lop 8 o trang Luyen tap (nut "Lớp 8"). Tat phan lop 9 thi de lop 9 dang mo, da
+ * xong, danh sach de thi gui Bang dieu khien deu an ([dangMo], [xongHomNay], [tinhTrangDeThi]),
+ * nhung van nam trong kho: bat lai la thay lai.
  */
 object GiaiDe {
 
@@ -132,9 +139,10 @@ object GiaiDe {
      */
     fun taoNeuCan(context: Context, bayGio: Long = System.currentTimeMillis()): List<DeGiai> {
         val moi = mutableListOf<DeGiai>()
+        val lop = Lop.dangHoc(context)
         runCatching {
-            MON.forEach { mon -> taoDeTuan(context, mon, bayGio)?.let { moi += it } }
-            moi += taoDeKiemTra(context, bayGio)
+            MON.forEach { mon -> taoDeTuan(context, mon, bayGio, lop)?.let { moi += it } }
+            moi += taoDeKiemTra(context, bayGio, lop)
         }.onFailure { Log.w(TAG, "ra de hong: ${it.message}") }
         // Rieng mot runCatching: de thi hong (file de loi) khong duoc keo de tuan theo.
         runCatching { moi += taoDeThi(context, bayGio) }
@@ -168,14 +176,16 @@ object GiaiDe {
         return thuBay
     }
 
-    private fun taoDeTuan(context: Context, mon: String, bayGio: Long): DeGiai? {
+    private fun taoDeTuan(context: Context, mon: String, bayGio: Long, lop: Int = Lop.LOP_8): DeGiai? {
         val moc = mocTuan(bayGio)
-        val khoa = "tuan:${moc.toLocalDate()}:$mon"
+        // Lop 9 them duoi lop vao khoa (30/11/2026): tuan Ba Huy mo phan lop 9 sau khi de tuan lop
+        // 8 da ra thi van ra them de lop 9. Lop 8 giu khoa cu.
+        val khoa = "tuan:${moc.toLocalDate()}:$mon" + if (lop == Lop.LOP_8) "" else ":$lop"
         val kho = KhoBai.get(context)
         if (kho.cacDeTu(moc.epochMs() - MOT_NGAY).any { it.khoa == khoa }) return null
-        if (PhanHoc.baiDaHoc(context, mon).isNullOrEmpty()) return null
+        if (PhanHoc.baiDaHoc(context, mon, lop).isNullOrEmpty()) return null
 
-        val chon = chonCauTuan(context, mon, bayGio) ?: return null
+        val chon = chonCauTuan(context, mon, bayGio, lop) ?: return null
         val de = dung(
             mon = mon, loai = LOAI_TUAN, khoa = khoa, chon = chon, bayGio = bayGio,
             hetHan = moc.plusWeeks(1).epochMs()
@@ -183,7 +193,7 @@ object GiaiDe {
         return de.takeIf { kho.themDe(it) }
     }
 
-    private fun taoDeKiemTra(context: Context, bayGio: Long): List<DeGiai> {
+    private fun taoDeKiemTra(context: Context, bayGio: Long, lop: Int = Lop.LOP_8): List<DeGiai> {
         val nguon = buildList {
             // Moi trang vo con dong de nhac, khong chi trang luu sau cung (30/9/2026): vo thu
             // Hai bao "thứ năm kiểm tra", thu Ba con chup vo moi, ma lan kiem tra van o do.
@@ -214,7 +224,7 @@ object GiaiDe {
                 val ngayHet = kt.ngay ?: ngay.plusDays(NGAY_GIU_KHONG_RO.toLong())
                 val hetHan = ngayHet.plusDays(1).atStartOfDay().epochMs()
                 if (hetHan <= bayGio) return@mapNotNull null
-                val chon = chonCauKiemTra(context, kt, bayGio) ?: return@mapNotNull null
+                val chon = chonCauKiemTra(context, kt, bayGio, lop) ?: return@mapNotNull null
                 dung(
                     mon = kt.mon, loai = LOAI_KIEM_TRA, khoa = khoa, chon = chon, bayGio = bayGio,
                     hetHan = hetHan, ghiChu = kt.chu, ngayKiemTra = kt.ngay?.toString().orEmpty()
@@ -252,10 +262,14 @@ object GiaiDe {
      * @return cac de vua mo, moi mon toi da mot de. Rong khi khong co gi de mo.
      */
     fun taoDeThi(context: Context, bayGio: Long = System.currentTimeMillis()): List<DeGiai> {
-        val tatCa = DeThi.tatCa(context)
+        // Chi de cua lop dang hoc tu mo (Ba Huy chot 30/11/2026). "Moi mon mot de" tinh trong lop do:
+        // de lop 8 Le Hoa mo tay dang do khong chan de lop 9 cung mon.
+        val lop = Lop.dangHoc(context)
+        val tatCa = DeThi.tatCa(context).filter { it.lop == lop }
         if (tatCa.isEmpty()) return emptyList()
-        val monDangMo = dangMo(context, bayGio).filter { it.loai == LOAI_DE_THI }.map { it.mon }.toSet()
-        val daNop = cacDeThiDaNop(context, bayGio)
+        val cuaLop = { de: DeGiai -> Lop.cuaNguon(de.nguon) == lop }
+        val monDangMo = dangMo(context, bayGio).filter { it.loai == LOAI_DE_THI && cuaLop(it) }.map { it.mon }.toSet()
+        val daNop = cacDeThiDaNop(context, bayGio).filter(cuaLop)
         val moc = docMoc(context)
         return tatCa.map { it.mon }.distinct().mapNotNull { mon ->
             if (mon in monDangMo) return@mapNotNull null
@@ -275,13 +289,20 @@ object GiaiDe {
     /**
      * Cac bai lop da hoc luc nay, moi mon mot tap ([PhanHoc.baiDaHoc]: Tieng Anh la so Unit,
      * null la mon chua chon). Doc mot lan cho ca danh sach de, roi dung [thieuPhamVi] ban
-     * khong can Context, de test dung tap gia duoc.
+     * khong can Context, de test dung tap gia duoc. [daHoc] la lop 8, [daHoc9] la lop 9
+     * (30/11/2026): de xet bai da hoc cua lop cua de.
      */
-    class MocHoc(val daHoc: Map<String, Set<Int>?>) {
-        fun cua(mon: String): Set<Int>? = daHoc[mon]
+    class MocHoc(val daHoc: Map<String, Set<Int>?>, val daHoc9: Map<String, Set<Int>?> = emptyMap()) {
+        fun cua(mon: String, lop: Int = Lop.LOP_8): Set<Int>? = if (lop == Lop.LOP_9) daHoc9[mon] else daHoc[mon]
     }
 
-    fun docMoc(context: Context): MocHoc = MocHoc(MON.associateWith { PhanHoc.baiDaHoc(context, it) })
+    /** Ngu van co de tu lop 9 (de vao lop 10), nen doc ca bai da hoc Ngu van. */
+    private val MON_DE_THI = MON + PhanHoc.NGU_VAN
+
+    fun docMoc(context: Context): MocHoc = MocHoc(
+        MON_DE_THI.associateWith { PhanHoc.baiDaHoc(context, it) },
+        MON_DE_THI.associateWith { PhanHoc.baiDaHoc(context, it, Lop.LOP_9) }
+    )
 
     /**
      * Phan pham vi cua de ma lop chua danh dau la da hoc.
@@ -305,7 +326,7 @@ object GiaiDe {
      * danh sach giu cho cac cho dang hoi [List.isEmpty].
      */
     fun thieuPhamVi(de: DeThi.De, moc: MocHoc): List<Thieu> {
-        val daHoc = moc.cua(de.mon)
+        val daHoc = moc.cua(de.mon, de.lop)
         val can = phamViSo(de)
         val thieu = if (daHoc == null) can else can.filter { it !in daHoc }
         if (thieu.isEmpty()) return emptyList()
@@ -346,13 +367,32 @@ object GiaiDe {
     /** Bon ky cua de thi thu theo thu tu hien o trang Luyen tap: ma ky, ten ky. */
     val CAC_KY = listOf("GK1" to "giữa kỳ I", "CK1" to "cuối kỳ I", "GK2" to "giữa kỳ II", "CK2" to "cuối kỳ II")
 
-    /** Ky cua mot de thi theo ma de: "TGK1-2" ra "GK1", "CK1-7" ra "CK1". Khong doc ra thi "". */
-    fun kyCua(de: DeThi.De): String = KY.find(de.ma)?.value.orEmpty()
+    /** Ky de thi vao lop 10 TP.HCM (Ba Huy chot 30/11/2026), sau bon ky trong khu mon lop 9. */
+    val KY_VAO_10 = DeThi.KY_VAO_10 to "vào lớp 10"
+
+    /** Mon co de thi vao lop 10 TP.HCM: Toan, Ngu van, Tieng Anh. */
+    private val MON_VAO_10 = setOf(LichKiemTra.TOAN, PhanHoc.NGU_VAN, PhanHoc.TIENG_ANH)
+
+    /**
+     * Cac ky cua khu mon [mon] o lop [lop] tren trang Luyen tap. Lop 8 bon ky nhu truoc. Lop 9 them
+     * ky vao lop 10 cho Toan, Ngu van, Tieng Anh; Ngu van lop 9 chi co ky do (khong co de giua ki,
+     * cuoi ki Ngu van).
+     */
+    fun cacKy(mon: String, lop: Int): List<Pair<String, String>> = when {
+        lop != Lop.LOP_9 -> CAC_KY
+        mon == PhanHoc.NGU_VAN -> listOf(KY_VAO_10)
+        mon in MON_VAO_10 -> CAC_KY + KY_VAO_10
+        else -> CAC_KY
+    }
+
+    /**
+     * Ky cua mot de thi theo ma de: "TGK1-2" ra "GK1", "CK1-7" ra "CK1", "TV10-1" ra "V10". Khong
+     * doc ra thi "". Cach doc nam o [DeThi.kyCuaMa] (30/11/2026), de [DeThi.phutMacDinh] dung chung.
+     */
+    fun kyCua(de: DeThi.De): String = DeThi.kyCuaMa(de.ma)
 
     /** So cua de trong ky, theo duoi ma de: "KGK1-5" ra "5". */
     fun soDe(de: DeThi.De): String = de.ma.substringAfterLast('-')
-
-    private val KY = Regex("""(GK|CK)[12]""")
 
     /** Ket qua mo mot de thi bang tay: de da mo, hay cau noi vi sao khong mo. */
     data class MoDeThi(val de: DeGiai?, val loi: String?)
@@ -376,6 +416,9 @@ object GiaiDe {
         bayGio: Long = System.currentTimeMillis()
     ): MoDeThi {
         val dt = DeThi.theoMa(context, ma) ?: return MoDeThi(null, "Máy không có đề $ma.")
+        // Tat phan lop 9 thi khong de lop 9 nao mo duoc, ke ca lenh cua Ba Huy (30/11/2026): Bang dieu
+        // khien luc do khong thay de lop 9 nao, lenh mang ma lop 9 chi co the la lenh cu.
+        if (dt.lop !in Lop.cacLopMo(context)) return MoDeThi(null, "Phần lớp ${dt.lop} chưa mở trên tablet.")
         dangMo(context, bayGio).firstOrNull { maDeThi(it) == ma }?.let { return MoDeThi(it, null) }
         if (!choBa) {
             val thieu = thieuPhamVi(context, dt)
@@ -416,9 +459,14 @@ object GiaiDe {
     const val TT_DANG = "DANG"
     const val TT_XONG = "XONG"
 
-    /** Moi de cua moi mon, theo thu tu bo de roi thu tu trong file. */
+    /**
+     * Moi de cua moi mon, theo thu tu bo de roi thu tu trong file. Chi de cua lop dang mo
+     * ([Lop.cacLopMo], 30/11/2026): tat phan lop 9 thi trang Luyen tap va Bang dieu khien khong
+     * thay de lop 9 nao.
+     */
     fun tinhTrangDeThi(context: Context, bayGio: Long = System.currentTimeMillis()): List<TinhTrangDeThi> {
-        val cac = DeThi.tatCa(context)
+        val lopMo = Lop.cacLopMo(context)
+        val cac = DeThi.tatCa(context).filter { it.lop in lopMo }
         if (cac.isEmpty()) return emptyList()
         val moc = docMoc(context)
         val mo = dangMo(context, bayGio).filter { it.loai == LOAI_DE_THI }
@@ -525,22 +573,22 @@ object GiaiDe {
      * Toan: lop vua hoc xong mot chuong ma muc "Ôn tập chương" cua chuong do chua co cau
      * nao tung ra thi lay muc do. Con lai lay cac bai gan moc cua moi phan.
      */
-    private fun chonCauTuan(context: Context, mon: String, bayGio: Long): Chon? {
-        val tuDo = cauTuDo(context, mon, bayGio)
+    private fun chonCauTuan(context: Context, mon: String, bayGio: Long, lop: Int = Lop.LOP_8): Chon? {
+        val tuDo = cauTuDo(context, mon, bayGio, lop)
         if (mon == PhanHoc.TIENG_ANH) {
-            testVuaToi(context, bayGio)?.let { ten ->
-                val cua = cauCuaMuc(context, mon, ten, bayGio)
+            testVuaToi(context, bayGio, lop)?.let { ten ->
+                val cua = cauCuaMuc(context, mon, ten, bayGio, lop)
                 if (cua.size >= TOI_THIEU_CAU) return Chon(cua.first().nguon, ten, cua)
             }
         }
         if (mon == LichKiemTra.TOAN) {
-            chuongVuaXong(context, bayGio)?.let { onTap ->
+            chuongVuaXong(context, bayGio, lop)?.let { onTap ->
                 val cua = tuDo.filter { it.bai == onTap }
                 ghep(cua, soTn = SO_TN_CHUONG, soBaiTl = SO_BAI_TL_CHUONG, uuTien = listOf(onTap))
                     ?.let { return Chon(it.first().nguon, onTap, it) }
             }
         }
-        val khoang = NganHang.boDoKhoangCach(context, mon)
+        val khoang = NganHang.boDoKhoangCach(context, mon, lop)
         val baiGan = tuDo.map { it.bai }.distinct()
             .filter { khoang(it) < SO_BAI_GAN_MOC }
             .sortedBy(khoang)
@@ -550,14 +598,14 @@ object GiaiDe {
     }
 
     /** Cau cua de on truoc kiem tra: dung may bai, may chuong dong chu nhac toi. */
-    private fun chonCauKiemTra(context: Context, kt: LichKiemTra.KiemTra, bayGio: Long): Chon? {
+    private fun chonCauKiemTra(context: Context, kt: LichKiemTra.KiemTra, bayGio: Long, lop: Int = Lop.LOP_8): Chon? {
         val kho = KhoBai.get(context)
         val han = bayGio - MOT_NAM
         val daNop = kho.cacCauDaNop(han)
         val trongDe = kho.cauTrongDeConHan(bayGio)
         // Lop co the kiem tra ca bai chua chon lam moc: co noi thi co biet, nen khong cat
         // theo moc o day. Chi bo cau da nop va cau dang nam trong de khac.
-        val tatCa = NganHang.sachBaiTapCua(kt.mon).flatMap { kho.cacCauCuaNguon(it.nguon) }
+        val tatCa = NganHang.sachBaiTapCua(kt.mon, lop).flatMap { kho.cacCauCuaNguon(it.nguon) }
             .filter { hopLe(it) && it.id !in daNop && it.id !in trongDe }
         val cacBai = when {
             kt.cacBai.isNotEmpty() -> tatCa.map { it.bai }.distinct()
@@ -570,7 +618,7 @@ object GiaiDe {
             return chonTheoBai(tatCa, kt.mon, cacBai.sortedByDescending { PhanHoc.soBai(it) ?: 0 })
         }
         // Dong chu khong noi bai nao ("tiết sau kiểm tra 15 phút"): on cac bai gan moc.
-        return chonCauTuan(context, kt.mon, bayGio)
+        return chonCauTuan(context, kt.mon, bayGio, lop)
     }
 
     /**
@@ -578,23 +626,23 @@ object GiaiDe {
      * 12) va chua cau nao cua no tung ra. Dung nhu muc "Ôn tập chương" cua SBT Toan: tuan do
      * de tuan la nguyen bai Test Yourself (Ba Huy dong y ngay 29/9/2026).
      */
-    private fun testVuaToi(context: Context, bayGio: Long): String? {
-        val daHoc = PhanHoc.baiDaHoc(context, PhanHoc.TIENG_ANH) ?: return null
+    private fun testVuaToi(context: Context, bayGio: Long, lop: Int = Lop.LOP_8): String? {
+        val daHoc = PhanHoc.baiDaHoc(context, PhanHoc.TIENG_ANH, lop) ?: return null
         val unit = daHoc.maxOrNull() ?: return null
         if (unit < 3) return null
         val ten = "Test Yourself ${unit / 3}"
         val kho = KhoBai.get(context)
         val daDung = kho.cacCauDaNop(bayGio - MOT_NAM) + kho.cacDeTu(bayGio - MOT_NAM).flatMap { it.cauIds }
-        val cua = NganHang.sachBaiTapCua(PhanHoc.TIENG_ANH).flatMap { kho.cacCauCuaNguon(it.nguon) }
+        val cua = NganHang.sachBaiTapCua(PhanHoc.TIENG_ANH, lop).flatMap { kho.cacCauCuaNguon(it.nguon) }
             .filter { it.bai == ten }
         return ten.takeIf { cua.isNotEmpty() && cua.none { it.id in daDung } }
     }
 
     /** Moi cau lam duoc tren may cua mot muc (mot bai, mot Test Yourself), theo thu tu in. */
-    private fun cauCuaMuc(context: Context, mon: String, bai: String, bayGio: Long): List<CauHoi> {
+    private fun cauCuaMuc(context: Context, mon: String, bai: String, bayGio: Long, lop: Int = Lop.LOP_8): List<CauHoi> {
         val kho = KhoBai.get(context)
         val trongDe = kho.cauTrongDeConHan(bayGio)
-        return NganHang.sachBaiTapCua(mon).flatMap { kho.cacCauCuaNguon(it.nguon) }
+        return NganHang.sachBaiTapCua(mon, lop).flatMap { kho.cacCauCuaNguon(it.nguon) }
             .filter { it.bai == bai && hopLe(it) && it.id !in trongDe }
     }
 
@@ -602,12 +650,12 @@ object GiaiDe {
      * Cau SBT co the vao de: trong cac bai lop da hoc (ca muc on tap chuong cua chuong
      * da hoc xong), lam duoc tren may, chua tung nop, khong nam trong de khac con han.
      */
-    private fun cauTuDo(context: Context, mon: String, bayGio: Long): List<CauHoi> {
-        val daHoc = PhanHoc.baiDaHoc(context, mon) ?: return emptyList()
+    private fun cauTuDo(context: Context, mon: String, bayGio: Long, lop: Int = Lop.LOP_8): List<CauHoi> {
+        val daHoc = PhanHoc.baiDaHoc(context, mon, lop) ?: return emptyList()
         val kho = KhoBai.get(context)
         val daNop = kho.cacCauDaNop(bayGio - MOT_NAM)
         val trongDe = kho.cauTrongDeConHan(bayGio)
-        val cacCau = NganHang.sachBaiTapCua(mon).flatMap { kho.cacCauCuaNguon(it.nguon) }
+        val cacCau = NganHang.sachBaiTapCua(mon, lop).flatMap { kho.cacCauCuaNguon(it.nguon) }
         val chuongXong = chuongDaXong(cacCau, daHoc)
         return cacCau.filter { c ->
             val so = PhanHoc.soBai(c.bai)
@@ -652,10 +700,10 @@ object GiaiDe {
      * Muc "Ôn tập chương" cua chuong Toan lop vua hoc xong, neu muc do chua co cau nao
      * tung ra (trong de hay da nop). null la khong co chuong nao nhu vay.
      */
-    private fun chuongVuaXong(context: Context, bayGio: Long): String? {
-        val daHoc = PhanHoc.baiDaHoc(context, LichKiemTra.TOAN) ?: return null
+    private fun chuongVuaXong(context: Context, bayGio: Long, lop: Int = Lop.LOP_8): String? {
+        val daHoc = PhanHoc.baiDaHoc(context, LichKiemTra.TOAN, lop) ?: return null
         val kho = KhoBai.get(context)
-        val cacCau = NganHang.sachBaiTapCua(LichKiemTra.TOAN).flatMap { kho.cacCauCuaNguon(it.nguon) }
+        val cacCau = NganHang.sachBaiTapCua(LichKiemTra.TOAN, lop).flatMap { kho.cacCauCuaNguon(it.nguon) }
         val xong = chuongDaXong(cacCau, daHoc)
         val daDung = kho.cacCauDaNop(bayGio - MOT_NAM) +
             kho.cacDeTu(bayGio - MOT_NAM).flatMap { it.cauIds }
@@ -852,10 +900,12 @@ object GiaiDe {
         context: Context,
         mon: String,
         nguon: String? = null,
-        bayGio: Long = System.currentTimeMillis()
+        bayGio: Long = System.currentTimeMillis(),
+        lop: Int? = null
     ): List<DeGiai> =
         KhoBai.get(context).cacDeConHan(bayGio).filter {
-            it.loai == LOAI_SGK && !it.daNop && it.mon == mon && (nguon == null || it.nguon == nguon)
+            it.loai == LOAI_SGK && !it.daNop && it.mon == mon && (nguon == null || it.nguon == nguon) &&
+                (lop == null || Lop.cuaNguon(it.nguon) == lop)
         }.sortedByDescending { it.taoLuc }
 
     /** Cau phai viet cua bai SGK: cau con chon ma khong lam duoc tren may, chup sau khi nop. */
@@ -885,12 +935,15 @@ object GiaiDe {
      * Khong ke bai tap SGK ([LOAI_SGK]): bai do chi o "Làm bài tập trong SGK" ([baiSgkDangLam]),
      * khong len man chinh hay cac dong de cua trang Luyen tap.
      */
-    fun dangMo(context: Context, bayGio: Long = System.currentTimeMillis()): List<DeGiai> =
-        KhoBai.get(context).cacDeConHan(bayGio - GIO_NOP_MUON * 60 * 60_000L).filter { de ->
+    fun dangMo(context: Context, bayGio: Long = System.currentTimeMillis()): List<DeGiai> {
+        // De cua lop chua mo (lop 9 khi cong tac tat) khong hien, 30/11/2026.
+        val lopMo = Lop.cacLopMo(context)
+        return KhoBai.get(context).cacDeConHan(bayGio - GIO_NOP_MUON * 60 * 60_000L).filter { de ->
             val conHan = de.hetHan > bayGio ||
                 (de.daBatDau && de.hetHan + GIO_NOP_MUON * 60 * 60_000L > bayGio)
-            de.loai != LOAI_SGK && conHan && !xongViecCuaCon(context, de)
+            de.loai != LOAI_SGK && conHan && Lop.cuaNguon(de.nguon) in lopMo && !xongViecCuaCon(context, de)
         }.sortedBy { it.hetHan }
+    }
 
     /**
      * De da cham xong trong ngay hom nay, de man chinh hien dong da xong kem diem. Khong ke bai
@@ -899,11 +952,13 @@ object GiaiDe {
     fun xongHomNay(context: Context, bayGio: Long = System.currentTimeMillis()): List<DeGiai> {
         val homNay = ngayCua(bayGio)
         val kho = KhoBai.get(context)
+        val lopMo = Lop.cacLopMo(context)
         // Xet ngay truoc: daCoDiem doc cau cua de tu kho, ma phan lon de khong xong hom nay.
         return (kho.cacDeTu(bayGio - 30 * MOT_NGAY) + kho.cacDeConHan(bayGio - 2 * MOT_NGAY))
             .distinctBy { it.id }
             .filter { de ->
-                de.loai != LOAI_SGK && ngayCua(maxOf(de.nopLuc, de.chamLuc)) == homNay && daCoDiem(context, de)
+                de.loai != LOAI_SGK && ngayCua(maxOf(de.nopLuc, de.chamLuc)) == homNay &&
+                    Lop.cuaNguon(de.nguon) in lopMo && daCoDiem(context, de)
             }
     }
 
@@ -1078,9 +1133,13 @@ object GiaiDe {
         return KetQuaNop(moi, sao, de.saoToiDa, phut, quy, ghi.sumOf { it.phutGiu })
     }
 
-    /** "Giải đề Toán", "Ôn kiểm tra KHTN", "Đề thi thử Tiếng Anh", "Làm bài tập trong SGK · Toán". */
+    /**
+     * "Giải đề Toán", "Ôn kiểm tra KHTN", "Đề thi thử Tiếng Anh", "Làm bài tập trong SGK · Toán". De
+     * lop 9 them so lop sau ten mon ("Đề thi thử Toán 9", 30/11/2026), de nhat ky va man chinh noi
+     * ro lop khi Le Hoa lam ca hai lop.
+     */
     fun tenDe(de: DeGiai): String {
-        val mon = tenMon(de.mon)
+        val mon = tenMon(de.mon) + if (Lop.cuaNguon(de.nguon) == Lop.LOP_8) "" else " ${Lop.cuaNguon(de.nguon)}"
         return when (de.loai) {
             LOAI_KIEM_TRA -> "Ôn kiểm tra $mon"
             LOAI_DE_THI -> "Đề thi thử $mon"

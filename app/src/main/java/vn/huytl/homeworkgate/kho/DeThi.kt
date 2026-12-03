@@ -32,6 +32,14 @@ import vn.huytl.homeworkgate.data.LichKiemTra
  *
  * Doc tu assets mot lan moi tien trinh roi giu trong bo nho: file khong doi trong luc app
  * chay, va man Giai de hoi khung de moi lan ve.
+ *
+ * LOP 9 VA DE VAO LOP 10 (Ba Huy chot 30/11/2026). Moi de mang lop cua bo de ([De.lop], tu
+ * [NganHang.Sach.lop]); bo de lop 9 chua co file thi khong doc. De thi vao lop 10 TP.HCM (Toan,
+ * Ngu van, Tieng Anh) nam chung file de cua mon lop 9, la mot ky moi "V10" ([kyCuaMa]): ma de
+ * "TV10-1" (Toan), "VV10-1" (Ngu van), "V10-1" (Tieng Anh). De lop 9 kiem tra giua ki, cuoi ki
+ * chen so 9 vao ma ("T9GK1-1", "K9CK1-2", "9GK1-3"), vi ma de la khoa cua [DeGiai] va cua lenh mo
+ * de tu Bang dieu khien, nen khong duoc trung ma de lop 8. Hai de trung ma thi giu de dung truoc
+ * (lop 8) va bo de sau, kem mot dong log. Xem tools/ghep/DINH_DANG.md.
  */
 object DeThi {
 
@@ -92,7 +100,9 @@ object DeThi {
          * [vn.huytl.homeworkgate.data.GiaiDe.thieuPhamVi]). Cau thieu bai_sgk thi coi nhu de thi
          * ca nam: moi bai cua mon, nhu [denBai]. De Anh rong.
          */
-        val cacBai: Set<Int> = emptySet()
+        val cacBai: Set<Int> = emptySet(),
+        /** Lop cua de (30/11/2026): lop cua bo de chua no. Xem [Lop]. */
+        val lop: Int = Lop.LOP_8
     ) {
         /** Cac cau lam tren may, theo thu tu in, moi id mot lan. */
         val cauIds: List<String> get() = cacMuc.filter { it.boMay.isBlank() }.map { it.cauId }.distinct()
@@ -105,8 +115,12 @@ object DeThi {
          * KHTN la tong so bai cua cac phan tinh tu bai dau toi bai de cham toi.
          */
         val doRong: Int
-            get() = if (laTiengAnh) denUnit
-            else denBai.entries.sumOf { (ma, bai) -> PhanHoc.theoMa(ma)?.cacSoToi(bai)?.size ?: 0 }
+            get() = when {
+                laTiengAnh -> denUnit
+                // Mon khong chia phan (de Ngu van vao 10, 30/11/2026): so bai cua pham vi.
+                denBai.isEmpty() -> cacBai.size
+                else -> denBai.entries.sumOf { (ma, bai) -> PhanHoc.theoMa(ma)?.cacSoToi(bai)?.size ?: 0 }
+            }
     }
 
     /** Mot cau co hinh an, kem de chua no: cho man lam lai, on lai, noi cau dung mot minh. */
@@ -168,17 +182,54 @@ object DeThi {
 
     private val TEN_BAI = Regex("""^\s*((?:Bài|Câu)\s+\d+)""")
 
-    /** Gio lam bai khi de khong in so phut: Toan 90, KHTN 60 (Ba Huy chot 1/10/2026), con lai 45. */
-    fun phutMacDinh(mon: String): Int = when (mon) {
-        LichKiemTra.TOAN -> 90
-        LichKiemTra.KHTN -> 60
-        else -> PHUT_MAC_DINH
+    /**
+     * Gio lam bai khi de khong in so phut: Toan 90, KHTN 60 (Ba Huy chot 1/10/2026), con lai 45. De
+     * thi vao lop 10 ([KY_VAO_10], Ba Huy chot 30/11/2026): Toan va Ngu van 120, Tieng Anh 90, nhu
+     * gio thi that cua TP.HCM. [ma] la ma de, de biet ky.
+     */
+    fun phutMacDinh(mon: String, ma: String = ""): Int {
+        if (kyCuaMa(ma) == KY_VAO_10) {
+            return when (mon) {
+                LichKiemTra.TOAN, PhanHoc.NGU_VAN -> 120
+                PhanHoc.TIENG_ANH -> 90
+                else -> PHUT_MAC_DINH
+            }
+        }
+        return when (mon) {
+            LichKiemTra.TOAN -> 90
+            LichKiemTra.KHTN -> 60
+            else -> PHUT_MAC_DINH
+        }
     }
 
-    private fun doc(context: Context): List<De> = NganHang.boDeThi().flatMap { sach ->
-        runCatching { docQuyen(context, sach) }.getOrElse { e ->
-            Log.w(TAG, "khong doc duoc ${sach.file}: ${e.message}")
-            emptyList()
+    /** Ma ky cua de thi vao lop 10, xem [kyCuaMa]. */
+    const val KY_VAO_10 = "V10"
+
+    /**
+     * Ky cua mot de theo ma de: "TGK1-2" ra "GK1", "CK1-7" ra "CK1", "KCK1-DC1" ra "CK1", "T9GK1-1"
+     * ra "GK1", "TV10-3", "VV10-1", "V10-2" ra "V10". Khong doc ra thi "".
+     *
+     * Lay cum dau tien khop (GK|CK)1|2 hay V10, khong neo dau chuoi: ma lop 8 co tien to mon ("T",
+     * "K", khong co voi Tieng Anh), ma lop 9 them so 9, ma vao 10 co "V10" sau tien to mon. Truoc
+     * 30/11/2026 ham nay chi doc (GK|CK)[12], nam o [vn.huytl.homeworkgate.data.GiaiDe.kyCua].
+     */
+    fun kyCuaMa(ma: String): String = KY.find(ma)?.value.orEmpty()
+
+    private val KY = Regex("""(GK|CK)[12]|V10""")
+
+    /**
+     * Doc moi bo de co file trong may, ca hai lop. Ma de trung (de lop 9 dat nham ma lop 8) thi giu
+     * de dung truoc, bo de sau: hai de mot ma thi lenh mo de va khoa [DeGiai] khong biet de nao.
+     */
+    private fun doc(context: Context): List<De> {
+        val daCo = HashSet<String>()
+        return NganHang.moiBoDeThi().filter { NganHang.coTrongMay(context, it) }.flatMap { sach ->
+            runCatching { docQuyen(context, sach) }.getOrElse { e ->
+                Log.w(TAG, "khong doc duoc ${sach.file}: ${e.message}")
+                emptyList()
+            }
+        }.filter { de ->
+            daCo.add(de.ma).also { moi -> if (!moi) Log.w(TAG, "ma de ${de.ma} trung, bo de o ${de.nguon}") }
         }
     }
 
@@ -233,10 +284,11 @@ object DeThi {
                 mon = sach.mon,
                 ten = b.optString("bai").trim(),
                 denUnit = if (laAnh) meta.optInt("den_unit", DEN_UNIT_CA_NAM) else 0,
-                denBai = if (laAnh) emptyMap() else denBai(sach.mon, ma, cacMuc),
-                phut = meta.optInt("phut", phutMacDinh(sach.mon)),
+                denBai = if (laAnh) emptyMap() else denBai(sach.mon, ma, cacMuc, sach.lop),
+                phut = meta.optInt("phut", phutMacDinh(sach.mon, ma)),
                 cacMuc = cacMuc,
-                cacBai = if (laAnh) emptySet() else cacBai(sach.mon, cacMuc)
+                cacBai = if (laAnh) emptySet() else cacBai(sach.mon, cacMuc, sach.lop),
+                lop = sach.lop
             )
         }
     }
@@ -248,14 +300,16 @@ object DeThi {
      * doan: coi nhu de thi ca nam, moi phan toi bai cuoi cua phan, nhu de Anh khong ghi pham vi
      * ([DEN_UNIT_CA_NAM]). Doan sai theo chieu nguoc lai thi de tu mo truoc khi lop hoc toi.
      */
-    private fun denBai(mon: String, ma: String, cacMuc: List<Muc>): Map<String, Int> {
+    private fun denBai(mon: String, ma: String, cacMuc: List<Muc>, lop: Int): Map<String, Int> {
         val lam = cacMuc.filter { it.boMay.isBlank() }
-        val cacPhan = PhanHoc.cuaMon(mon)
-        if (lam.any { it.baiSgk <= 0 || PhanHoc.cuaBai(mon, it.baiSgk) == null }) {
+        val cacPhan = PhanHoc.cuaMon(mon, lop)
+        // Mon khong chia phan (de Ngu van vao 10): khong co phan nao de ghi, pham vi nam o [cacBai].
+        if (cacPhan.isEmpty()) return emptyMap()
+        if (lam.any { it.baiSgk <= 0 || PhanHoc.cuaBai(mon, it.baiSgk, lop) == null }) {
             Log.w(TAG, "de $ma co cau thieu bai_sgk, coi nhu thi ca nam")
             return cacPhan.associate { p -> p.ma to p.cacKhoang.maxOf { it.last } }
         }
-        val caoNhat = lam.groupBy { PhanHoc.cuaBai(mon, it.baiSgk)!!.ma }
+        val caoNhat = lam.groupBy { PhanHoc.cuaBai(mon, it.baiSgk, lop)!!.ma }
             .mapValues { (_, cac) -> cac.maxOf { it.baiSgk } }
         // Giu thu tu phan cua PhanHoc (Dai so truoc Hinh hoc, Hoa truoc Li) cho dong chu pham vi.
         return cacPhan.mapNotNull { p -> caoNhat[p.ma]?.let { p.ma to it } }.toMap()
@@ -264,14 +318,30 @@ object DeThi {
     /**
      * Moi bai SGK ma cac cau lam tren may cua de cham toi. Co cau thieu bai_sgk thi khong doan:
      * coi nhu de thi ca nam, moi bai cua mon, giong [denBai].
+     *
+     * Mon khong chia phan (Ngu van, 30/11/2026: de vao lop 10) khong co khoang bai nao de doi chieu:
+     * bai_sgk la so bai Ngu van ("Bài 3. ...", xem [PhanHoc.soBaiCua]), thieu thi coi nhu ca nam,
+     * moi bai [BAI_CA_NAM_VAN]. De vao 10 hoi kien thuc ca nam, nen phan lon de mo khi Le Hoa da
+     * danh dau du cac bai Ngu van 9.
      */
-    private fun cacBai(mon: String, cacMuc: List<Muc>): Set<Int> {
+    private fun cacBai(mon: String, cacMuc: List<Muc>, lop: Int): Set<Int> {
         val lam = cacMuc.filter { it.boMay.isBlank() }
-        if (lam.any { it.baiSgk <= 0 || PhanHoc.cuaBai(mon, it.baiSgk) == null }) {
-            return PhanHoc.cuaMon(mon).flatMap { it.cacSo }.toSortedSet()
+        val cacPhan = PhanHoc.cuaMon(mon, lop)
+        if (cacPhan.isEmpty()) {
+            if (lam.any { it.baiSgk <= 0 }) return BAI_CA_NAM_VAN.toSortedSet()
+            return lam.map { it.baiSgk }.toSortedSet()
+        }
+        if (lam.any { it.baiSgk <= 0 || PhanHoc.cuaBai(mon, it.baiSgk, lop) == null }) {
+            return cacPhan.flatMap { it.cacSo }.toSortedSet()
         }
         return lam.map { it.baiSgk }.toSortedSet()
     }
+
+    /**
+     * Cac bai Ngu van ca nam, cho de Ngu van khong ghi bai_sgk: SGK Ngu van 8 va 9 Ket noi tri thuc
+     * deu co 10 bai, 5 bai moi tap (lop 9 doc muc luc ngay 30/11/2026; Bai 10 la bai du an doc sach).
+     */
+    private val BAI_CA_NAM_VAN = 1..10
 
     private fun chuoi(a: org.json.JSONArray?): List<String> =
         if (a == null) emptyList() else (0 until a.length()).map { a.optString(it).trim() }.filter { it.isNotEmpty() }

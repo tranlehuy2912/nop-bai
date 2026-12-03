@@ -234,7 +234,7 @@ class CachKiemGioActivity : AppCompatActivity() {
         val daTu = LuatTuVung.phutTrongNgay(KhoBai.get(this).giayTuVungTu(moc0Gio()))
         val tranTu = LuatTuVung.phutTrongNgay(LuatTuVung.GIAY_TRAN_MOI_NGAY)
         val coBoTu = runCatching {
-            BoTuVung.BO.any { KhoBai.get(this).soTuCua(it.bo) > 0 }
+            BoTuVung.BO.any { it.lop in vn.huytl.homeworkgate.kho.Lop.cacLopMo(this) && KhoBai.get(this).soTuCua(it.bo) > 0 }
         }.getOrDefault(false)
         themDong(
             box,

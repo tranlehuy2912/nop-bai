@@ -23,6 +23,7 @@ import vn.huytl.homeworkgate.databinding.StActivityLamBaiBinding
 import vn.huytl.homeworkgate.kho.CauHoi
 import vn.huytl.homeworkgate.kho.DeThi
 import vn.huytl.homeworkgate.kho.NganHang
+import vn.huytl.homeworkgate.kho.Lop
 import vn.huytl.homeworkgate.kho.PhanHoc
 
 /**
@@ -66,6 +67,9 @@ class LamBaiActivity : AppCompatActivity() {
     /** Phan dang luyen ("Luyện tập Toán Đại số"), null la ca mon. */
     private var phan: PhanHoc.Phan? = null
 
+    /** Lop cua cau Luyen tap (30/11/2026): lop cua phan, hay lop cua khu mon khi mon khong chia phan. */
+    private var lop = Lop.LOP_8
+
     private var cac: List<LamTrenMay.Muc> = emptyList()
     private var vt = 0
     private var luot = LuatGhep.Luot(1)
@@ -100,6 +104,7 @@ class LamBaiActivity : AppCompatActivity() {
         mon = intent.getStringExtra(EXTRA_MON).orEmpty()
         nhan = intent.getStringExtra(EXTRA_NHAN).orEmpty()
         phan = intent.getStringExtra(EXTRA_PHAN)?.let { PhanHoc.theoMa(it) }
+        lop = intent.getIntExtra(EXTRA_LOP, phan?.lop ?: Lop.LOP_8)
         b.nutQuayLai.setOnClickListener { finish() }
         b.nutKiem.setOnClickListener { kiem() }
         b.nutTiep.setOnClickListener { tiep() }
@@ -119,8 +124,8 @@ class LamBaiActivity : AppCompatActivity() {
         LamTrenMay.Loai.ON -> if (mon.isBlank()) "Ôn lại câu đến hẹn" else "Ôn tập ${GiaiDe.tenMon(mon)}"
         LamTrenMay.Loai.LUYEN -> "Luyện chỗ hay vấp"
         // Lich su va Dia li: ten phan da la ten mon ("Luyện tập Địa lí"), khong ghi them "Sử - Địa".
-        else -> phan?.takeIf { mon == PhanHoc.LSDL }?.let { "Luyện tập ${it.tenDai}" }
-            ?: ("Luyện tập ${GiaiDe.tenMon(mon)}" + (phan?.let { " ${it.tenDai}" } ?: ""))
+        else -> phan?.takeIf { mon == PhanHoc.LSDL }?.let { "Luyện tập ${it.tenDai}${Lop.nhan(this, lop)}" }
+            ?: ("Luyện tập ${GiaiDe.tenMon(mon)}${Lop.nhan(this, lop)}" + (phan?.let { " ${it.tenDai}" } ?: ""))
     }
 
     /**
@@ -130,8 +135,8 @@ class LamBaiActivity : AppCompatActivity() {
      */
     private fun hoiMocRoiTai() {
         if (loai != LamTrenMay.Loai.LAM_THEM) return tai()
-        if (PhanHoc.chuaChon(this, mon)) {
-            ChonHocToi.hoiMon(this, mon, huy = { finish() }) { tai() }
+        if (PhanHoc.chuaChon(this, mon, lop)) {
+            ChonHocToi.hoiMon(this, mon, lop, huy = { finish() }) { tai() }
             return
         }
         tai()
@@ -146,7 +151,7 @@ class LamBaiActivity : AppCompatActivity() {
                     when (loai) {
                         LamTrenMay.Loai.ON -> LamTrenMay.cauOn(ct, mon = mon.ifBlank { null })
                         LamTrenMay.Loai.LUYEN -> LamTrenMay.cauLuyen(ct, nhan)
-                        else -> LamTrenMay.cauLamThem(ct, mon, phan = phan)
+                        else -> LamTrenMay.cauLamThem(ct, mon, phan = phan, lop = lop)
                     }
                 }.getOrDefault(emptyList())
                 // Hinh an tim o day, ngoai luong giao dien: lan dau goi, DeThi doc ca cac file bo
@@ -292,7 +297,7 @@ class LamBaiActivity : AppCompatActivity() {
             val ct = this@LamBaiActivity
             val dem = withContext(Dispatchers.IO) {
                 runCatching {
-                    val theoPhan = LamTrenMay.demTheoPhan(ct, mon)
+                    val theoPhan = LamTrenMay.demTheoPhan(ct, mon, lop)
                     val p = phan
                     if (p != null) theoPhan[p.ma]
                     else theoPhan.values.fold(0 to 0) { a, x -> (a.first + x.first) to (a.second + x.second) }
@@ -313,16 +318,23 @@ class LamBaiActivity : AppCompatActivity() {
         const val EXTRA_MON = "mon"
         const val EXTRA_NHAN = "nhan"
         const val EXTRA_PHAN = "phan"
+        const val EXTRA_LOP = "lop"
 
         /**
          * Luyen tap mot mon; [phan] khac null thi chi cau cua phan do, moi phan mot dong o trang
          * Luyen tap (2/10/2026).
          */
-        fun moLamThem(context: Context, mon: String, phan: PhanHoc.Phan? = null) = context.startActivity(
+        fun moLamThem(
+            context: Context,
+            mon: String,
+            phan: PhanHoc.Phan? = null,
+            lop: Int = phan?.lop ?: Lop.LOP_8
+        ) = context.startActivity(
             Intent(context, LamBaiActivity::class.java)
                 .putExtra(EXTRA_LOAI, LamTrenMay.Loai.LAM_THEM.name)
                 .putExtra(EXTRA_MON, mon)
                 .putExtra(EXTRA_PHAN, phan?.ma)
+                .putExtra(EXTRA_LOP, lop)
         )
 
         /** On cau den hen; [mon] khac null thi chi cau cua mon do, dong "Ôn tập <môn>" (2/10/2026). */

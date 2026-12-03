@@ -109,6 +109,15 @@ object Duong {
     const val F_KHOA_HOC = "khoaHoc"
     const val F_BAT = "bat"
 
+    /**
+     * Mo phan lop 9 tren tablet (30/11/2026, Ba Huy chot), Boolean. Hai cho dung chung ten nay: ten
+     * muc lenh [Lenh.CAI_DAT] (Bang dieu khien bat tat o the Cai dat) va truong hop/caidat (tablet la
+     * nguon su that, ghi lai sau moi lan doi, ke ca khi Ba Huy gat cong tac tren tablet). Bat thi lop
+     * dang hoc la 9; tat thi tablet ve nhu lop 8, tien do lop 9 van giu. Vang truong nay trong
+     * hop/caidat la tablet ban cu, chua co muc nay: Bang dieu khien an cong tac.
+     */
+    const val F_MO_LOP9 = "moLop9"
+
     /** Gio di hoc laptop dang dat vao Timekpr-nExt, cung dang [F_KHOA_HOC]. Chi laptop ghi. */
     const val F_KHOA_HOC_DANG_DAT = "khoaHocDangDat"
 
@@ -434,8 +443,16 @@ object Duong {
      * gan nhat (ms), 0 khi chua nop lan nao. phut la gio lam bai cua de. doRong la do rong pham
      * vi (so Unit cua de Anh, tong so bai cac phan cua de Toan, KHTN), de dien thoai chon de hep
      * nhat ma khong phai doc chu phamVi.
+     *
+     * Tu 30/11/2026 moi de mang them [F_LOP]: lop cua de (8 hay 9). Tablet chi gui de lop 9 khi da
+     * mo phan lop 9 ([F_MO_LOP9]). Bang dieu khien ban cu khong doc truong nay va xep de lop 9 chung
+     * hang voi de lop 8 cung mon; ban moi tach hang theo lop khi co de lop 9. Vang (tablet ban cu)
+     * la lop 8.
      */
     const val F_CAC_DE_THI = "cacDeThi"
+
+    /** Lop cua mot de trong [F_CAC_DE_THI] (30/11/2026): 8 hay 9, so nguyen. */
+    const val F_LOP = "lop"
 
     // --- truong trong lenh/{id} ---
     const val F_KIEU = "kieu"

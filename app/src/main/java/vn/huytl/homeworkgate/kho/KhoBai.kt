@@ -1359,8 +1359,9 @@ class KhoBai private constructor(context: Context) :
         val motNam = bayGio - 365L * 24 * 60 * 60_000L
         val trongDe = cauTrongDeConHan(bayGio)
         val tuSbt = hayVap.flatMap { bai ->
-            val mon = NganHang.sachTheoNguon(bai.nguon)?.mon ?: return@flatMap emptyList()
-            NganHang.sachBaiTapCua(mon).flatMap { sbt ->
+            val sach = NganHang.sachTheoNguon(bai.nguon) ?: return@flatMap emptyList()
+            // SBT cung lop voi bai hay vap (30/11/2026): Bai 4 lop 9 khong rut cau Bai 4 lop 8.
+            NganHang.sachBaiTapCua(sach.mon, sach.lop).flatMap { sbt ->
                 readableDatabase.rawQuery(
                     """
                     SELECT * FROM cau_hoi c

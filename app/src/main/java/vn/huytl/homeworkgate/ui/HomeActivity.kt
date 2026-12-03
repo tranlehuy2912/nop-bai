@@ -50,6 +50,7 @@ import vn.huytl.homeworkgate.data.ViecNha
 import vn.huytl.homeworkgate.kho.BoThe
 import vn.huytl.homeworkgate.kho.BoTuVung
 import vn.huytl.homeworkgate.kho.KhoBai
+import vn.huytl.homeworkgate.kho.Lop
 import vn.huytl.homeworkgate.kho.NganHang
 import vn.huytl.homeworkgate.kho.PhanHoc
 import vn.huytl.homeworkgate.kho.PhamVi
@@ -788,18 +789,20 @@ class HomeActivity : AppCompatActivity() {
             (listOf(dau).filter { it.isNotEmpty() } + phieu.map { MaCau.hien(it) }).joinToString("\n")
         }
 
-    /** Cac mon co sach bai tap lam tren may trong kho. */
-    private fun monLamTrenMay(): List<String> =
-        LamTrenMay.MON.filter { NganHang.sachBaiTapCua(it).isNotEmpty() }
+    /** Cac mon co sach bai tap lam tren may trong kho, cua lop dang hoc (30/11/2026). */
+    private fun monLamTrenMay(): List<String> {
+        val lop = Lop.dangHoc(this)
+        return LamTrenMay.MON.filter { m -> NganHang.sachBaiTapCua(m, lop).any { NganHang.coTrongMay(this, it) } }
+    }
 
     /** Hoi mon roi mo man lam bai tren may. Chi mot mon thi mo thang. */
     private fun hoiMonLamTrenMay() {
         val mon = monLamTrenMay()
         if (mon.isEmpty()) return
-        if (mon.size == 1) return LamBaiActivity.moLamThem(this, mon.first())
+        if (mon.size == 1) return LamBaiActivity.moLamThem(this, mon.first(), lop = Lop.dangHoc(this))
         MaterialAlertDialogBuilder(this)
             .setTitle("Luyện tập môn gì?")
-            .setItems(mon.toTypedArray()) { _, i -> LamBaiActivity.moLamThem(this, mon[i]) }
+            .setItems(mon.toTypedArray()) { _, i -> LamBaiActivity.moLamThem(this, mon[i], lop = Lop.dangHoc(this)) }
             .show()
     }
 

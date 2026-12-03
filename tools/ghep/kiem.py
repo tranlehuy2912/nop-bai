@@ -53,6 +53,9 @@ TIENG_ANH = "Tiếng Anh"
 # PhanHoc.TAT_CA ben app: Toan Dai so 1-9, 18-32 va Hinh hoc 10-17, 33-39; KHTN Hoa 1-12,
 # Li 13-29, Sinh 30-47. Moi so trong khoang deu thuoc mot phan, nen chi can kiem khoang.
 BAI_SGK_CUOI = {"Toán": 39, "Khoa học tự nhiên": 47}
+# Lop 9 (30/11/2026, theo muc luc o ghep-nhap/lop9/MUC_LUC.md): file de lop 9 co nguon ket bang so 9
+# (dethitoan9, dethikhtn9, dethivan9). Ngu van 9 co 10 bai ca nam; de Van chi co de vao lop 10.
+BAI_SGK_CUOI_LOP9 = {"Toán": 32, "Khoa học tự nhiên": 51, "Ngữ văn": 10}
 # Phan sau "<ma de>." cua ma cau de Toan, KHTN: "C5", "B3a", "B2-1a", "TL2b". Khong co dau
 # cham: ma de cung khong co, nen dau cham duy nhat trong ma cau la cho tach de voi cau.
 KHOA_CAU_DE = re.compile(r"^[A-Za-z0-9-]+$")
@@ -105,7 +108,8 @@ def chuan_hoa(chu, giu_hoa=False, cat_cuoi=True):
 # ------------------------------------------------------------------ khong ke thu tu
 # Chep tu Ghep.khongKeThuTu (app/src/main/java/.../kho/Ghep.kt). Hai cach viet chi khac thu
 # tu hang tu (va, mon Toan, thu tu thua so trong don thuc) thi app cham la nhu nhau.
-NOI_VE = "=→<>≤≥≠"
+# "⇄" them 01/12/2026 (ester hoa KHTN 9), cung luc voi Ghep.kt.
+NOI_VE = "=→⇄<>≤≥≠"
 MU = re.compile(r"\^-?[0-9]+")
 HE_SO = re.compile(r"[0-9]+(,[0-9]+)?(/[0-9]+(,[0-9]+)?)?(\^-?[0-9]+)?")
 SO_GIUA = re.compile(r"[0-9]+(,[0-9]+)?(\^-?[0-9]+)?")
@@ -701,7 +705,7 @@ def la_trac_nghiem(c, cau_theo_ma):
     return c.get("dang") == "TRAC_NGHIEM" or (isinstance(g, dict) and g.get("kieu") == "CHON")
 
 
-def kiem_de_thi(so, b, dt, ma_de, mon, cau_theo_ma):
+def kiem_de_thi(so, b, dt, ma_de, mon, cau_theo_ma, bai_cuoi=None):
     """Bai la mot de thi in san (tu 30/9/2026, xem DINH_DANG.md): kiem khung de.
 
     Hai kieu de. De Tieng Anh mo theo 'den_unit', ma cau ket bang so cau in, may hien "Cau
@@ -718,7 +722,7 @@ def kiem_de_thi(so, b, dt, ma_de, mon, cau_theo_ma):
         so.l(ma, "mã đề thi trùng")
     ma_de.add(ma)
     la_anh = mon == TIENG_ANH
-    cuoi = BAI_SGK_CUOI.get(mon)
+    cuoi = (BAI_SGK_CUOI if bai_cuoi is None else bai_cuoi).get(mon)
     if la_anh:
         den = dt.get("den_unit")
         if not isinstance(den, int) or not 1 <= den <= 12:
@@ -729,7 +733,8 @@ def kiem_de_thi(so, b, dt, ma_de, mon, cau_theo_ma):
     else:
         if "den_unit" in dt:
             so.l(ma, "'den_unit' chỉ dùng cho đề Tiếng Anh; đề Toán, KHTN mở theo 'bai_sgk' của từng câu")
-        # De khong in thoi gian thi khong ghi: app dung 90 phut voi Toan, 60 voi KHTN.
+        # De khong in thoi gian thi khong ghi: app dung 90 phut voi Toan, 60 voi KHTN; de vao lop 10
+        # (lop 9) thi Toan, Ngu van 120.
         phut = dt.get("phut")
         if phut is not None and (not la_so_nguyen(phut) or not 10 <= phut <= 150):
             so.l(ma, f"'phut' phải là số phút 10 tới 150, đang là {phut!r}")
@@ -803,7 +808,8 @@ def kiem_sach(duong, hinh_goc):
     cau_theo_ma = {c.get("ma"): c for b in o.get("cac_bai", []) for c in b.get("cac_cau", [])}
     for b in o.get("cac_bai", []):
         if "de_thi" in b:
-            kiem_de_thi(so, b, b["de_thi"], ma_de, mon, cau_theo_ma)
+            kiem_de_thi(so, b, b["de_thi"], ma_de, mon, cau_theo_ma,
+                        BAI_SGK_CUOI_LOP9 if str(o.get("nguon", "")).endswith("9") else BAI_SGK_CUOI)
         for c in b.get("cac_cau", []):
             ma = c.get("ma", "?")
             if ma in ma_da_gap:

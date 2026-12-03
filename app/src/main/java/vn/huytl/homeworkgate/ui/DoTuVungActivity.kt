@@ -1,5 +1,7 @@
 package vn.huytl.homeworkgate.ui
 
+import android.app.Activity
+import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import androidx.activity.OnBackPressedCallback
@@ -21,6 +23,7 @@ import vn.huytl.homeworkgate.kho.BuoiDo
 import vn.huytl.homeworkgate.kho.Chieu
 import vn.huytl.homeworkgate.kho.HocToi
 import vn.huytl.homeworkgate.kho.KhoBai
+import vn.huytl.homeworkgate.kho.Lop
 import vn.huytl.homeworkgate.kho.PhanHoc
 import vn.huytl.homeworkgate.kho.TinhTrangTu
 import vn.huytl.homeworkgate.kho.TraTu
@@ -222,7 +225,13 @@ class DoTuVungActivity : AppCompatActivity() {
         b.boxBo.removeAllViews()
         b.txtTieuDe.setText(R.string.do_tu_title)
 
-        val cac = BoTuVung.BO.filter { kho.soTuCua(it.bo) > 0 }
+        // Bo cua lop dang xem o trang Luyen tap (30/11/2026); mo khong kem lop thi moi lop dang mo.
+        // Tat phan lop 9 thi khong bao gio co bo lop 9.
+        val lopMo = Lop.cacLopMo(this)
+        val lopLoc = intent.getIntExtra(EXTRA_LOP, 0).takeIf { it > 0 }
+        val cac = BoTuVung.BO.filter {
+            it.lop in lopMo && (lopLoc == null || it.lop == lopLoc) && kho.soTuCua(it.bo) > 0
+        }
         if (cac.isEmpty()) {
             b.txtTrong.visibility = View.VISIBLE
             b.txtTrong.setText(R.string.do_tu_chua_co_bo)
@@ -248,7 +257,7 @@ class DoTuVungActivity : AppCompatActivity() {
      */
     private fun theBo(bo: BoTuVung.Bo, conGio: Boolean): View {
         val kho = KhoBai.get(this)
-        val daHoc = PhanHoc.baiDaHoc(this, bo.mon)
+        val daHoc = PhanHoc.baiDaHoc(this, bo.mon, bo.lop)
         val caBo = kho.tinhTrangTu(bo.bo, LuatTuVung.LAN_DUNG_DE_TINH)
         // Da chon Unit thi thanh tien do tinh tren phan lop da hoc, nhu truoc khi co cho
         // chon. Chua chon hay chua hoc Unit nao thi phan do rong, va "Đã thuộc 0/0 từ"
@@ -282,7 +291,7 @@ class DoTuVungActivity : AppCompatActivity() {
             chuaHoc -> "Chưa có từ để hỏi"
             hetTu -> "Hôm nay xong rồi"
             !conGio -> "Đủ phút hôm nay, kiểm tra thêm vẫn được"
-            else -> "từ buổi này, trong ${HocToi.moTa(bo.mon, daHoc.orEmpty())}"
+            else -> "từ buổi này, trong ${HocToi.moTa(bo.mon, daHoc.orEmpty(), bo.lop)}"
         }
         val mauSo = when {
             chuaHoc -> mau(R.color.ink_soft)
@@ -305,7 +314,7 @@ class DoTuVungActivity : AppCompatActivity() {
         v.thanhThuoc.setIndicatorColor(if (sang) mauMon else mau(R.color.ok))
         v.chuThuoc.text = "Đã thuộc $thuoc/${tinh.size} từ"
 
-        v.chuHocToi.text = daHoc?.let { "Bài đã học: ${HocToi.moTa(bo.mon, it)}" }
+        v.chuHocToi.text = daHoc?.let { "Bài đã học: ${HocToi.moTa(bo.mon, it, bo.lop)}" }
             ?: "Bài đã học: chưa chọn"
         v.btnHocToi.text = if (chuaChon) "Chọn" else "Đổi"
         v.btnHocToi.setOnClickListener { hoiHocToi(bo, roiBatDau = chuaChon) }
@@ -328,8 +337,8 @@ class DoTuVungActivity : AppCompatActivity() {
      * xong la vao buoi luon.
      */
     private fun hoiHocToi(bo: BoTuVung.Bo, roiBatDau: Boolean) {
-        ChonHocToi.hoiMon(this, bo.mon) {
-            val daHoc = PhanHoc.baiDaHoc(this, bo.mon)
+        ChonHocToi.hoiMon(this, bo.mon, bo.lop) {
+            val daHoc = PhanHoc.baiDaHoc(this, bo.mon, bo.lop)
             if (roiBatDau && !daHoc.isNullOrEmpty()) batDau(bo) else veChonBo()
         }
     }
@@ -349,7 +358,7 @@ class DoTuVungActivity : AppCompatActivity() {
     private fun batDau(bo: BoTuVung.Bo) {
         val kho = KhoBai.get(this)
         // Bo chua chon Unit thi hoi truoc, du vao tu duong nao.
-        val daHoc = PhanHoc.baiDaHoc(this, bo.mon) ?: return hoiHocToi(bo, roiBatDau = true)
+        val daHoc = PhanHoc.baiDaHoc(this, bo.mon, bo.lop) ?: return hoiHocToi(bo, roiBatDau = true)
         val tinh = daMo(daHoc, kho.tinhTrangTu(bo.bo, LuatTuVung.LAN_DUNG_DE_TINH))
             .filter { it.denLuot }
         if (tinh.isEmpty()) return veChonBo()
@@ -808,11 +817,23 @@ class DoTuVungActivity : AppCompatActivity() {
 
     private fun Int.dp(): Int = (this * resources.displayMetrics.density).toInt()
 
-    private companion object {
+    companion object {
         /** Sao cua mot tu, cung la so phut cua no: xem [LuatTuVung.GIAY_MOI_TU]. */
-        const val SAO_MOI_TU = LuatTuVung.GIAY_MOI_TU / 60
+        private const val SAO_MOI_TU = LuatTuVung.GIAY_MOI_TU / 60
 
         /** Do mo cua khung phim trong luc may doc tu, xem [khoaChoDoc]. */
-        const val DO_MO_KHI_DOC = 0.45f
+        private const val DO_MO_KHI_DOC = 0.45f
+
+        private const val EXTRA_LOP = "lop"
+
+        /**
+         * Mo man Kiem tra tu vung. [lop] khac null thi chi bo tu cua lop do: o "Kiểm tra từ vựng" cua
+         * khu Tieng Anh lop 8 hay lop 9 tren trang Luyen tap (30/11/2026).
+         */
+        fun mo(activity: Activity, lop: Int? = null) {
+            activity.startActivity(Intent(activity, DoTuVungActivity::class.java).apply {
+                if (lop != null) putExtra(EXTRA_LOP, lop)
+            })
+        }
     }
 }

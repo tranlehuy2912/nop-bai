@@ -146,9 +146,12 @@ object SoCaiBai {
      */
     fun canSua(context: Context, now: Long = System.currentTimeMillis()): List<CauSo> {
         val tuan = now - HIEN_SUA_NGAY * 24 * 60 * 60_000L
+        // Cau cua lop chua mo (lop 9 khi cong tac tat, 30/11/2026) khong hien: tat la khong lo gi lop 9.
+        val lopMo = vn.huytl.homeworkgate.kho.Lop.cacLopMo(context)
         val con = dangChoSua(context, now).filter {
             it.luc >= tuan && !BoSua.daBo(context, it.khoa, it.luc) &&
-                !CauChuaRo.dangAn(context, it.khoa, it.luc)
+                !CauChuaRo.dangAn(context, it.khoa, it.luc) &&
+                vn.huytl.homeworkgate.kho.Lop.cuaCauId(it.khoa) in lopMo
         }
         if (con.isEmpty()) return con
         val trenMay = LamTrenMay.lamDuocTrenMay(context, con.filter { now >= it.luc + MOT_NGAY }.map { it.khoa })

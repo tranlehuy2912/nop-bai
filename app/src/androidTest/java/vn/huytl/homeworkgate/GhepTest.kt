@@ -104,6 +104,11 @@ class GhepTest {
         val hoa = bieuThuc("""{"kieu":"BIEU_THUC","sao":1,"dap":["2H₂ + O₂ → 2H₂O"],"phim":["H","O"],"nhieu":[]}""")
         assertTrue(hoa.dung("O₂+2H₂→2H₂O", khtn))
         assertFalse(hoa.dung("2H₂O→2H₂+O₂", khtn))
+        // "⇄" cung ngan hai ve nhu "→" (01/12/2026): nuoc sang ve trai, acid sang ve phai la sai.
+        val este = bieuThuc("""{"kieu":"BIEU_THUC","sao":1,"dap":["CH₃COOH+C₃H₇OH⇄CH₃COOC₃H₇+H₂O"],"phim":["H₂O"],"nhieu":[]}""")
+        assertTrue(este.dung("C₃H₇OH+CH₃COOH⇄H₂O+CH₃COOC₃H₇", khtn))
+        assertFalse(este.dung("H₂O+CH₃COOH+C₃H₇OH⇄CH₃COOC₃H₇", khtn))
+        assertFalse(este.dung("C₃H₇OH⇄CH₃COOC₃H₇+H₂O+CH₃COOH", khtn))
         val chat = bieuThuc("""{"kieu":"BIEU_THUC","sao":1,"dap":["H₂O"],"phim":["H","O"],"nhieu":[]}""")
         assertFalse(chat.dung("OH₂", khtn))
     }

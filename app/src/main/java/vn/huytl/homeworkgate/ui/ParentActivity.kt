@@ -27,6 +27,7 @@ import vn.huytl.homeworkgate.data.TinhLoiNhac
 import vn.huytl.homeworkgate.databinding.ActivityParentBinding
 import vn.huytl.homeworkgate.dongbo.DongBo
 import vn.huytl.homeworkgate.guard.ParentMode
+import vn.huytl.homeworkgate.kho.Lop
 import vn.huytl.homeworkgate.guard.PhienQuanLy
 import vn.huytl.homeworkgate.guard.Permissions
 import vn.huytl.homeworkgate.telegram.ApprovalService
@@ -66,6 +67,14 @@ class ParentActivity : AppCompatActivity() {
             // that su thoi chan. Nhap PIN dung ma khong gat cong tac thi may van khoa.
             Notifier.moToanBo(this, bat)
             ApprovalService.ensureRunning(this)
+            render()
+        }
+        // Mo phan lop 9 (Ba Huy chot 30/11/2026), xem kho/Lop. Loc isPressed nhu cong tac tren:
+        // render() dat lai trang thai cong tac thi khong duoc tu kich hoat lai.
+        binding.swLop9.setOnCheckedChangeListener { nut, bat ->
+            if (!nut.isPressed) return@setOnCheckedChangeListener
+            Lop.datMoLop9(this, bat, " trên tablet")
+            DongBo.dayCaiDat(this)
             render()
         }
         binding.btnLock.setOnClickListener { dungGioChoi() }
@@ -310,6 +319,14 @@ class ParentActivity : AppCompatActivity() {
         veManChan()
         veThongKe()
         veCanhBao()
+
+        val lop9 = Lop.moLop9(this)
+        binding.swLop9.isChecked = lop9
+        binding.txtLop9Detail.text = if (lop9) {
+            "Đang mở: Luyện tập, nộp bài, đề thi theo lớp 9. Lê Hòa vẫn vào lại được lớp 8. Gạt lại để tắt."
+        } else {
+            "Đang tắt: máy chỉ có phần lớp 8. Tiến độ lớp 9 vẫn giữ khi tắt."
+        }
 
         binding.txtNote.text = if (Permissions.hasDeviceAdmin(this)) {
             "Đang bật quản trị thiết bị nên không ai gỡ được app, kể cả ba Huy. " +

@@ -35,7 +35,9 @@ object BoThe {
         val mon: String,
         val ten: String,
         val file: String,
-        val phanBietHoa: Boolean = false
+        val phanBietHoa: Boolean = false,
+        /** Lop cua bo (30/11/2026), xem [Lop]. Khong ghi la lop 8. */
+        val lop: Int = Lop.LOP_8
     )
 
     /**
@@ -84,6 +86,38 @@ object BoThe {
             ten = "KHTN 8 phần Vật lí",
             file = "hocthuoc/khtn8li.json",
             phanBietHoa = true
+        ),
+        /*
+         * Cong thuc Toan 9 (30/11/2026, khai san). File chua co thi bo nay nhu khong co: khong nap,
+         * khong hien ([napNeuCan], [bang] bo bo khong co the nao).
+         */
+        Bo(
+            bo = "toan9ct",
+            mon = "Toán",
+            ten = "Công thức Toán 9",
+            file = "hocthuoc/toan9ct.json",
+            lop = Lop.LOP_9
+        ),
+        /*
+         * Hai bo KHTN 9 (02/12/2026), tach Li va Hoa nhu lop 8 vi hai phan hoc song song. Ma bo trung
+         * ma phan ([PhanHoc.TAT_CA]). Phan biet hoa thuong vi bo Hoa hoi cong thuc chat (CO va Co),
+         * bo Li hoi ki hieu dai luong (P, p). Phan Sinh khong co bo, ly do nhu lop 8.
+         */
+        Bo(
+            bo = "khtn9li",
+            mon = "Khoa học tự nhiên",
+            ten = "KHTN 9 phần Vật lí",
+            file = "hocthuoc/khtn9li.json",
+            phanBietHoa = true,
+            lop = Lop.LOP_9
+        ),
+        Bo(
+            bo = "khtn9hoa",
+            mon = "Khoa học tự nhiên",
+            ten = "KHTN 9 phần Hoá học",
+            file = "hocthuoc/khtn9hoa.json",
+            phanBietHoa = true,
+            lop = Lop.LOP_9
         )
     )
 
@@ -94,6 +128,8 @@ object BoThe {
         val kho = KhoBai.get(context)
         val sp = Prefs.get(context).raw()
         BO.forEach { bo ->
+            // Bo khai san ma chua co file (lop 9): bo qua im lang.
+            if (!Lop.coFile(context, bo.file)) return@forEach
             val doc = runCatching { doc(context, bo) }.getOrElse { e ->
                 Log.w(TAG, "khong doc duoc ${bo.file}: ${e.message}")
                 return@forEach
@@ -128,8 +164,8 @@ object BoThe {
      * "Bài N. ...", xem [HocThuocTest].
      */
     fun mocCua(context: Context, bo: String): Moc? {
-        val mon = theoMa(bo)?.mon ?: return null
-        val daHoc = PhanHoc.baiDaHoc(context, mon) ?: return null
+        val b = theoMa(bo) ?: return null
+        val daHoc = PhanHoc.baiDaHoc(context, b.mon, b.lop) ?: return null
         return Moc(
             chiBai = KhoBai.get(context).cacBaiTrongBoThe(bo)
                 .filter { PhanHoc.soBai(it)?.let { so -> so in daHoc } == true }.toSet()
@@ -169,7 +205,9 @@ object BoThe {
      */
     fun tinhTrangManChinh(context: Context): TinhTrang {
         val kho = KhoBai.get(context)
-        val cacBo = BO.filter { kho.soTheCua(it.bo) > 0 }
+        // Chi bo cua lop dang mo (30/11/2026): tat phan lop 9 thi bo lop 9 khong duoc ke.
+        val lopMo = Lop.cacLopMo(context)
+        val cacBo = BO.filter { it.lop in lopMo && kho.soTheCua(it.bo) > 0 }
         val moc = cacBo.map { it to mocCua(context, it.bo) }
         if (moc.any { (bo, m) -> m != null && kho.conTheDenLuot(bo.bo, denThuTu = m.denThuTu, chiBai = m.chiBai) }) {
             return TinhTrang.CO_THE
@@ -193,14 +231,17 @@ object BoThe {
     /**
      * Cac bo dang co the den luot, de con chon. Bo nao khong con gi thi van hien. [mon] khac
      * null thi chi bo cua mon do: dong "Kiểm tra công thức <môn>" o trang Luyen tap (2/10/2026).
+     * [lop] khac null thi chi bo cua lop do (o lop nao cua trang Luyen tap, 30/11/2026); null thi moi
+     * lop dang mo ([Lop.cacLopMo]).
      */
-    fun bang(context: Context, mon: String? = null): List<BoDaNap> {
+    fun bang(context: Context, mon: String? = null, lop: Int? = null): List<BoDaNap> {
         val kho = KhoBai.get(context)
-        return BO.filter { mon == null || it.mon == mon }.map { bo ->
+        val lopMo = Lop.cacLopMo(context)
+        return BO.filter { (mon == null || it.mon == mon) && (if (lop == null) it.lop in lopMo else it.lop == lop) }.map { bo ->
             val m = mocCua(context, bo.bo)
             // Cac bai cua phan bo the ma con da danh dau, de dong cuoi the noi lop dang o dau.
             val cacPhan = PhanHoc.cuaBoThe(bo.bo)
-            val cuaBo = PhanHoc.baiDaHoc(context, bo.mon)
+            val cuaBo = PhanHoc.baiDaHoc(context, bo.mon, bo.lop)
                 ?.filter { so -> cacPhan.any { it.chua(so) } }?.toSet()
             val hocToi = when {
                 m == null -> null
@@ -216,7 +257,7 @@ object BoThe {
                 tongThe = kho.soTheCua(bo.bo),
                 soThuoc = kho.soTheThuoc(bo.bo),
                 hocToi = hocToi,
-                moTaHocToi = cuaBo?.let { "Bài đã học: " + HocToi.moTa(bo.mon, it) }
+                moTaHocToi = cuaBo?.let { "Bài đã học: " + HocToi.moTa(bo.mon, it, bo.lop) }
             )
         }.filter { it.tongThe > 0 }
     }

@@ -5,6 +5,7 @@ import vn.huytl.homeworkgate.dongbo.DongBo
 import vn.huytl.homeworkgate.kho.CauHoi
 import vn.huytl.homeworkgate.kho.Ghep
 import vn.huytl.homeworkgate.kho.KhoBai
+import vn.huytl.homeworkgate.kho.Lop
 import vn.huytl.homeworkgate.kho.NganHang
 import vn.huytl.homeworkgate.kho.PhanHoc
 import vn.huytl.homeworkgate.kho.TraLoi
@@ -22,6 +23,11 @@ import vn.huytl.homeworkgate.kho.TraLoi
  * PHUT VA TRAN. Lam them, luyen, Giai de chung tran [LuatCongGio.TRAN_TREN_MAY]; on lai
  * tran rieng [LuatCongGio.TRAN_ON_MOI_NGAY]. Phan vuot tran vao quy gio choi ([QuyGio]).
  * Xong luc gio ngu thi giu toi sang nhu Claude cham trong gio ngu, xem [CongSang].
+ *
+ * THEO LOP (Ba Huy chot 30/11/2026). Luyen tap, Cau da lam dung lay cau cua mot lop: lop cua phan,
+ * hay lop dang xem o trang Luyen tap ([Lop]). On tap thi gom cau den hen cua moi lop dang mo (Ba
+ * Huy: cau lop 8 toi hen van hien o On tap sau khi mo lop 9). Tat phan lop 9 thi khong cau lop 9
+ * nao ra, ke ca cau den hen on.
  */
 object LamTrenMay {
 
@@ -105,15 +111,20 @@ object LamTrenMay {
      * [phan] khac null thi chi lay cau cua phan do (Ba Huy chot 2/10/2026: trang Luyen tap moi
      * phan mot dong, "Luyện tập Toán Đại số", "Luyện tập KHTN Hoá học"...). Ca ba buoc deu loc,
      * theo [PhanHoc.phanCuaCau]: cau muc on tap chuong lam o de tuan roi lam lai thi theo chuong.
+     *
+     * [lop] (30/11/2026): chi cau cua lop do, ca ba buoc. Mac dinh lop cua [phan], khong co phan
+     * (Tieng Anh, Ngu van) thi lop 8.
      */
     fun cauLamThem(
         context: Context,
         mon: String,
         gioiHan: Int = Int.MAX_VALUE,
         bayGio: Long = System.currentTimeMillis(),
-        phan: PhanHoc.Phan? = null
+        phan: PhanHoc.Phan? = null,
+        lop: Int = phan?.lop ?: Lop.LOP_8
     ): List<Muc> {
-        fun cuaPhan(c: CauHoi): Boolean = phan == null || PhanHoc.phanCuaCau(c) == phan
+        fun cuaPhan(c: CauHoi): Boolean =
+            Lop.cuaNguon(c.nguon) == lop && (phan == null || PhanHoc.phanCuaCau(c) == phan)
         val kho = KhoBai.get(context)
         val han = bayGio - MOT_NAM
         val trongDe = kho.cauTrongDeConHan(bayGio)
@@ -146,7 +157,7 @@ object LamTrenMay {
         // 3. Cau moi trong phan da hoc.
         if (ra.size < gioiHan) {
             val xong = kho.cacCauDaXong(han)
-            val theoBai = NganHang.cauSachDaHoc(context, mon)
+            val theoBai = NganHang.cauSachDaHoc(context, mon, lop)
                 .filter {
                     it.lamTrenMay && it.id !in luot && it.id !in xong && it.id !in trongDe &&
                         !it.bai.startsWith("Test Yourself") && cuaPhan(it)
@@ -192,6 +203,9 @@ object LamTrenMay {
      *
      * [mon] khac null thi chi cau cua mon do: tu 2/10/2026 trang Luyen tap moi mon mot dong
      * "Ôn tập <môn>" (Ba Huy chot), thay cho mot dong On lai chung.
+     *
+     * Moi lop dang mo (30/11/2026, Ba Huy chot): mo phan lop 9 thi On tap gom ca cau lop 8 den hen,
+     * giong nhau o ca hai lop cua trang Luyen tap; tat thi khong cau lop 9 nao.
      */
     fun cauOn(
         context: Context,
@@ -208,8 +222,12 @@ object LamTrenMay {
         val vuaSaiHet = cacLuot.groupBy { it.cauId }
             .filterValues { ds -> ds.last().let { !it.dung && bayGio < it.luc + LuatGhep.CHO_LAM_LAI_MS } }
             .keys
+        val lopMo = Lop.cacLopMo(context)
         val cac = kho.cacCauTheoId((denHen + lamLaiVongOn).distinct())
-            .filter { it.mon in MON && (mon == null || it.mon == mon) && it.id !in vuaSaiHet }
+            .filter {
+                it.mon in MON && (mon == null || it.mon == mon) && it.id !in vuaSaiHet &&
+                    Lop.cuaNguon(it.nguon) in lopMo
+            }
             .mapNotNull { muc(context, it) }
             .filter { m ->
                 m.cau.id in denHen ||
@@ -232,8 +250,9 @@ object LamTrenMay {
      */
     fun soDaOnHomNay(context: Context, mon: String, bayGio: Long = System.currentTimeMillis()): Int =
         runCatching {
+            val lopMo = Lop.cacLopMo(context)
             KhoBai.get(context).moiLuotTrenMay(nuaDem(bayGio))
-                .filter { it.vong >= 1 && it.mon == mon }
+                .filter { it.vong >= 1 && it.mon == mon && Lop.cuaCauId(it.cauId) in lopMo }
                 .map { it.cauId }.distinct().size
         }.getOrDefault(0)
 
@@ -247,16 +266,16 @@ object LamTrenMay {
      * 2/10/2026 ca SGK): muc "Ôn tập chương", "Luyện tập chung", "Test Yourself" khong bao gio
      * ra o dong Luyen tap nen khong dem.
      */
-    fun demTheoPhan(context: Context, mon: String): Map<String, Pair<Int, Int>> {
+    fun demTheoPhan(context: Context, mon: String, lop: Int = Lop.LOP_8): Map<String, Pair<Int, Int>> {
         val kho = KhoBai.get(context)
         val dung = kho.cacCauDaXong(0L)
-        val cac = NganHang.sachLuyenTapCua(mon).flatMap { kho.cacCauCuaNguon(it.nguon) }
+        val cac = NganHang.sachLuyenTapCua(mon, lop).flatMap { kho.cacCauCuaNguon(it.nguon) }
             .filter { it.lamTrenMay && !it.bai.startsWith("Test Yourself") }
         val ra = HashMap<String, Pair<Int, Int>>()
-        val khongChiaPhan = PhanHoc.cuaMon(mon).isEmpty()
+        val khongChiaPhan = PhanHoc.cuaMon(mon, lop).isEmpty()
         cac.forEach { c ->
             val so = PhanHoc.soBaiCua(c) ?: return@forEach
-            val khoa = if (khongChiaPhan) "" else PhanHoc.cuaBai(mon, so)?.ma ?: return@forEach
+            val khoa = if (khongChiaPhan) "" else PhanHoc.cuaBai(mon, so, lop)?.ma ?: return@forEach
             val (d, t) = ra[khoa] ?: (0 to 0)
             ra[khoa] = (d + if (c.id in dung) 1 else 0) to (t + 1)
         }
@@ -275,10 +294,12 @@ object LamTrenMay {
      *
      * Luot gan nhat chu khong phai luot nhieu sao nhat: man xem lai ghi gio lam, va con can thay
      * lan lam moi nhat cua minh.
+     *
+     * Chi cau cua lop [lop] (30/11/2026): moi lop cua trang Luyen tap mot dong "Câu đã làm đúng".
      */
-    fun cauDaLamDung(context: Context, mon: String): List<CauDung> {
+    fun cauDaLamDung(context: Context, mon: String, lop: Int = Lop.LOP_8): List<CauDung> {
         val kho = KhoBai.get(context)
-        val moiCau = kho.moiLuotTrenMay(0L).filter { it.dung && it.mon == mon }
+        val moiCau = kho.moiLuotTrenMay(0L).filter { it.dung && it.mon == mon && Lop.cuaCauId(it.cauId) == lop }
             .groupBy { it.cauId }
             .mapValues { (_, cac) -> cac.maxBy { it.luc } }
         if (moiCau.isEmpty()) return emptyList()
@@ -286,9 +307,9 @@ object LamTrenMay {
         return moiCau.mapNotNull { (id, luot) -> theoId[id]?.let { CauDung(it, luot) } }
     }
 
-    /** So cau cua [mon] da lam dung tren may, cho dong "Câu đã làm đúng" o trang Luyen tap. */
-    fun soCauDaLamDung(context: Context, mon: String): Int = runCatching {
-        KhoBai.get(context).moiLuotTrenMay(0L).filter { it.dung && it.mon == mon }
+    /** So cau cua [mon] o lop [lop] da lam dung tren may, cho dong "Câu đã làm đúng" o trang Luyen tap. */
+    fun soCauDaLamDung(context: Context, mon: String, lop: Int = Lop.LOP_8): Int = runCatching {
+        KhoBai.get(context).moiLuotTrenMay(0L).filter { it.dung && it.mon == mon && Lop.cuaCauId(it.cauId) == lop }
             .map { it.cauId }.distinct().size
     }.getOrDefault(0)
 
@@ -303,8 +324,10 @@ object LamTrenMay {
     /** Cau luyen cho hay vap theo nhan loi, chi cau lam duoc tren may va chua lam tren may. */
     fun cauLuyen(context: Context, nhan: String, gioiHan: Int = KhoBai.SO_CAU_LUYEN): List<Muc> {
         val kho = KhoBai.get(context)
+        // Chi cau cua lop dang mo (30/11/2026): tat phan lop 9 thi khong luyen cau lop 9.
+        val lopMo = Lop.cacLopMo(context)
         val cac = kho.cacCauLuyenTheoLoi(nhan, gioiHan = gioiHan * 3)
-            .filter { kho.cacLuotTrenMay(it.id).isEmpty() }
+            .filter { Lop.cuaNguon(it.nguon) in lopMo && kho.cacLuotTrenMay(it.id).isEmpty() }
             .mapNotNull { muc(context, it) }
         return CauBoQua.sapSau(cac, CauBoQua.vuaBoQua(context)) { it.cau.id }.take(gioiHan)
     }

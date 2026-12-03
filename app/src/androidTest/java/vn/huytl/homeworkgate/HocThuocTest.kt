@@ -16,6 +16,7 @@ import vn.huytl.homeworkgate.kho.BoThe
 import vn.huytl.homeworkgate.kho.Ghep
 import vn.huytl.homeworkgate.kho.HocToi
 import vn.huytl.homeworkgate.kho.KhoBai
+import vn.huytl.homeworkgate.kho.Lop
 import vn.huytl.homeworkgate.kho.PhanHoc
 import vn.huytl.homeworkgate.kho.TheHoc
 import vn.huytl.homeworkgate.kho.TraThe
@@ -237,7 +238,8 @@ class HocThuocTest {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
         BoThe.napNeuCan(context)
         val kho = KhoBai.get(context)
-        BoThe.BO.forEach { bo ->
+        // Chi bo da co file: bo lop 9 khai san tu 30/11/2026, file soan dan ([Lop.coFile]).
+        BoThe.BO.filter { Lop.coFile(context, it.file) }.forEach { bo ->
             val o = JSONObject(context.assets.open(bo.file).bufferedReader().use { it.readText() })
             val cacBai = o.getJSONArray("cac_bai")
             val soThe = (0 until cacBai.length()).sumOf { cacBai.getJSONObject(it).getJSONArray("cac_the").length() }
@@ -511,7 +513,7 @@ class HocThuocTest {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
         BoThe.napNeuCan(context)
         val kho = KhoBai.get(context)
-        BoThe.BO.forEach { bo ->
+        BoThe.BO.filter { Lop.coFile(context, it.file) }.forEach { bo ->
             val cacBai = kho.cacBaiTrongBoThe(bo.bo)
             assertTrue("${bo.bo} khong co bai nao", cacBai.isNotEmpty())
             val so = cacBai.mapNotNull { Regex("""^Bài (\d+)\.""").find(it)?.groupValues?.get(1)?.toInt() }

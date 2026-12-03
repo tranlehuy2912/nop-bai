@@ -22,6 +22,7 @@ import vn.huytl.homeworkgate.kho.BoThe
 import vn.huytl.homeworkgate.kho.Ghep
 import vn.huytl.homeworkgate.kho.HocToi
 import vn.huytl.homeworkgate.kho.KhoBai
+import vn.huytl.homeworkgate.kho.Lop
 import vn.huytl.homeworkgate.kho.PhanHoc
 import vn.huytl.homeworkgate.kho.TheHoc
 import vn.huytl.homeworkgate.kho.TraThe
@@ -141,6 +142,9 @@ class HocThuocActivity : AppCompatActivity() {
     /** Chi hien bo the cua mon nay ([mo]), null la moi bo. */
     private var monLoc: String? = null
 
+    /** Lop cua bo the can hien (30/11/2026), null la moi lop dang mo. Xem [mo]. */
+    private var lopLoc: Int? = null
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         b = ActivityHocThuocBinding.inflate(layoutInflater)
@@ -154,6 +158,7 @@ class HocThuocActivity : AppCompatActivity() {
         }
 
         monLoc = intent.getStringExtra(EXTRA_MON)
+        lopLoc = intent.getIntExtra(EXTRA_LOP, 0).takeIf { it > 0 }
         b.btnThoat.setOnClickListener { veLui() }
         b.btnChinh.setOnClickListener { if (daTraLoi) sangTheSau() else traLoi() }
         b.btnChiu.setOnClickListener { chiuThoi() }
@@ -188,12 +193,12 @@ class HocThuocActivity : AppCompatActivity() {
     // ------------------------------------------------------------- chon bo the
 
     private fun veChonBo() {
-        val bang = BoThe.bang(this, monLoc)
+        val bang = BoThe.bang(this, monLoc, lopLoc)
         b.boxBo.visibility = View.VISIBLE
         b.boxHoi.visibility = View.GONE
         b.theXong.visibility = View.GONE
         b.boxBo.removeAllViews()
-        b.txtTieuDe.text = monLoc?.let { "Kiểm tra công thức ${PhanHoc.tenNgan(it)}" }
+        b.txtTieuDe.text = monLoc?.let { "Kiểm tra công thức ${PhanHoc.tenNgan(it)}${lopLoc?.let { l -> Lop.nhan(this, l) }.orEmpty()}" }
             ?: getString(R.string.hoc_thuoc_title)
 
         if (bang.isEmpty()) {
@@ -298,7 +303,7 @@ class HocThuocActivity : AppCompatActivity() {
      */
     private fun hoiHocToi(ma: String, roiBatDau: Boolean) {
         val bo = BoThe.theoMa(ma) ?: return
-        ChonHocToi.hoiMon(this, bo.mon) { sauKhiChon(ma, roiBatDau) }
+        ChonHocToi.hoiMon(this, bo.mon, bo.lop) { sauKhiChon(ma, roiBatDau) }
     }
 
     private fun sauKhiChon(ma: String, roiBatDau: Boolean) {
@@ -648,13 +653,17 @@ class HocThuocActivity : AppCompatActivity() {
         private const val SAO_MOI_THE = HocThuoc.GIAY_MOI_THE / 60
 
         private const val EXTRA_MON = "mon"
+        private const val EXTRA_LOP = "lop"
 
         /**
          * Mo man Kiem tra cong thuc. [mon] khac null thi chi hien bo the cua mon do: dong
-         * "Kiểm tra công thức <môn>" o tung khu cua trang Luyen tap (2/10/2026).
+         * "Kiểm tra công thức <môn>" o tung khu cua trang Luyen tap (2/10/2026). [lop] khac null thi
+         * chi bo cua lop do (khu lop 8 hay lop 9 cua trang Luyen tap, 30/11/2026).
          */
-        fun mo(activity: Activity, mon: String? = null) {
-            activity.startActivity(Intent(activity, HocThuocActivity::class.java).putExtra(EXTRA_MON, mon))
+        fun mo(activity: Activity, mon: String? = null, lop: Int? = null) {
+            activity.startActivity(Intent(activity, HocThuocActivity::class.java).putExtra(EXTRA_MON, mon).apply {
+                if (lop != null) putExtra(EXTRA_LOP, lop)
+            })
         }
     }
 }

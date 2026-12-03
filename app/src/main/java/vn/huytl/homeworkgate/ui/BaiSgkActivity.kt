@@ -31,6 +31,7 @@ import vn.huytl.homeworkgate.kho.CauHoi
 import vn.huytl.homeworkgate.kho.DeGiai
 import vn.huytl.homeworkgate.kho.Ghep
 import vn.huytl.homeworkgate.kho.KhoBai
+import vn.huytl.homeworkgate.kho.Lop
 import vn.huytl.homeworkgate.kho.NganHang
 import vn.huytl.homeworkgate.kho.PhamVi
 import vn.huytl.homeworkgate.kho.PhanHoc
@@ -80,6 +81,12 @@ class BaiSgkActivity : AppCompatActivity() {
     private lateinit var b: StActivityChonBaiBinding
 
     private var mon = ""
+
+    /**
+     * Lop cua cac quyen SGK (30/11/2026): lop dang xem o trang Luyen tap, hay lop dang hoc o man
+     * khai bai. Bai dang lam do cung chi cua lop nay.
+     */
+    private var lop = Lop.LOP_8
     private var cacSach: List<NganHang.Sach> = emptyList()
     private var buoc = Buoc.SACH
     private var sach: NganHang.Sach? = null
@@ -110,7 +117,9 @@ class BaiSgkActivity : AppCompatActivity() {
             insets
         }
         mon = intent.getStringExtra(EXTRA_MON).orEmpty()
-        cacSach = NganHang.sachGiaoKhoaCua(mon)
+        lop = intent.getIntExtra(EXTRA_LOP, Lop.LOP_8)
+        // Quyen khai san ma chua co file (lop 9 dang soan) thi khong co dong nao.
+        cacSach = NganHang.sachGiaoKhoaCua(mon, lop).filter { NganHang.coTrongMay(this, it) }
         if (cacSach.isEmpty()) return finish()
         if (cacSach.size == 1) {
             sach = cacSach.first()
@@ -260,7 +269,7 @@ class BaiSgkActivity : AppCompatActivity() {
                 val muc = cau.associate { it.id to LamTrenMay.muc(ct, it) }
                 val ids = cau.map { it.id }
                 val xong = kho.daXongTrong(ids, bayGio - MOT_NAM)
-                val dangLam = GiaiDe.baiSgkDangLam(ct, mon, bayGio = bayGio).flatMap { it.cauIds }.toSet()
+                val dangLam = GiaiDe.baiSgkDangLam(ct, mon, bayGio = bayGio, lop = lop).flatMap { it.cauIds }.toSet()
                 val cho = KhaiChoCham.cauChoCham(ct)
                 val sua = SoCaiBai.canSua(ct, bayGio).map { it.khoa }.toSet()
                 val khoa = cau.mapNotNull { c ->
@@ -401,7 +410,7 @@ class BaiSgkActivity : AppCompatActivity() {
     private class DangLam(val de: DeGiai, val xong: Int, val tong: Int, val viet: Int)
 
     private fun docDangLam(ct: Context, nguon: String?): List<DangLam> =
-        GiaiDe.baiSgkDangLam(ct, mon, nguon).map { de ->
+        GiaiDe.baiSgkDangLam(ct, mon, nguon, lop = lop).map { de ->
             val viet = GiaiDe.cauPhaiViet(ct, de).map { it.id }.toSet()
             val may = de.cauIds.filter { it !in viet }
             val xong = may.count { id ->
@@ -475,6 +484,7 @@ class BaiSgkActivity : AppCompatActivity() {
 
     companion object {
         private const val EXTRA_MON = "mon"
+        private const val EXTRA_LOP = "lop"
         private const val MOT_NAM = 365L * 24 * 60 * 60_000L
 
         /**
@@ -501,8 +511,11 @@ class BaiSgkActivity : AppCompatActivity() {
             return kho.daXongTrong(ids, System.currentTimeMillis() - MOT_NAM).size to ids.size
         }
 
-        fun mo(context: Context, mon: String) {
-            context.startActivity(Intent(context, BaiSgkActivity::class.java).putExtra(EXTRA_MON, mon))
+        /** [lop]: lop cua cac quyen SGK (30/11/2026), xem [Lop]. */
+        fun mo(context: Context, mon: String, lop: Int = Lop.LOP_8) {
+            context.startActivity(
+                Intent(context, BaiSgkActivity::class.java).putExtra(EXTRA_MON, mon).putExtra(EXTRA_LOP, lop)
+            )
         }
     }
 }
