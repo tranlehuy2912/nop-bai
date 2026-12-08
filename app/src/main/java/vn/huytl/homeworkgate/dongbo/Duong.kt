@@ -454,6 +454,13 @@ object Duong {
     /** Lop cua mot de trong [F_CAC_DE_THI] (30/11/2026): 8 hay 9, so nguyen. */
     const val F_LOP = "lop"
 
+    /**
+     * Mot de trong [F_CAC_DE_THI] da bi Ba Huy dong bang [Lenh.DONG_DE_THI] (8/12/2026): true thi
+     * tablet khong tu mo lai de do, cho toi khi Ba Huy hay Le Hoa mo tay lai. Boolean. Vang (tablet
+     * ban cu, hay de chua tung bi dong) la false.
+     */
+    const val F_DA_DONG = "daDong"
+
     // --- truong trong lenh/{id} ---
     const val F_KIEU = "kieu"
     const val F_PHUT = "phut"
@@ -836,6 +843,19 @@ object Lenh {
      * Chi Ba Huy go.
      */
     const val MO_DE_THI = "MODETHI"
+
+    /**
+     * Dong mot de thi dang mo ma Le Hoa chua bam Bat dau (8/12/2026, Ba Huy chot). Kem ma de o
+     * [Duong.F_CHU], nhu [MO_DE_THI]. Dung khi Ba Huy mo nham, hay khong muon con lam de tablet
+     * tu mo: de bien khoi trang Luyen tap, va mon do lai duoc tablet tu mo de khac nhu thuong.
+     *
+     * Hai luat Ba Huy chot cung ngay. Mot: de con da bam Bat dau thi KHONG dong (phan lam do
+     * khong bi bo), tablet chi tra loi la con dang lam. Hai: de da dong thi tablet khong tu mo
+     * lai chinh de do nua; Ba Huy mo lai tu [MO_DE_THI], hay Le Hoa tu mo o trang Luyen tap,
+     * thi de thanh de thuong nhu truoc. Tablet bao de nao da dong o [Duong.F_DA_DONG]. Chi Ba
+     * Huy go.
+     */
+    const val DONG_DE_THI = "DONGDETHI"
 
     /**
      * Cho Le Hoa nghi hoc mot ngay ngoai lich (30/10/2026, anh Huy chot): ngay do tablet

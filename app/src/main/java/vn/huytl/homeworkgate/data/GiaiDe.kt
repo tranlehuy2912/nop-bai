@@ -254,7 +254,8 @@ object GiaiDe {
      * toi - roi theo thu tu trong file.
      *
      * De da nop mot lan thi khong tu mo lai. Con muon lam lai thi bam o trang Luyen tap
-     * ([moDeThi]); de het han ma chua nop thi luot nay mo lai.
+     * ([moDeThi]); de het han ma chua nop thi luot nay mo lai. De Ba Huy da dong ([dongDeThi])
+     * cung khong tu mo lai, cho toi khi co nguoi mo tay.
      *
      * Phan co cau trong de ma con chua chon moc thi de chua mo: trang Luyen tap to do dong chon
      * moc roi. Phan de khong co cau thi khong xet, nhu noi o tren.
@@ -271,6 +272,8 @@ object GiaiDe {
         val monDangMo = dangMo(context, bayGio).filter { it.loai == LOAI_DE_THI && cuaLop(it) }.map { it.mon }.toSet()
         val daNop = cacDeThiDaNop(context, bayGio).filter(cuaLop)
         val moc = docMoc(context)
+        // De Ba Huy da dong ([dongDeThi], 8/12/2026) thi khong tu mo lai, mo tay thi duoc.
+        val daDong = cacDeDaDong(context)
         return tatCa.map { it.mon }.distinct().mapNotNull { mon ->
             if (mon in monDangMo) return@mapNotNull null
             val nopMon = daNop.filter { it.mon == mon }
@@ -278,7 +281,7 @@ object GiaiDe {
             if (nopCuoi != null && ngayCua(nopCuoi) == ngayCua(bayGio)) return@mapNotNull null
             val maDaNop = nopMon.mapNotNull { maDeThi(it) }.toSet()
             val chon = tatCa
-                .filter { it.mon == mon && it.ma !in maDaNop && thieuPhamVi(it, moc).isEmpty() }
+                .filter { it.mon == mon && it.ma !in maDaNop && it.ma !in daDong && thieuPhamVi(it, moc).isEmpty() }
                 // sortedByDescending giu thu tu cu giua hai de cung pham vi: thu tu trong file.
                 .sortedByDescending { it.doRong }
                 .firstOrNull() ?: return@mapNotNull null
@@ -429,10 +432,68 @@ object GiaiDe {
             return MoDeThi(null, "${dt.ten} vừa làm hôm nay, từ mai mới làm lại được.")
         }
         val de = taoTuDeThi(context, dt, bayGio) ?: return MoDeThi(null, "Máy chưa dựng được ${dt.ten}.")
+        // Mo tay mot de Ba Huy da dong thi de do lai la de thuong: lan sau tablet tu mo duoc.
+        boDaDong(context, ma)
         val ai = if (choBa) "Ba Huy mở" else "${context.getString(R.string.child_name)} tự mở"
         DayLog.add(context, "$ai ${tenDe(de)} (${de.ten}): ${de.cauIds.size} câu, ${de.phutGoiY} phút")
         return MoDeThi(de, null)
     }
+
+    /** Ket qua dong mot de thi: de vua dong, hay cau noi vi sao khong dong. */
+    data class DongDeThi(val de: DeGiai?, val loi: String?)
+
+    /**
+     * Ba Huy dong mot de thi dang mo ma Le Hoa chua bam Bat dau (lenh
+     * [vn.huytl.homeworkgate.dongbo.Lenh.DONG_DE_THI], Ba Huy chot 8/12/2026).
+     *
+     * VI SAO CO. Truoc ngay do Ba Huy mo duoc bao nhieu de cung duoc ([moDeThi] khong xet "moi
+     * mon mot de"), nhung khong dong duoc de nao: mo nham thi de nam o trang Luyen tap toi het
+     * [NGAY_GIU_DE_THI] ngay, va trong luc do [taoDeThi] khong tu mo de nao cho mon do.
+     *
+     * DONG LA GI. Ghi han cua de thanh [bayGio]: de chua bat dau thi [dangMo] bo ngay, cau cua de
+     * ra lai Luyen tap ([KhoBai.cauTrongDeConHan] xet han), va dong van nam trong kho nhu moi de
+     * het han khac (khong xoa, nhu [GiaiDe] xu moi de cu). Roi ghi ma de vao so de da dong
+     * ([cacDeDaDong]) de [taoDeThi] khong mo lai chinh de do; mo tay lai thi [moDeThi] xoa ma khoi
+     * so. Khong dong de con da bam Bat dau: Ba Huy chot khong bo phan con dang lam do.
+     *
+     * Con dang o man de (chua bam Bat dau) luc Ba Huy dong: [batDau] doc lai de tu kho, thay het
+     * han thi khong bat dau, man de bao roi dong lai. Khong doc lai thi ban de cu trong man ghi
+     * de len, tra lai han cu, va de vua dong song lai ma khong ai biet.
+     */
+    fun dongDeThi(context: Context, ma: String, bayGio: Long = System.currentTimeMillis()): DongDeThi {
+        val dt = DeThi.theoMa(context, ma) ?: return DongDeThi(null, "Máy không có đề $ma.")
+        val ten = "${dt.ten} ${tenMon(dt.mon)}"
+        val mo = dangMo(context, bayGio).filter { maDeThi(it) == ma }
+        if (mo.isEmpty()) return DongDeThi(null, "$ten không đang mở trên tablet, không có gì để đóng.")
+        val con = context.getString(R.string.child_name)
+        if (mo.any { it.daBatDau }) return DongDeThi(null, "$con đã bắt đầu làm $ten, không đóng được.")
+        val kho = KhoBai.get(context)
+        mo.forEach { kho.luuDe(it.copy(hetHan = bayGio)) }
+        sp(context).edit().putStringSet(K_DA_DONG, cacDeDaDong(context) + ma).commit()
+        DayLog.add(context, "Ba Huy đóng ${tenDe(mo.first())} (${dt.ten}), tablet không tự mở lại đề này")
+        return DongDeThi(mo.first(), null)
+    }
+
+    /**
+     * Ma cac de thi Ba Huy da dong ma chua ai mo tay lai ([dongDeThi]). Nam o file prefs rieng
+     * [FILE_DE_DONG], khong them cot vao KhoBai: them cot phai tang phien ban CSDL, ma cai lai ban
+     * cu len may ao la app chet vi SQLite khong cho ha phien ban. File nay ngoai file prefs chinh
+     * nen DongBo khong tu nghe: lenh dong de da day trang thai sau khi lam, con [moDeThi] di cung
+     * luc de moi mo nen trang thai cung len theo de do.
+     */
+    fun cacDeDaDong(context: Context): Set<String> =
+        sp(context).getStringSet(K_DA_DONG, null)?.toSet().orEmpty()
+
+    private fun boDaDong(context: Context, ma: String) {
+        val cu = cacDeDaDong(context)
+        if (ma in cu) sp(context).edit().putStringSet(K_DA_DONG, cu - ma).commit()
+    }
+
+    internal const val FILE_DE_DONG = "de_thi_da_dong"
+    internal const val K_DA_DONG = "cac_ma"
+
+    private fun sp(context: Context) =
+        context.applicationContext.getSharedPreferences(FILE_DE_DONG, Context.MODE_PRIVATE)
 
     /**
      * Tinh trang cua mot de thi, cho trang Luyen tap va cho Bang dieu khien.
@@ -444,13 +505,16 @@ object GiaiDe {
      * @param thieu phan pham vi lop chua danh dau la da hoc ([thieuPhamVi]), rong khi da du
      *   pham vi. Co ca khi de dang mo hay da nop: Ba Huy mo truoc pham vi thi van noi duoc la
      *   con thieu gi.
+     * @param daDong Ba Huy da dong de nay ([dongDeThi]) va chua ai mo tay lai: tablet khong tu
+     *   mo lai de do (8/12/2026).
      */
     data class TinhTrangDeThi(
         val de: DeThi.De,
         val trangThai: String,
         val dangMo: DeGiai?,
         val lanCuoi: DeGiai?,
-        val thieu: List<Thieu> = emptyList()
+        val thieu: List<Thieu> = emptyList(),
+        val daDong: Boolean = false
     )
 
     const val TT_KHOA = "KHOA"
@@ -471,6 +535,7 @@ object GiaiDe {
         val moc = docMoc(context)
         val mo = dangMo(context, bayGio).filter { it.loai == LOAI_DE_THI }
         val daNop = cacDeThiDaNop(context, bayGio)
+        val daDong = cacDeDaDong(context)
         return cac.map { dt ->
             val dangMoCua = mo.firstOrNull { maDeThi(it) == dt.ma }
             val lanCuoi = daNop.filter { maDeThi(it) == dt.ma }.maxByOrNull { it.nopLuc }
@@ -481,7 +546,7 @@ object GiaiDe {
                 thieu.isEmpty() -> TT_SAN
                 else -> TT_KHOA
             }
-            TinhTrangDeThi(dt, tt, dangMoCua, lanCuoi, thieu)
+            TinhTrangDeThi(dt, tt, dangMoCua, lanCuoi, thieu, daDong = dt.ma in daDong)
         }
     }
 
@@ -1151,10 +1216,20 @@ object GiaiDe {
 
     // ------------------------------------------------------------ lam de
 
+    /**
+     * Con bam Bat dau. Doc lai de tu kho truoc khi ghi (8/12/2026): Ba Huy co the vua dong de
+     * thi ([dongDeThi]) trong luc man de dang mo. De thi het han ma chua bat dau thi tra lai
+     * nguyen de, [DeGiai.daBatDau] van false, va man de tu bao roi dong. Loai de khac giu nhu
+     * truoc: khong ai dong duoc chung tu xa.
+     */
     fun batDau(context: Context, de: DeGiai, bayGio: Long = System.currentTimeMillis()): DeGiai {
         if (de.daBatDau) return de
-        val moi = de.copy(batDau = bayGio)
-        KhoBai.get(context).luuDe(moi)
+        val kho = KhoBai.get(context)
+        val hienTai = kho.deTheoId(de.id) ?: de
+        if (hienTai.daBatDau) return hienTai
+        if (hienTai.loai == LOAI_DE_THI && hienTai.hetHan <= bayGio) return hienTai
+        val moi = hienTai.copy(batDau = bayGio)
+        kho.luuDe(moi)
         DongHoDe.batDau(context, de.id, bayGio)
         return moi
     }

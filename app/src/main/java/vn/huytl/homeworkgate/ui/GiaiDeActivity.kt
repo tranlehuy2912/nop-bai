@@ -10,6 +10,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.widget.LinearLayout
 import android.widget.TextView
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
@@ -146,6 +147,9 @@ class GiaiDeActivity : AppCompatActivity() {
                 Triple(d, GiaiDe.cacCau(ct, d), d.ketTuLuan)
             }
             if (nap == null) return@launch finish()
+            // De thi Ba Huy vua dong tu Bang dieu khien (8/12/2026) ma con chua bat dau: man nay
+            // co the con nam trong danh sach app gan day. Bao roi dong, dung de con bam Bat dau.
+            if (daDongHayHetHan(nap.first)) return@launch baoDaDong(nap.first)
             de = nap.first
             cacCau = nap.second
             ketTuLuan = nap.third
@@ -729,10 +733,28 @@ class GiaiDeActivity : AppCompatActivity() {
 
     private fun batDau() {
         val d = de ?: return
-        de = GiaiDe.batDau(this, d)
+        val moi = GiaiDe.batDau(this, d)
+        // GiaiDe.batDau khong bat dau de thi da het han: Ba Huy vua dong de trong luc man nay mo.
+        if (!moi.daBatDau) return baoDaDong(moi)
+        de = moi
         DayLog.add(this, "${getString(R.string.child_name)} bắt đầu ${GiaiDe.tenDe(d)} (${d.ten})")
         ve()
         veDongHo()
+    }
+
+    /**
+     * De thi chua bat dau ma het han: phan lon la Ba Huy vua dong tu Bang dieu khien
+     * ([GiaiDe.dongDeThi]). Loai de khac giu nhu truoc: chi de thi moi dong duoc tu xa.
+     */
+    private fun daDongHayHetHan(d: DeGiai): Boolean =
+        d.loai == GiaiDe.LOAI_DE_THI && !d.daBatDau && !d.daNop && d.hetHan <= System.currentTimeMillis()
+
+    private fun baoDaDong(d: DeGiai) {
+        val ma = GiaiDe.maDeThi(d)
+        val chu = if (ma != null && ma in GiaiDe.cacDeDaDong(this)) "Ba Huy đã đóng ${d.ten}."
+        else "${d.ten} đã hết hạn."
+        Toast.makeText(this, chu, Toast.LENGTH_LONG).show()
+        finish()
     }
 
     private fun chon(cauId: String, chu: String) {

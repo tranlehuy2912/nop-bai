@@ -595,7 +595,9 @@ object DongBo {
                 "phut" to t.de.phut,
                 "doRong" to t.de.doRong,
                 // Lop cua de (30/11/2026): Bang dieu khien ban moi tach hang theo lop khi co de lop 9.
-                Duong.F_LOP to t.de.lop
+                Duong.F_LOP to t.de.lop,
+                // Ba Huy da dong de nay (8/12/2026): tablet khong tu mo lai.
+                Duong.F_DA_DONG to t.daDong
             )
         }
 

@@ -185,6 +185,8 @@ object ThiHanhLenh {
 
             Lenh.MO_DE_THI -> moDeThi(context, chu)
 
+            Lenh.DONG_DE_THI -> dongDeThi(context, chu)
+
             Lenh.NGHI_HOC -> nghiHoc(context, chu, d.get("giaTri") != false)
 
             Lenh.TU_XA -> tuXa(context, chu, d.get("giaTri") == true)
@@ -522,6 +524,20 @@ object ThiHanhLenh {
         val ten = "${de.ten} ${vn.huytl.homeworkgate.data.GiaiDe.tenMon(de.mon)}"
         return if (de.daBatDau) "$con đang làm $ten."
         else "Đã mở $ten (${de.cauIds.size} câu, ${de.phutGoiY} phút). $con vào Luyện tập để làm."
+    }
+
+    /**
+     * Ba Huy dong mot de thi con chua bat dau, xem [Lenh.DONG_DE_THI] va
+     * [vn.huytl.homeworkgate.data.GiaiDe.dongDeThi]. Cau tra loi noi ro tablet se khong tu mo lai
+     * de do, de Ba Huy khong tuong de se quay lai sau het han.
+     */
+    internal fun dongDeThi(context: Context, ma: String?): String {
+        val maDe = ma?.trim().orEmpty()
+        if (maDe.isEmpty()) return "Lệnh thiếu mã đề, máy không đóng đề nào."
+        val kq = vn.huytl.homeworkgate.data.GiaiDe.dongDeThi(context, maDe)
+        val de = kq.de ?: return kq.loi ?: "Máy chưa đóng được đề $maDe."
+        return "Đã đóng ${de.ten} ${vn.huytl.homeworkgate.data.GiaiDe.tenMon(de.mon)}. " +
+            "Tablet không tự mở lại đề này."
     }
 
     /**
