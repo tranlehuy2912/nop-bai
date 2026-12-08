@@ -845,6 +845,15 @@ object Lenh {
     const val MO_DE_THI = "MODETHI"
 
     /**
+     * Mo nhieu de thi mot lan (8/12/2026, Ba Huy chot): Ba Huy tich cac de trong hop "Xem đề" cua
+     * Bang dieu khien roi bam "Mở N đề". "giaTri" la danh sach ma de (chuoi), cung ma nhu
+     * [MO_DE_THI]. Tablet mo tung de theo dung luat cua [MO_DE_THI] (ca de chua toi pham vi; de
+     * vua nop trong ngay thi khong mo) roi tra loi mot cau gop: de nao da mo, de nao khong mo
+     * duoc va vi sao. [MO_DE_THI] van giu cho Bang dieu khien ban cu. Chi Ba Huy go.
+     */
+    const val MO_CAC_DE_THI = "MOCACDETHI"
+
+    /**
      * Dong mot de thi dang mo ma Le Hoa chua bam Bat dau (8/12/2026, Ba Huy chot). Kem ma de o
      * [Duong.F_CHU], nhu [MO_DE_THI]. Dung khi Ba Huy mo nham, hay khong muon con lam de tablet
      * tu mo: de bien khoi trang Luyen tap, va mon do lai duoc tablet tu mo de khac nhu thuong.

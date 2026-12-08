@@ -187,6 +187,8 @@ object ThiHanhLenh {
 
             Lenh.DONG_DE_THI -> dongDeThi(context, chu)
 
+            Lenh.MO_CAC_DE_THI -> moCacDeThi(context, d.get("giaTri"))
+
             Lenh.NGHI_HOC -> nghiHoc(context, chu, d.get("giaTri") != false)
 
             Lenh.TU_XA -> tuXa(context, chu, d.get("giaTri") == true)
@@ -524,6 +526,41 @@ object ThiHanhLenh {
         val ten = "${de.ten} ${vn.huytl.homeworkgate.data.GiaiDe.tenMon(de.mon)}"
         return if (de.daBatDau) "$con đang làm $ten."
         else "Đã mở $ten (${de.cauIds.size} câu, ${de.phutGoiY} phút). $con vào Luyện tập để làm."
+    }
+
+    /**
+     * Ba Huy mo nhieu de thi mot lan, xem [Lenh.MO_CAC_DE_THI]. Moi de di qua dung
+     * [vn.huytl.homeworkgate.data.GiaiDe.moDeThi] nhu lenh mo mot de, roi gop cau tra loi:
+     * "Đã mở 3 đề Toán: Đề giữa kì 1 số 6, Đề cuối kì 1 số 1, Đề cuối kì 1 số 3." Mo duoc dung
+     * mot de thi tra loi y nhu [moDeThi] (co so cau, so phut). De khong mo duoc thi ghi them ly do
+     * cua tung de, de Ba Huy khong phai doan de nao da len trang Luyen tap.
+     *
+     * Ma trung trong danh sach thi chi mo mot lan. Ten mon chi ghi mot lan khi moi de cung mon
+     * (hop "Xem đề" la cua mot mon nen thuong la vay), khong thi ghi sau tung de.
+     */
+    internal fun moCacDeThi(context: Context, giaTri: Any?, bayGio: Long = System.currentTimeMillis()): String {
+        val cacMa = (giaTri as? List<*>).orEmpty().mapNotNull { (it as? String)?.trim()?.takeIf { m -> m.isNotEmpty() } }.distinct()
+        if (cacMa.isEmpty()) return "Lệnh thiếu mã đề, máy không mở đề nào."
+        val gd = vn.huytl.homeworkgate.data.GiaiDe
+        val con = context.getString(R.string.child_name)
+        val ketQua = cacMa.map { gd.moDeThi(context, it, choBa = true, bayGio = bayGio) }
+        val moi = ketQua.mapNotNull { it.de }.filter { !it.daBatDau }
+        val dangLam = ketQua.mapNotNull { it.de }.filter { it.daBatDau }
+        val loi = ketQua.mapNotNull { kq -> kq.loi.takeIf { kq.de == null } }
+        if (moi.size == 1 && dangLam.isEmpty() && loi.isEmpty()) {
+            val de = moi.single()
+            return "Đã mở ${de.ten} ${gd.tenMon(de.mon)} (${de.cauIds.size} câu, ${de.phutGoiY} phút). $con vào Luyện tập để làm."
+        }
+        val motMon = (moi + dangLam).map { it.mon }.distinct().singleOrNull()
+        fun ten(de: vn.huytl.homeworkgate.kho.DeGiai) = if (motMon != null) de.ten else "${de.ten} ${gd.tenMon(de.mon)}"
+        val cau = mutableListOf<String>()
+        if (moi.isNotEmpty()) {
+            val mon = motMon?.let { " ${gd.tenMon(it)}" }.orEmpty()
+            cau += "Đã mở ${moi.size} đề$mon: ${moi.joinToString(", ") { ten(it) }}."
+        }
+        if (dangLam.isNotEmpty()) cau += "$con đang làm ${dangLam.joinToString(", ") { ten(it) }}."
+        if (loi.isNotEmpty()) cau += "Không mở được ${loi.size} đề: ${loi.joinToString(" ")}"
+        return cau.joinToString(" ")
     }
 
     /**
