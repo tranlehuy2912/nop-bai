@@ -17,8 +17,8 @@ object LichMacDinh {
 
     const val JSON = """
 {
-  "phienBan": 2,
-  "ghiChu": "Thời khoá biểu 8A15 năm học 2026-2027, áp dụng từ 16/11/2026",
+  "phienBan": 3,
+  "ghiChu": "Thời khoá biểu 8A15 năm học 2026-2027, áp dụng từ 07/12/2026",
   "lop": "8A15",
   "phutMoiTiet": 45,
   "gioTiet": {
@@ -34,12 +34,12 @@ object LichMacDinh {
     "6": {"3": "Tin học", "4": "Tin học"}
   },
   "chieu": {
-    "2": {"1": "Khoa học tự nhiên", "2": "Khoa học tự nhiên", "3": "Tiếng Anh", "4": "Trải nghiệm hướng nghiệp", "5": "Chào cờ"},
-    "3": {"1": "Ngữ văn", "2": "Tiếng Anh", "3": "Tiếng Anh", "4": "Mỹ thuật", "5": "Kỹ năng"},
-    "4": {"1": "Toán", "2": "Toán", "3": "Giáo dục công dân", "4": "Công nghệ", "5": "Trải nghiệm hướng nghiệp"},
-    "5": {"1": "Khoa học tự nhiên", "2": "Toán", "3": "Toán", "4": "Ngữ văn", "5": "Giáo dục địa phương"},
-    "6": {"1": "Khoa học tự nhiên", "2": "Trải nghiệm hướng nghiệp", "3": "Lịch sử - Địa lý", "4": "Lịch sử - Địa lý", "5": "Âm nhạc"},
-    "7": {"1": "Ngữ văn", "2": "Ngữ văn", "3": "Lịch sử - Địa lý", "4": "STEM", "5": "Trí tuệ nhân tạo"}
+    "2": {"1": "Tiếng Anh", "2": "Khoa học tự nhiên", "3": "Khoa học tự nhiên", "4": "Trải nghiệm hướng nghiệp", "5": "Chào cờ"},
+    "3": {"1": "Tiếng Anh", "2": "Tiếng Anh", "3": "Khoa học tự nhiên", "4": "Giáo dục địa phương", "5": "Kỹ năng"},
+    "4": {"1": "Toán", "2": "Toán", "3": "Âm nhạc", "4": "Giáo dục công dân", "5": "Trải nghiệm hướng nghiệp"},
+    "5": {"1": "Toán", "2": "Toán", "3": "Mỹ thuật", "4": "Ngữ văn", "5": "Ngữ văn"},
+    "6": {"1": "Lịch sử - Địa lý", "2": "Lịch sử - Địa lý", "3": "Trải nghiệm hướng nghiệp", "4": "Khoa học tự nhiên", "5": "Ngữ văn"},
+    "7": {"1": "Công nghệ", "2": "Ngữ văn", "3": "Lịch sử - Địa lý", "4": "STEM", "5": "Trí tuệ nhân tạo"}
   },
   "ngayNghi": [
     {"tu": "2027-01-01", "den": "2027-01-01", "ten": "Tết Dương lịch"},
