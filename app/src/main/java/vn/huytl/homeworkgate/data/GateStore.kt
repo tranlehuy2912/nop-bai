@@ -758,7 +758,9 @@ class GateStore(private val context: Context) {
         useQuota: Boolean = true,
         requestId: String? = null,
         /** Ai cap phieu nay. Bo trong la Ba Huy, xem [nhanCho]. */
-        nhanCho: String? = null
+        nhanCho: String? = null,
+        /** Phut nay lay tu quy gio choi, xem [msQuyDangGiu]. */
+        tuQuy: Boolean = false
     ): Int? {
         // Dang co phien chay thi khong duyet de len. Cap phieu moi luc nay se xoa
         // sach so phut con lai va da con ra khoi game giua chung, trong khi y cua
@@ -776,17 +778,14 @@ class GateStore(private val context: Context) {
         //
         // PENDING cung tinh: do la luc con giu phieu cu ma vua nop them bai moi.
         // PAUSED thi gop not phan gio dang giu lai, lam tron len phut.
-        val dangGiu = when (state) {
-            GateState.GRANTED, GateState.PENDING -> grantedMinutes
-            GateState.PAUSED -> ((pausedRemainingMs + 59_999L) / 60_000L).toInt()
-            else -> 0
-        }
+        val dangGiu = phutPhieu()
+        val quyCu = msQuyDangGiu(now)
         // Khong con tran chung (29/9/2026): phan nao da tu chan bang tran rieng truoc khi
         // goi vao day. useQuota chi con ghi so phut doi bang hoc vao so dem cua ngay, de
         // man hinh noi "hom nay kiem duoc bao nhieu".
-        val xin = (wantedMinutes ?: prefs.grantMinutes).coerceIn(1, 600)
+        val xin = (wantedMinutes ?: prefs.grantMinutes).coerceIn(1, PHIEU_TOI_DA)
         val them = xin
-        val minutes = (them + dangGiu).coerceIn(1, 600)
+        val minutes = (them + dangGiu).coerceIn(1, PHIEU_TOI_DA)
         val today = dayKeyOf(now)
         val daDuyet = phutDaDuyetHomNay(now)
 
@@ -798,8 +797,9 @@ class GateStore(private val context: Context) {
         // rieng le: tien trinh bi giet giua chung la trang thai con nua voi, kieu
         // da danh dau mo cong nhung so phut bang khong. HyperOS giet tien trinh
         // rat han nen day khong phai truong hop hiem.
-        sp.edit()
-            .putInt(K_GRANTED_MINUTES, minutes)
+        val ed = sp.edit()
+        ghiQuyDangGiu(ed, quyCu, if (tuQuy) them else 0)
+        ed.putInt(K_GRANTED_MINUTES, minutes)
             .putString(K_NHAN_CHO, nhanCho.orEmpty())
             // Gio dang giu da gop vao phieu moi roi, xoa di khong thi dem hai lan.
             .putLong(K_PAUSED_LEFT, 0L)
@@ -879,7 +879,9 @@ class GateStore(private val context: Context) {
     /** Tra lai so phut da tru, khi phieu duyet het han ma chua dung den. */
     private fun refundApproval(now: Long) {
         if (quotaDayKey != dayKeyOf(now)) return
-        phutDaDuyet = (phutDaDuyet - grantedMinutes).coerceAtLeast(0)
+        // Phut lay tu quy khong nam trong so dem cua ngay (28/12/2026), no ve lai quy o [endSession].
+        val tuQuy = ((msQuyDangGiu(now) + 59_999L) / 60_000L).toInt()
+        phutDaDuyet = (phutDaDuyet - (grantedMinutes - tuQuy)).coerceAtLeast(0)
     }
 
     /**
@@ -1096,7 +1098,9 @@ class GateStore(private val context: Context) {
         deltaMinutes: Int,
         now: Long = System.currentTimeMillis(),
         nowElapsed: Long = SystemClock.elapsedRealtime(),
-        useQuota: Boolean = false
+        useQuota: Boolean = false,
+        /** Phut nay lay tu quy gio choi, xem [msQuyDangGiu]. */
+        tuQuy: Boolean = false
     ): Int? {
         if (state != GateState.ACTIVE) return null
 
@@ -1117,7 +1121,9 @@ class GateStore(private val context: Context) {
             endSession(EndReason.PARENT_REVOKED, now, nowElapsed)
             return 0
         }
-        durationMs = newDuration
+        val ed = sp.edit()
+        if (them > 0) ghiQuyDangGiu(ed, msQuyDangGiu(now, nowElapsed), if (tuQuy) them else 0)
+        ed.putLong(K_DURATION, newDuration).apply()
         return (remainingMs(now, nowElapsed) / 60_000L).toInt()
     }
 
@@ -1251,14 +1257,19 @@ class GateStore(private val context: Context) {
      *
      * Dang choi thi gom doan vua choi vao [msDaChoiHomNay]. Phan chua choi bi bo (khoa,
      * thu hoi, toi gio ngu) khong gom: khong ai choi phan do.
+     *
+     * Het hieu luc vi toi gio ngu hay sang ngay ([VE_QUY]) thi phan lay tu quy gio choi ve lai quy
+     * (anh Huy chot 28/12/2026). Khoa cua [QuyGio] giu ca luc doc lan luc ghi: dich vu canh app, man
+     * chinh va luong nhan lenh deu goi [tick], hai noi cung cat mot phien thi chi noi dau tra phut.
      */
     fun endSession(
         reason: EndReason,
         nowWall: Long = System.currentTimeMillis(),
         nowElapsed: Long = SystemClock.elapsedRealtime()
-    ): EndReason {
+    ): EndReason = synchronized(QuyGio) {
         val conCho = baiDangCho()
         val choi = choiTrongDoan(nowWall, nowElapsed)
+        val msVeQuy = if (reason in VE_QUY) msQuyLucHet(nowWall, nowElapsed) else 0L
         // Cung ly do nhu approve: mot lan ghi, doi ghi xong.
         val ed = sp.edit()
             .putString(
@@ -1272,10 +1283,66 @@ class GateStore(private val context: Context) {
             .putInt(K_GRANTED_MINUTES, 0)
             .putLong(K_APPROVED_WALL, 0L)
             .putString(K_END_REASON, reason.name)
+            .remove(K_QUY_MS)
         gomDaChoi(ed, choi, nowWall)
+        val veQuy = QuyGio.traVe(ed, prefs, msVeQuy, nowWall)
         ed.commit()
-        return reason
+        if (veQuy > 0) {
+            DayLog.add(context, "Tới giờ ngủ còn $veQuy phút lấy từ quỹ, trả về quỹ giờ chơi, quỹ còn ${prefs.quyGio} phút")
+        }
+        reason
     }
+
+    /**
+     * Phan lay tu quy gio choi ([QuyGio]) trong so phut Le Hoa dang giu, tinh bang ms.
+     *
+     * Phut khac choi truoc, phut cua quy choi sau, nen phan cua quy la so da lay, cat theo so con
+     * lai. Khong tru dan luc choi ma tinh lai moi lan hoi: so ghi trong prefs chi doi khi co phut
+     * vao them ([ghiQuyDangGiu]), luc do phan da choi moi duoc chot lai.
+     */
+    fun msQuyDangGiu(
+        nowWall: Long = System.currentTimeMillis(),
+        nowElapsed: Long = SystemClock.elapsedRealtime()
+    ): Long {
+        val quy = sp.getLong(K_QUY_MS, 0L)
+        if (quy <= 0L) return 0L
+        val giu = when (state) {
+            GateState.ACTIVE ->
+                if (daKhoiDongLai(nowElapsed)) (durationMs - tieuTheoNhip(nowWall)).coerceAtLeast(0L)
+                else conCaMs(nowWall, nowElapsed)
+            GateState.PAUSED -> pausedRemainingMs
+            GateState.GRANTED, GateState.PENDING -> grantedMinutes * 60_000L
+            GateState.LOCKED -> 0L
+        }
+        return minOf(quy, giu)
+    }
+
+    /**
+     * Nhu [msQuyDangGiu], tinh tai luc phien het chu khong phai luc no bi cat. Sang hom sau tablet
+     * moi mo len de cat phien toi qua thi khoang tu gio ngu toi do khong phai la choi.
+     */
+    private fun msQuyLucHet(nowWall: Long, nowElapsed: Long): Long {
+        if (state != GateState.ACTIVE || daKhoiDongLai(nowElapsed)) return msQuyDangGiu(nowWall, nowElapsed)
+        val qua = (nowWall - hardStopWall).coerceAtLeast(0L)
+        return msQuyDangGiu(nowWall - qua, (nowElapsed - qua).coerceAtLeast(grantedAtElapsed))
+    }
+
+    /** Ghi lai phan cua quy khi co phut vao them: [cu] la phan dang con, [them] phut moi lay tu quy. */
+    private fun ghiQuyDangGiu(ed: SharedPreferences.Editor, cu: Long, them: Int) {
+        ed.putLong(K_QUY_MS, cu + them * 60_000L)
+        if (them > 0) QuyGio.quenTraVe(ed)
+    }
+
+    /** So phut phieu hay phan tam dung dang giu, lam tron len: phan ma [approve] cong don vao. */
+    private fun phutPhieu(): Int = when (state) {
+        GateState.GRANTED, GateState.PENDING -> grantedMinutes
+        GateState.PAUSED -> ((pausedRemainingMs + 59_999L) / 60_000L).toInt()
+        else -> 0
+    }
+
+    /** Con nhan them duoc bao nhieu phut: mot phieu toi da [PHIEU_TOI_DA], phien dang chay thi khong gioi han. */
+    fun phieuNhanThem(): Int =
+        if (state == GateState.ACTIVE) Int.MAX_VALUE else (PHIEU_TOI_DA - phutPhieu()).coerceAtLeast(0)
 
     /**
      * Dang trong khung gio ngu hay khong.
@@ -1329,6 +1396,12 @@ class GateStore(private val context: Context) {
     companion object {
         /** Dung sai cho phep khi dong ho he thong bi keo lui. */
         const val CLOCK_SLACK_MS = 90_000L
+
+        /** So phut nhieu nhat mot phieu giu duoc, phan cong them qua muc nay bi cat. */
+        const val PHIEU_TOI_DA = 600
+
+        /** Het phien vi nhung ly do nay thi phut lay tu quy ve lai quy, xem [endSession]. */
+        private val VE_QUY = setOf(EndReason.HARD_STOP, EndReason.NEVER_STARTED, EndReason.REBOOT)
 
         /** Man hinh tat tu day tro len thi khoang tat khong tinh la choi. */
         const val TAT_MAN_DU_LAU_MS = 60_000L
@@ -1392,6 +1465,9 @@ class GateStore(private val context: Context) {
         private const val K_GUARD_GONE = "guard_gone_wall"
         private const val K_GRANTED_MINUTES = "granted_minutes"
         private const val K_APPROVED_WALL = "approved_wall"
+
+        /** So ms lay tu quy trong so phut dang giu, xem [msQuyDangGiu]. */
+        private const val K_QUY_MS = "quy_dang_giu_ms"
 
         /** So milli giay da choi trong ngay [K_CHOI_NGAY], xem [msDaChoiHomNay]. */
         private const val K_CHOI_MS = "choi_ms"

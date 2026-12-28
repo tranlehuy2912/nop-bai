@@ -279,6 +279,68 @@
                 android:text="Nộp thêm bài để cộng dồn giờ"
                 android:textSize="17sp"
                 android:visibility="gone" />
+
+            <!-- Quy gio choi (anh Huy chon mau A ngay 28/12/2026): so phut trong quy, luc nao lay
+                 duoc, va nut lay khi dang trong khoang do. Quy trong thi an ca hang, xem
+                 HomeActivity.veQuy. -->
+            <LinearLayout
+                android:id="@+id/hang_quy"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:background="@drawable/nen_hang_quy"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="14dp"
+                android:paddingTop="10dp"
+                android:paddingEnd="14dp"
+                android:paddingBottom="10dp"
+                android:visibility="gone">
+
+                <ImageView
+                    android:id="@+id/hinh_quy"
+                    android:layout_width="52dp"
+                    android:layout_height="52dp"
+                    android:contentDescription="@null"
+                    android:paddingStart="13dp"
+                    android:paddingTop="11dp"
+                    android:paddingEnd="13dp"
+                    android:paddingBottom="15dp"
+                    android:src="@drawable/st_ic_dong_ho" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="14dp"
+                    android:layout_marginEnd="12dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/txt_quy"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/baloo2_rat_dam"
+                        app:fontFamily="@font/baloo2_rat_dam"
+                        android:includeFontPadding="false"
+                        android:textColor="@color/ink"
+                        android:textSize="22sp" />
+
+                    <TextView
+                        android:id="@+id/txt_quy_phu"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/chu_hang_quy"
+                        android:textSize="15sp" />
+                </LinearLayout>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_lay_quy"
+                    style="@style/Nut.Bong.Cam"
+                    android:layout_width="wrap_content"
+                    android:layout_height="56dp"
+                    android:text="@string/quy_lay_phut" />
+            </LinearLayout>
         </LinearLayout>
     </LinearLayout>
 

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Nen dong xem truoc trong hop "Lấy phút từ quỹ". Mau dat trong code: xanh nhat khi lay duoc,
+     do nhat khi chon qua so dang co. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <corners android:radius="16dp" />
+    <solid android:color="@color/brand_soft" />
+</shape>

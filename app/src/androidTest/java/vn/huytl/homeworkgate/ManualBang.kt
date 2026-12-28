@@ -25,6 +25,7 @@ import vn.huytl.homeworkgate.data.LuatGhep
 import vn.huytl.homeworkgate.data.NhatKyAi
 import vn.huytl.homeworkgate.data.NhatKySuDung
 import vn.huytl.homeworkgate.data.Prefs
+import vn.huytl.homeworkgate.data.QuyGio
 import vn.huytl.homeworkgate.data.SoCaiBai
 import vn.huytl.homeworkgate.data.ViecNha
 import vn.huytl.homeworkgate.data.NhacBai
@@ -240,6 +241,8 @@ class ManualBang {
      *  -e viec soan -e ma 20260914-CHIEU   danh dau da soan cap
      *  -e viec xoasoan
      *  -e viec xoasocai              xoa so cai bai da nop
+     *  -e viec quy -e phut 85        dat so phut trong quy gio choi; them -e ma 10 thi cong 10 phut
+     *                                nhu toi qua vua tra ve quy
      *  -e viec viecnha -e chu "Quét nhà:10:0,Rửa chén:10:0"
      *  -e viec viecnhaxong           ba bam xong het
      *  -e viec xoaviecnha
@@ -339,6 +342,16 @@ class ManualBang {
             "moisom" -> { prefs.buoiDuocMoSom = ma ?: ""; ketQua = prefs.buoiDuocMoSom }
             "manchan" -> { prefs.batManChan = ma != "0"; ketQua = prefs.batManChan }
             "xoasocai" -> { SoCaiBai.xoaHet(context); ketQua = 0 }
+            "quy" -> {
+                prefs.quyGio = phut ?: 0
+                // -e ma 10: gia nhu toi qua co 10 phut tra ve quy, de nhin dong chu cua hang quy.
+                ma?.toIntOrNull()?.let {
+                    val ed = prefs.raw().edit()
+                    QuyGio.traVe(ed, prefs, it * 60_000L, System.currentTimeMillis() - 86_400_000L)
+                    ed.commit()
+                }
+                ketQua = prefs.quyGio
+            }
             "xoakhoaai" -> { KhoaAi.xoaDanhDau(context); ketQua = KhoaAi.soKhoaConDung(context) }
             // Gia lam nhu may ba noi vua giao viec. Ban dung khuon giong het cai
             // ba ghi xuong hop/viecnha, de duong doc cung duoc thu chu khong chi

@@ -19,6 +19,7 @@ import vn.huytl.homeworkgate.data.HocThuoc
 import vn.huytl.homeworkgate.data.LuatTuVung
 import vn.huytl.homeworkgate.data.LuatCongGio
 import vn.huytl.homeworkgate.data.LamTrenMay
+import vn.huytl.homeworkgate.data.GioLayQuy
 import vn.huytl.homeworkgate.data.QuyGio
 import vn.huytl.homeworkgate.data.Prefs
 import vn.huytl.homeworkgate.data.SoCaiBai
@@ -202,7 +203,8 @@ class CachKiemGioActivity : AppCompatActivity() {
             binding.txtBaiTapChan,
             het = false,
             chu = "Phần làm trên máy vượt trần của ngày thì vào Quỹ giờ chơi. " +
-                "${getString(R.string.parent_name_cap)} cấp từ quỹ khi nào thì chơi khi đó."
+                "${GioLayQuy.moTa(Prefs.get(this).gioLayQuy)}, " +
+                "ngoài ra ${getString(R.string.parent_name_cap)} cấp."
         )
     }
 

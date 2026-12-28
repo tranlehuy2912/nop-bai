@@ -8,6 +8,7 @@ import kotlinx.coroutines.launch
 import vn.huytl.homeworkgate.data.DayLog
 import vn.huytl.homeworkgate.data.EndReason
 import vn.huytl.homeworkgate.data.Prefs
+import vn.huytl.homeworkgate.data.QuyGio
 import vn.huytl.homeworkgate.guard.Permissions
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -45,14 +46,17 @@ object Notifier {
                 EndReason.NEVER_STARTED -> "Phiếu duyệt hết hạn, Lê Hòa không bấm Bắt đầu"
             }
         )
+        // Phut lay tu quy ma chua choi thi vua ve lai quy, xem QuyGio (28/12/2026).
+        val veQuy = QuyGio.vuaTra(context)
         val text = when (reason) {
             EndReason.RAN_OUT -> "Hết giờ chơi, tablet khoá lại."
             EndReason.HARD_STOP -> "Tới giờ nghỉ, tablet khoá lại."
             EndReason.REBOOT -> "Tablet khởi động lại lúc đang chơi, mở lên thì đã hết giờ chơi của ngày nên cắt phiên."
             EndReason.CLOCK_TAMPER -> "⚠️ Đồng hồ tablet bị đẩy lùi giữa phiên, đã cắt phiên."
             EndReason.PARENT_REVOKED -> "Đã dừng phiên chơi."
-            EndReason.NEVER_STARTED -> "Lê Hòa không bấm Bắt đầu, phiếu hết hạn. Số phút đó trả lại vào hạn mức hôm nay."
-        }
+            EndReason.NEVER_STARTED -> "Lê Hòa không bấm Bắt đầu, phiếu hết hạn." +
+                if (veQuy > 0) "" else " Số phút đó trả lại vào hạn mức hôm nay."
+        } + if (veQuy > 0) " Trả $veQuy phút về quỹ giờ chơi." else ""
         send(context, text)
     }
 

@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Hop "Lấy phút từ quỹ" (anh Huy chon mau A ngay 28/12/2026), xem HopLayQuy. Sau nut de CHON so
+  phut nhu man Xem phim, dong xem truoc, roi nut cam "Lấy N phút" moi lay that.
+-->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:scrollbars="none">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="26dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/baloo2_rat_dam"
+            app:fontFamily="@font/baloo2_rat_dam"
+            android:text="@string/quy_hop_tieu_de"
+            android:textColor="@color/ink"
+            android:textSize="26sp" />
+
+        <TextView
+            android:id="@+id/txt_quy_co"
+            style="@style/Text.Body"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textSize="16sp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:orientation="horizontal">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/nut_15"
+                style="@style/Nut.Bong.Trang"
+                android:layout_width="0dp"
+                android:layout_height="64dp"
+                android:layout_marginEnd="12dp"
+                android:layout_weight="1"
+                android:text="15'" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/nut_30"
+                style="@style/Nut.Bong.Trang"
+                android:layout_width="0dp"
+                android:layout_height="64dp"
+                android:layout_marginEnd="12dp"
+                android:layout_weight="1"
+                android:text="30'" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/nut_45"
+                style="@style/Nut.Bong.Trang"
+                android:layout_width="0dp"
+                android:layout_height="64dp"
+                android:layout_weight="1"
+                android:text="45'" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:orientation="horizontal">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/nut_60"
+                style="@style/Nut.Bong.Trang"
+                android:layout_width="0dp"
+                android:layout_height="64dp"
+                android:layout_marginEnd="12dp"
+                android:layout_weight="1"
+                android:text="60'" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/nut_het"
+                style="@style/Nut.Bong.Trang"
+                android:layout_width="0dp"
+                android:layout_height="64dp"
+                android:layout_marginEnd="12dp"
+                android:layout_weight="1"
+                android:paddingStart="6dp"
+                android:paddingEnd="6dp"
+                android:text="@string/quy_lay_het" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/nut_khac"
+                style="@style/Nut.Bong.Trang"
+                android:layout_width="0dp"
+                android:layout_height="64dp"
+                android:layout_weight="1"
+                android:text="@string/xem_phim_khac" />
+        </LinearLayout>
+
+        <EditText
+            android:id="@+id/o_so_phut"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:hint="@string/quy_go_so_phut"
+            android:importantForAutofill="no"
+            android:inputType="number"
+            android:maxLength="4"
+            android:textColor="@color/ink"
+            android:textSize="20sp"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/txt_xem_truoc"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:background="@drawable/nen_xem_truoc_quy"
+            android:minHeight="52dp"
+            android:gravity="center_vertical"
+            android:paddingHorizontal="16dp"
+            android:paddingVertical="12dp"
+            android:textColor="@color/ink"
+            android:textSize="17sp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:orientation="horizontal">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/nut_thoi"
+                style="@style/Nut.Bong.Trang"
+                android:layout_width="0dp"
+                android:layout_height="64dp"
+                android:layout_marginEnd="12dp"
+                android:layout_weight="1"
+                android:text="@string/quy_thoi" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/nut_lay"
+                style="@style/Nut.Bong.Cam"
+                android:layout_width="0dp"
+                android:layout_height="64dp"
+                android:layout_weight="2"
+                android:enabled="false"
+                android:text="@string/quy_lay_phut" />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

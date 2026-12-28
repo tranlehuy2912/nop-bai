@@ -89,7 +89,7 @@ class Prefs private constructor(private val sp: SharedPreferences) {
 
     /**
      * "Quỹ giờ chơi": so phut con lam ra tren may ma bi tran rieng cua phan do cat (Ba Huy
-     * chon ngay 29/9/2026). Chi Ba Huy cap duoc tu quy, xem [QuyGio].
+     * chon ngay 29/9/2026). Ba Huy cap hay Le Hoa tu lay trong [gioLayQuy], xem [QuyGio].
      *
      * Nam trong file prefs chinh la co y: doi so nay thi [vn.huytl.homeworkgate.dongbo
      * .DongBo] day ban trang thai moi len Firestore, va Bang dieu khien thay ngay.
@@ -97,6 +97,14 @@ class Prefs private constructor(private val sp: SharedPreferences) {
     var quyGio: Int
         get() = sp.getInt(KEY_QUY_GIO, 0)
         set(v) = sp.edit().putInt(KEY_QUY_GIO, v.coerceAtLeast(0)).commit().let {}
+
+    /**
+     * Khoang moi tuan Le Hoa duoc tu lay phut tu quy (28/12/2026), Ba Huy dat tren Bang dieu khien
+     * (lenh CAIDAT gioLayQuy). Luu JSON, xem [GioLayQuy]. Chua co thi la [GioLayQuy.MAC_DINH].
+     */
+    var gioLayQuy: KhungQuy
+        get() = GioLayQuy.docJson(sp.getString(KEY_GIO_LAY_QUY, null))
+        set(v) = sp.edit().putString(KEY_GIO_LAY_QUY, GioLayQuy.thanhJson(v)).commit().let {}
 
     /**
      * Danh sach trang: nhung app con duoc dung ca khi het gio, vi du tu dien,
@@ -464,7 +472,9 @@ class Prefs private constructor(private val sp: SharedPreferences) {
         private const val KEY_GIO_DAY = "gio_day_minute"
         private const val KEY_TRAN_PHUT = "tran_phut_moi_ngay"
         private const val KEY_TI_LE_NETFLIX = "ti_le_netflix"
-        private const val KEY_QUY_GIO = "quy_gio"
+        /** [QuyGio.traVe] ghi thang khoa nay, chung mot lan ghi voi lan cat phien. */
+        internal const val KEY_QUY_GIO = "quy_gio"
+        private const val KEY_GIO_LAY_QUY = "gio_lay_quy"
         private const val KEY_ALLOWED = "allowed_packages"
         private const val KEY_MOI_LUC = "moi_luc_packages"
         private const val KEY_AI_PKG = "ai_packages"

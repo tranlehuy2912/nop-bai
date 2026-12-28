@@ -124,4 +124,12 @@
          doc xong la co san ban do chi cho tranh cho nao. Ban nay khai bao dung va du
          theo yeu cau cua Google, nhung khong ve ranh gioi ra nua. -->
     <string name="accessibility_description">Theo dõi ứng dụng nào đang hiện trên màn hình để khoá khi hết giờ chơi, kể cả khi chia đôi màn hình, và đóng hộ những cửa sổ nổi không đẩy đi được. Có ghi lại nội dung gõ vào máy để phụ huynh xem.</string>
+
+    <!-- Quy gio choi: hang tren man chinh va hop lay phut (28/12/2026). -->
+    <string name="quy_hop_tieu_de">Lấy phút từ quỹ</string>
+    <string name="quy_hop_loi_dan">Quỹ đang có %1$d phút. Phút chưa chơi hết tới giờ ngủ sẽ tự về lại quỹ.</string>
+    <string name="quy_lay_het">Lấy hết</string>
+    <string name="quy_lay_phut">Lấy phút</string>
+    <string name="quy_go_so_phut">Gõ số phút</string>
+    <string name="quy_thoi">Thôi</string>
 </resources>

@@ -110,6 +110,17 @@ object Duong {
     const val F_BAT = "bat"
 
     /**
+     * Khoang moi tuan Le Hoa duoc tu lay phut tu quy gio choi tren tablet (28/12/2026, anh Huy chot):
+     * { [F_BAT], [F_TU_THU], [F_TU], [F_TOI_THU], [F_TOI] }, thu theo Calendar.DAY_OF_WEEK, phut tinh
+     * tu 0 gio. Khoang lien, vat qua cuoi tuan duoc; luc moi cai la 17:00 thu bay toi 20:00 chu nhat.
+     * Hai cho dung chung ten nay: ten muc lenh [Lenh.CAI_DAT] va truong hop/caidat (tablet la nguon
+     * su that). Vang truong nay la tablet ban cu: Bang dieu khien an dong "Giờ lấy quỹ".
+     */
+    const val F_GIO_LAY_QUY = "gioLayQuy"
+    const val F_TU_THU = "tuThu"
+    const val F_TOI_THU = "toiThu"
+
+    /**
      * Mo phan lop 9 tren tablet (30/11/2026, Ba Huy chot), Boolean. Hai cho dung chung ten nay: ten
      * muc lenh [Lenh.CAI_DAT] (Bang dieu khien bat tat o the Cai dat) va truong hop/caidat (tablet la
      * nguon su that, ghi lai sau moi lan doi, ke ca khi Ba Huy gat cong tac tren tablet). Bat thi lop
@@ -342,6 +353,8 @@ object Duong {
     /**
      * So phut trong "Quỹ giờ chơi" cua tablet (tu 29/9/2026): phut lam tren may ma tran rieng
      * cua phan do cat. Bang dieu khien hien so nay va cap tu quy bang lenh [Lenh.CAP_QUY].
+     * Tu 28/12/2026 Le Hoa tu lay duoc trong [F_GIO_LAY_QUY], va phut lay ra ma toi gio ngu chua choi
+     * het thi ve lai day.
      */
     const val F_QUY_GIO = "quyGio"
 

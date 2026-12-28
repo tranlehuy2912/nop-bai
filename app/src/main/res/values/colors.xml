@@ -14,6 +14,8 @@
 
     <color name="wait">#FFB300</color>
     <color name="wait_soft">#FFF3CC</color>
+    <!-- Chu nho tren nen wait_soft (hang quy gio choi, 28/12/2026). Mau wait nhat qua, doc khong ro. -->
+    <color name="chu_hang_quy">#7A5200</color>
 
     <color name="locked">#E8681A</color>
     <color name="locked_soft">#FFE9D9</color>
@@ -111,6 +113,8 @@
     <color name="h_cam_dam">#D2601A</color>
     <color name="h_vang">#FFB300</color>
     <color name="h_vang_dam">#C98500</color>
+    <!-- Hinh dong ho o hang quy luc chua toi khoang duoc lay. -->
+    <color name="h_xam_quy">#B4BAC4</color>
     <color name="h_xanh">#3D8BFF</color>
     <color name="h_xanh_dam">#1F5FCC</color>
     <color name="h_la">#2DC653</color>

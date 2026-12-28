@@ -14,6 +14,7 @@ import vn.huytl.homeworkgate.data.DayLog
 import vn.huytl.homeworkgate.data.EndReason
 import vn.huytl.homeworkgate.data.GateState
 import vn.huytl.homeworkgate.data.GateStore
+import vn.huytl.homeworkgate.data.GioLayQuy
 import vn.huytl.homeworkgate.data.GioiHanApp
 import vn.huytl.homeworkgate.data.KhaiChoCham
 import vn.huytl.homeworkgate.data.KhoTinCuaCo
@@ -921,6 +922,13 @@ object ThiHanhLenh {
                 if (moi == null) return loi ?: "Giá trị không đúng dạng."
                 prefs.khoaHoc = moi
                 "Giờ đi học của tablet: ${KhoaHoc.moTa(moi)}."
+            }
+            // Khoang Le Hoa tu lay phut tu quy (anh Huy chot 28/12/2026), xem GioLayQuy.
+            Duong.F_GIO_LAY_QUY -> {
+                val (moi, loi) = GioLayQuy.tuLenh(giaTri, prefs.gioLayQuy)
+                if (moi == null) return loi ?: "Giá trị không đúng dạng."
+                prefs.gioLayQuy = moi
+                "${GioLayQuy.moTa(moi)}."
             }
             // Mo phan lop 9 (30/11/2026, Ba Huy chot), xem kho/Lop. Nhat ky ghi "Ba Huy mở phần lớp 9."
             // trong Lop.datMoLop9, nen tra ve truoc dong "Ba Huy đổi cài đặt" chung o cuoi ham.

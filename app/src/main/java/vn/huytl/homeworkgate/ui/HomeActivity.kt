@@ -94,6 +94,12 @@ class HomeActivity : AppCompatActivity() {
 
     private val veLai = Runnable { render() }
 
+    /** Ve lai hang quy luc khoang duoc lay mo hay dong, xem [veQuy]. */
+    private val veLaiQuy = Runnable { veQuy() }
+
+    /** Hop lay phut dang mo, de dong theo man hinh. */
+    private var hopLayQuy: androidx.appcompat.app.AlertDialog? = null
+
     /**
      * Ve lai khi co thu gi that su doi, thay cho viec cu muoi giay hoi mot lan.
      *
@@ -144,6 +150,9 @@ class HomeActivity : AppCompatActivity() {
         toMauHangPhu()
         binding.btnParent.setOnClickListener { moChoBaHuy() }
         binding.btnNopThem.setOnClickListener { onSubmit(nopThem = true) }
+        binding.btnLayQuy.setOnClickListener {
+            if (hopLayQuy?.isShowing != true) hopLayQuy = HopLayQuy.mo(this) { render() }
+        }
         binding.btnLich.setOnClickListener {
             startActivity(Intent(this, LichActivity::class.java))
         }
@@ -241,9 +250,16 @@ class HomeActivity : AppCompatActivity() {
         }
         tay.removeCallbacks(veLai)
         tay.removeCallbacks(moDe)
+        tay.removeCallbacks(veLaiQuy)
         lamTuoi?.cancel()
         lamTuoi = null
         super.onPause()
+    }
+
+    override fun onDestroy() {
+        hopLayQuy?.dismiss()
+        hopLayQuy = null
+        super.onDestroy()
     }
 
     private fun render() {
@@ -413,6 +429,7 @@ class HomeActivity : AppCompatActivity() {
 
         veVongPhien(phutPhieu)
         veHanNgay()
+        veQuy()
         veViecHomNay(baDangDung)
         veTinCuaCo()
         veXemPhim()
@@ -564,9 +581,8 @@ class HomeActivity : AppCompatActivity() {
         binding.chuHanNgay.text = SpannableStringBuilder().apply {
             // "Được chơi" chu khong "kiếm được" tu 1/10/2026: so nay gom ca gio nguoi lon
             // cho, khong con chi la phut doi bang bai tap.
+            // So phut trong quy tung nam cuoi dong nay, tu 28/12/2026 co hang rieng, xem [veQuy].
             append("Hôm nay được chơi ${so.duoc}/${so.tong} phút")
-            val quy = QuyGio.so(this@HomeActivity)
-            if (quy > 0) append(" · Quỹ giờ chơi $quy phút")
             /*
              * Chu thich mau xuong dong rieng, ngay duoi thanh.
              *
@@ -576,6 +592,35 @@ class HomeActivity : AppCompatActivity() {
              */
             val chuThich = ThanhNgay.chuThich(this@HomeActivity, so)
             if (chuThich.isNotEmpty()) append('\n').append(chuThich)
+        }
+    }
+
+    /**
+     * Hang quy gio choi duoi nut chinh (anh Huy chon mau A ngay 28/12/2026): so phut trong quy,
+     * lay duoc toi luc nao hay tu luc nao, va nut "Lấy phút" chi hien khi lay duoc ngay. Quy trong
+     * thi an ca hang.
+     *
+     * Khoang duoc lay mo ra hay het thi khong co khoa prefs nao doi, nen hen gio ve lai dung luc
+     * do: Le Hoa dang nhin man hinh luc 17:00 thu bay thi nut phai hien ra.
+     */
+    private fun veQuy() {
+        tay.removeCallbacks(veLaiQuy)
+        val quy = QuyGio.so(this)
+        if (quy <= 0) {
+            binding.hangQuy.visibility = View.GONE
+            return
+        }
+        val tt = QuyGio.tinhTrang(this)
+        binding.hangQuy.visibility = View.VISIBLE
+        binding.txtQuy.text = "Quỹ $quy phút"
+        binding.txtQuyPhu.text = listOfNotNull(QuyGio.chuTraVe(this), tt.chu).joinToString(". ")
+        binding.btnLayQuy.visibility = if (tt.layDuoc) View.VISIBLE else View.GONE
+        binding.hinhQuy.background = HinhBong.tron(
+            this, ContextCompat.getColor(this, if (tt.layDuoc) R.color.h_vang else R.color.h_xam_quy),
+            52f, vienDp = 3f
+        )
+        QuyGio.lucDoi(this)?.let {
+            tay.postDelayed(veLaiQuy, it - System.currentTimeMillis() + 500L)
         }
     }
 

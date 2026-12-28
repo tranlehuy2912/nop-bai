@@ -58,7 +58,7 @@ object LuatCongGio {
      * Tran moi ngay cua bai lam tren may: luyen tap, luyen cho hay vap, Giai de, bai tap SGK.
      *
      * Khong co tran thi mot quyen bai tap nang cao la ca buoi toi choi game. Phan vuot
-     * tran khong mat: vao "Quỹ giờ chơi", Ba Huy cap khi nao thi con choi khi do.
+     * tran khong mat: vao "Quỹ giờ chơi", Ba Huy cap hay con tu lay trong [GioLayQuy].
      *
      * 120 phut tu 2/10/2026 (Ba Huy chot, truoc do 90): bai SGK co giao chuyen tu chup anh sang
      * lam tren may va chung tran nay, nen tran nang them 30 phut cho phan bai co giao.

@@ -28,6 +28,7 @@ import vn.huytl.homeworkgate.data.DayLog
 import vn.huytl.homeworkgate.data.GateState
 import vn.huytl.homeworkgate.data.GateStore
 import vn.huytl.homeworkgate.data.GiaiDe
+import vn.huytl.homeworkgate.data.GioLayQuy
 import vn.huytl.homeworkgate.data.GioiHanApp
 import vn.huytl.homeworkgate.data.KhoaHoc
 import vn.huytl.homeworkgate.data.LichDangDung
@@ -779,6 +780,8 @@ object DongBo {
             "tiLeNetflix" to prefs.tiLeNetflix,
             // Gio di hoc theo tung thu (14/11/2026), xem KhoaHoc.
             Duong.F_KHOA_HOC to KhoaHoc.thanhMap(prefs.khoaHoc),
+            // Khoang Le Hoa tu lay quy (28/12/2026), xem GioLayQuy.
+            Duong.F_GIO_LAY_QUY to GioLayQuy.thanhMap(prefs.gioLayQuy),
             // Tiet kiem pin (5/11/2026), xem TietKiemPin. Hai truong cuoi la tinh trang, khong
             // phai cau hinh: Bang dieu khien doc de bao vi sao tablet chua tiet kiem duoc.
             CaiDatPin.BAT to prefs.pinBat,
