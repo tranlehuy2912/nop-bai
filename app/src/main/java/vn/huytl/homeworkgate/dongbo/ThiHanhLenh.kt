@@ -27,6 +27,7 @@ import vn.huytl.homeworkgate.data.ThoiKhoaBieu
 import vn.huytl.homeworkgate.guard.CatMangVpn
 import vn.huytl.homeworkgate.pin.TietKiemPin
 import vn.huytl.homeworkgate.guard.ChuongTin
+import vn.huytl.homeworkgate.data.ViecNha
 import vn.huytl.homeworkgate.guard.ParentMode
 import vn.huytl.homeworkgate.guard.Permissions
 import vn.huytl.homeworkgate.guard.TruyCapTuXa
@@ -109,17 +110,7 @@ object ThiHanhLenh {
                 }
             }
 
-            Lenh.TIEP -> {
-                val tiep = gate.resume()
-                when {
-                    tiep != null -> {
-                        DayLog.add(context, "Ba Huy cho chơi tiếp $tiep phút")
-                        "Chơi tiếp, còn $tiep phút."
-                    }
-                    gate.state == GateState.LOCKED -> "Không còn phiên nào đang tạm dừng."
-                    else -> "$con đang không tạm dừng."
-                }
-            }
+            Lenh.TIEP -> choiTiep(context, gate)
 
             Lenh.KHOA -> {
                 ParentMode.disable(context)
@@ -129,10 +120,10 @@ object ThiHanhLenh {
             }
 
             Lenh.MO_MAY -> {
-                ParentMode.enable(context, phut)
+                val giu = ParentMode.enable(context, phut)
                 ApprovalService.ensureRunning(context)
                 DayLog.add(context, "Mở toàn bộ máy (${ParentMode.moTa(context)})")
-                "Đã mở toàn bộ máy, ${ParentMode.moTa(context)}."
+                "Đã mở toàn bộ máy, ${ParentMode.moTa(context)}." + ParentMode.cauTamDung(giu)
             }
 
             Lenh.DONG_MAY -> {
@@ -337,6 +328,10 @@ object ThiHanhLenh {
         val bu = phut ?: return "Lệnh thiếu số phút, máy không cộng gì cả."
         if (bu !in 1..240) return "Số phút phải trong khoảng 1 đến 240."
         val ke = chu.ifBlank { "việc nhà" }
+        if (gate.trongGioNgu()) {
+            ThiHanhViecNha.congGio(context, gate, bu, ke)
+            return "Đang giờ ngủ nên giữ $bu phút, ${CongSang.gioCong(context)} tablet cộng."
+        }
         // Doc trang thai TRUOC khi cong: cap mot phieu moi doi cong sang GRANTED, nen
         // hoi sau thi cau tra loi lai noi ve trang thai vua tao ra chu khong phai
         // trang thai luc nhan lenh.
@@ -347,6 +342,41 @@ object ThiHanhLenh {
             "Đang chơi nên cộng thẳng $bu phút, còn $duoc phút."
         } else {
             "Đã cộng $bu phút cho việc nhà."
+        }
+    }
+
+    /**
+     * Ba Huy cho choi tiep: lenh TIEP va /tiep, chung mot ham de hai duong khong lech nhau.
+     *
+     * Chi cho chay khi Le Hoa choi duoc that (28/12/2026). Truoc do lenh goi thang
+     * [GateStore.resume], nen con viec nha chua xong thi dong ho chay sau man chan viec nha,
+     * dang mo toan bo may thi chay trong luc Ba Huy cam may, tablet tat man hinh thi chay ma
+     * khong ai choi. Ca ba lan deu mat phut. Nut Choi tiep tren tablet da khoa hai chuyen dau
+     * tu truoc.
+     */
+    internal fun choiTiep(context: Context, gate: GateStore): String {
+        val con = context.getString(R.string.child_name)
+        if (gate.state == GateState.PAUSED) {
+            val giu = "Vẫn giữ ${gate.pausedMinutes()} phút."
+            if (ParentMode.isActive(context)) {
+                return "Máy đang mở toàn bộ nên chưa chạy giờ chơi. Đóng chế độ đó rồi cho chơi tiếp. $giu"
+            }
+            if (ViecNha.dangKhoa(context)) {
+                return "$con còn việc nhà chưa xong (${ViecNha.keChuaXong(context)}) nên chưa chơi tiếp được. $giu"
+            }
+            gate.henChayKhiSang()?.let { phut ->
+                DayLog.add(context, "Ba Huy cho chơi tiếp $phut phút, tablet đang tắt màn hình")
+                return "Tablet đang tắt màn hình nên vẫn giữ $phut phút, $con bật màn hình lên là chạy tiếp."
+            }
+        }
+        val tiep = gate.resume()
+        return when {
+            tiep != null -> {
+                DayLog.add(context, "Ba Huy cho chơi tiếp $tiep phút")
+                "Chơi tiếp, còn $tiep phút."
+            }
+            gate.state == GateState.LOCKED -> "Không còn phiên nào đang tạm dừng."
+            else -> "$con đang không tạm dừng."
         }
     }
 

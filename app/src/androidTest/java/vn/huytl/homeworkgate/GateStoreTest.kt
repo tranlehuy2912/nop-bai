@@ -2,6 +2,7 @@ package vn.huytl.homeworkgate
 
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
+import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -56,6 +57,14 @@ class GateStoreTest {
         // Khong dat tran ngay nua: tu 29/9/2026 GateStore khong cat theo tran chung, so dem
         // phut trong ngay chi de hien ([LuatCongGio.TRAN_NGAY]).
         gate = GateStore(context)
+        // Cac test duoi day tu dua khoang tat man hinh vao, khong hoi man hinh that cua may.
+        GateStore.manHinhSangThu = true
+    }
+
+    @After
+    fun traLaiManHinh() {
+        GateStore.manHinhSangThu = null
+        GateStore.lanBatThu = null
     }
 
     @Test
@@ -137,16 +146,63 @@ class GateStoreTest {
     }
 
     @Test
-    fun khoi_dong_lai_may_giua_phien_thi_cat_phien() {
+    fun khoi_dong_lai_may_giua_phien_thi_tam_dung_va_giu_phan_chua_choi() {
+        // Anh Huy chot 28/12/2026, truoc do khoi dong lai la cat phien.
         val now = at(19, 0)
         gate.approve(now)
         gate.start(now, nowElapsed = 600_000L)
-        gate.tick(now, 600_000L)
+        assertNull(gate.tick(now + 10 * minute, 600_000L + 10 * minute))
 
-        // Sau reboot dong ho tuong doi bat dau lai tu gan 0.
-        val reason = gate.tick(now + minute, 5_000L)
-        assertEquals(EndReason.REBOOT, reason)
+        // Sau reboot dong ho tuong doi bat dau lai tu gan 0. May tat 20 phut, khong tinh la choi.
+        val len = now + 30 * minute
+        assertEquals(0L, gate.remainingMs(len, 5_000L))
+        assertNull(gate.tick(len, 5_000L))
+        assertEquals(GateState.PAUSED, gate.state)
+        assertEquals(50, gate.pausedMinutes())
+        // Nghi giu: bat man hinh khong tu chay, Le Hoa bam Choi tiep.
+        assertEquals(false, gate.dungViTatManHinh())
+        assertEquals(10 * minute, gate.msDaChoiHomNay(len, 5_000L))
+        assertEquals(50, gate.resume(len + minute, nowElapsed = 65_000L))
+        assertEquals(49 * minute, gate.remainingMs(len + 2 * minute, 125_000L))
+    }
+
+    @Test
+    fun khoi_dong_lai_roi_de_man_khoa_lau_van_biet_la_da_khoi_dong_lai() {
+        // Phien bat dau luc may moi len 3 phut. Khoi dong lai, 5 phut sau app moi chay: dong ho
+        // tuong doi da vuot moc cu, chi con so lan khoi dong noi that.
+        GateStore.lanBatThu = 7
+        val now = at(19, 0)
+        gate.approve(now)
+        gate.start(now, nowElapsed = 3 * minute)
+        gate.tick(now + 20 * minute, 23 * minute)
+
+        GateStore.lanBatThu = 8
+        assertEquals(40, gate.giuQuaKhoiDongLai(now + 26 * minute, 5 * minute))
+        assertEquals(GateState.PAUSED, gate.state)
+        assertNull(gate.giuQuaKhoiDongLai(now + 26 * minute, 5 * minute))
+    }
+
+    @Test
+    fun tat_may_dang_hoang_thi_giu_dung_tung_giay() {
+        val now = at(19, 0)
+        gate.approve(now)
+        gate.start(now, nowElapsed = 10 * minute)
+        gate.tick(now + minute, 11 * minute)
+        // Nhip vua ghi xong, 7 giay sau may tat: KhoaJokers ghi lan chot.
+        gate.ghiNhip(now + minute + 7_000L, 11 * minute + 7_000L, chac = true)
+        gate.tick(now + 5 * minute, 5_000L)
+        assertEquals(59 * minute - 7_000L, gate.pausedMs())
+    }
+
+    @Test
+    fun khoi_dong_lai_ma_mo_len_da_toi_gio_ngu_thi_het_phien() {
+        val now = at(20, 30)
+        gate.approve(now)
+        gate.start(now, nowElapsed = 10 * minute)
+        gate.tick(now + 10 * minute, 20 * minute)
+        assertEquals(EndReason.REBOOT, gate.tick(at(21, 10), 5_000L))
         assertEquals(GateState.LOCKED, gate.state)
+        assertEquals(10 * minute, gate.msDaChoiHomNay(at(21, 11), minute))
     }
 
     @Test
@@ -806,13 +862,16 @@ class GateStoreTest {
     }
 
     @Test
-    fun khoi_dong_lai_giua_phien_thi_doan_da_choi_dem_bang_dong_ho_tuong() {
+    fun phien_cua_ban_app_cu_khoi_dong_lai_thi_doan_da_choi_dem_bang_dong_ho_tuong() {
         val now = at(19, 0)
         gate.approve(now)
         gate.start(now, nowElapsed = 10 * minute)
+        // Ban app truoc 28/12/2026 khong ghi nhip.
+        InstrumentationRegistry.getInstrumentation().targetContext
+            .getSharedPreferences("nhip_phien", 0).edit().clear().commit()
 
-        // May khoi dong lai, dong ho tuong doi chay lai tu dau nen khong dem bang no duoc.
-        assertEquals(EndReason.REBOOT, gate.tick(now + 20 * minute, nowElapsed = minute))
+        assertNull(gate.tick(now + 20 * minute, nowElapsed = minute))
+        assertEquals(40, gate.pausedMinutes())
         assertEquals(20 * minute, gate.msDaChoiHomNay(now + 21 * minute, 2 * minute))
     }
 

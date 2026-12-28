@@ -3,6 +3,7 @@ package vn.huytl.homeworkgate
 import android.app.Activity
 import android.app.Application
 import android.os.Bundle
+import vn.huytl.homeworkgate.data.GateStore
 import vn.huytl.homeworkgate.data.ChatCu
 import vn.huytl.homeworkgate.data.KhoaHoc
 import vn.huytl.homeworkgate.data.LichDangDung
@@ -44,6 +45,9 @@ class App : Application() {
         NgayNghi.ngayThem = { Prefs.get(this).ngayNghiThem }
         // Gio di hoc theo tung thu Ba Huy dat (14/11/2026). Doc luc can, cung ly do tren. Xem KhoaHoc.
         KhoaHoc.cauHinh = { Prefs.get(this).khoaHoc }
+        // May vua khoi dong lai giua luc dang choi: giu phan chua choi, truoc khi lenh nao cua Ba
+        // Huy toi. Xem GateStore.giuQuaKhoiDongLai.
+        runCatching { GateStore(this).giuQuaKhoiDongLai() }
         donDepKho()
         // Cat mang theo moi lan cong mo hay dong, du ai doi no. Xem CatMangVpn.theoDoi.
         runCatching { CatMangVpn.theoDoi(this) }

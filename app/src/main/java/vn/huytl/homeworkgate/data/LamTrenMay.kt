@@ -407,11 +407,7 @@ object LamTrenMay {
         if (cap > 0) {
             val gate = GateStore(context)
             val nhan = nhanCong(loai, onTap)
-            val duoc = if (gate.trongGioNgu(bayGio)) null else gate.congGioHoc(cap, nhanCho = nhan)
-            if (duoc == null) {
-                CongSang.them(context, cap, now = bayGio)
-                giu = cap
-            }
+            if (CongSang.congHayGiu(context, gate, cap, nhanCho = nhan, now = bayGio)) giu = cap
         }
 
         val dong = TraLoi(

@@ -2,7 +2,9 @@ package vn.huytl.homeworkgate.data
 
 import android.content.Context
 import android.content.SharedPreferences
+import android.os.PowerManager
 import android.os.SystemClock
+import android.provider.Settings
 import org.json.JSONArray
 import org.json.JSONObject
 import vn.huytl.homeworkgate.kho.PhamVi
@@ -47,7 +49,7 @@ enum class GateState {
 enum class EndReason {
     RAN_OUT,        // het gio binh thuong
     HARD_STOP,      // qua han chot trong ngay
-    REBOOT,         // may khoi dong lai giua phien
+    REBOOT,         // may khoi dong lai giua phien, mo len thi da qua ngay hay toi gio ngu
     CLOCK_TAMPER,   // dong ho he thong bi day lui
     PARENT_REVOKED, // bo tu bam thu hoi
     NEVER_STARTED   // da duyet ma con khong bam Bat dau, het ngay thi bo
@@ -96,16 +98,27 @@ data class BaiCho(val id: String, val messageId: Long, val at: Long)
  *  - han chot trong ngay, vi du 21:00.
  *
  * Phien het khi moc nao het truoc. Day lui dong ho thi moc tuong doi van chay;
- * day tien dong ho thi chinh dua tre mat gio. Reboot giua phien thi cat luon,
- * vi sau reboot khong con cach nao biet phien da tieu bao nhieu.
+ * day tien dong ho thi chinh dua tre mat gio.
+ *
+ * Reboot giua phien thi tam dung, giu phan chua choi (anh Huy chot 28/12/2026), xem
+ * [giuQuaKhoiDongLai]. Truoc do phien bi cat luon, voi ly do sau reboot khong con cach nao biet
+ * da choi bao nhieu; bay gio so da choi duoc ghi xuong dia deu dan ([ghiNhip]).
  *
  * Viec bat chinh dong ho khong ton mot lan ghi nao: [start] da luu hai moc cua cung
  * mot thoi diem, nen do lech giua chung la du de ket luan. Xem [tick].
  */
-class GateStore(context: Context) {
+class GateStore(private val context: Context) {
 
     private val prefs = Prefs.get(context)
     private val sp = prefs.raw()
+
+    /** So da choi cua doan dang chay, file rieng de moi lan ghi khong keo theo mot luot DongBo. */
+    private val nhip by lazy { context.getSharedPreferences(FILE_NHIP, Context.MODE_PRIVATE) }
+    private val nguon by lazy { context.getSystemService(PowerManager::class.java) }
+
+    /** Man hinh dang sang khong. Hoi khong duoc thi coi la sang: khong tra lai khoang nao. */
+    private fun manHinhSang(): Boolean =
+        manHinhSangThu ?: runCatching { nguon?.isInteractive != false }.getOrDefault(true)
 
     var state: GateState
         get() = runCatching { GateState.valueOf(sp.getString(K_STATE, null) ?: "") }
@@ -186,10 +199,69 @@ class GateStore(context: Context) {
      * KHONG duoc lay moc nay de doan phien dang nghi co phai do tat man hinh khong: man
      * hinh tat luc dang choi (moc da ghi) roi Ba Huy tam dung tu dien thoai thi moc van
      * con. Viec do la cua [dungViTatManHinh].
+     *
+     * Tu 28/12/2026 [start] va [resume] cung dat moc nay: Ba Huy bam Choi tiep tu dien thoai
+     * luc tablet dang tat man hinh thi khong co su kien tat man hinh nao nua, moc bang 0, va
+     * phien chay toi het phut ma khong ai choi (thu tren may ao: 599 giay xuong 577 giay luc
+     * man hinh van tat).
      */
     var screenOffAtWall: Long
         get() = sp.getLong(K_SCREEN_OFF, 0L)
-        set(v) = sp.edit().putLong(K_SCREEN_OFF, v).commit().let {}
+        set(v) {
+            mocTatCuaTienTrinh = v
+            sp.edit().putLong(K_SCREEN_OFF, v).commit()
+        }
+
+    /** Dat moc tat man hinh cho doan vua bat dau, chung lan ghi [ed] cua ben goi. */
+    private fun datMocTat(ed: SharedPreferences.Editor, now: Long) {
+        val moc = if (manHinhSang()) 0L else now
+        mocTatCuaTienTrinh = moc
+        ed.putLong(K_SCREEN_OFF, moc)
+    }
+
+    /**
+     * Dich vu canh app vua len: nhan lai moc tat man hinh cua tien trinh truoc.
+     *
+     * Man hinh dang tat thi moc cu van dung, hay dat moc tu bay gio neu chua co. Man hinh dang
+     * sang ma con moc thi no sang lai luc khong co dich vu nao nghe, khong biet tu luc nao: bo
+     * moc, khong thi con choi bao lau cung duoc coi la man hinh dang tat.
+     */
+    fun nhanLaiMocTat(now: Long = System.currentTimeMillis()) {
+        val moc = screenOffAtWall
+        when {
+            manHinhSang() -> if (moc != 0L) screenOffAtWall = 0L
+            moc != 0L -> mocTatCuaTienTrinh = moc
+            state == GateState.ACTIVE -> screenOffAtWall = now
+        }
+    }
+
+    /** Dich vu canh app vua roi di: khong con ai bao luc man hinh sang lai. */
+    fun quenMocTat() {
+        mocTatCuaTienTrinh = 0L
+    }
+
+    /**
+     * Khoang man hinh tat trong doan dang chay ma chua ai tra lai. Tat chua du lau
+     * ([TAT_MAN_DU_LAU_MS]) thi la 0, nhu truoc nay van tinh la choi.
+     *
+     * VI SAO CO (28/12/2026). Vong dem cua GuardAccessibilityService tu dung phien khi man
+     * hinh tat du mot phut, nhung nhip do dem theo CPU nen tablet ngu sau la no dung theo.
+     * Tablet thuc day vi lenh cua Ba Huy thi moi ham o day tru ca khoang tat: thu tren may ao,
+     * tat man hinh 60 phut roi bam Tam dung, cho them 15 phut hay chi [tick], lan nao cung ra
+     * LOCKED va con 0 phut, mat ca phut vua cho. Nen khoang tat tinh ngay trong phep tinh phut
+     * con lai, khong de tung duong goi tu nho tra.
+     *
+     * Man hinh dang sang ma moc van con thi co hai chuyen: may vua sang va su kien man hinh
+     * sang chua toi (HomeActivity mo ra goi [tick] truoc), hoac moc cu cua mot tien trinh da
+     * chet. Chi chuyen dau moi tra, phan biet bang [mocTatCuaTienTrinh].
+     */
+    private fun khoangTat(nowWall: Long): Long {
+        val moc = screenOffAtWall
+        if (moc <= 0L) return 0L
+        if (moc != mocTatCuaTienTrinh && manHinhSang()) return 0L
+        val tat = nowWall - maxOf(moc, grantedAtWall)
+        return if (tat >= TAT_MAN_DU_LAU_MS) tat else 0L
+    }
 
     /** So milli giay con lai luc bam tam dung. */
     private var pausedRemainingMs: Long
@@ -234,9 +306,15 @@ class GateStore(context: Context) {
         get() = sp.getLong(K_APPROVED_WALL, 0L)
         set(v) = sp.edit().putLong(K_APPROVED_WALL, v).apply()
 
-    private var hardStopWall: Long
-        get() = sp.getLong(K_HARD_STOP_WALL, 0L)
-        set(v) = sp.edit().putLong(K_HARD_STOP_WALL, v).apply()
+    /**
+     * Luc phien dang chay phai dung vi toi gio ngu. 0 la khong co phien nao.
+     *
+     * Tinh lai moi lan doc tu gio ngu DANG CAI, khong luu luc bam Bat dau nhu truoc 28/12/2026.
+     * Luu thi Ba Huy lui gio ngu giua phien khong co tac dung: phien van bi cat o gio cu, va
+     * phan phut chua choi mat theo.
+     */
+    private val hardStopWall: Long
+        get() = grantedAtWall.let { if (it > 0L) hardStopWallFor(it) else 0L }
 
     /**
      * Luc dich vu canh app roi khoi he thong, neu no roi giua mot phien dang chay.
@@ -338,7 +416,7 @@ class GateStore(context: Context) {
      * Doan phien dang chay da choi duoc bao lau, 0 neu khong co phien nao chay.
      *
      * Dem bang dong ho tuong doi nhu [remainingMs]. Vua reboot thi dong ho do da ve 0,
-     * nen lay dong ho tuong: lech mat may chuc giay khoi dong may, con hon bo ca doan.
+     * nen lay so da ghi truoc khi may tat ([tieuTheoNhip]).
      * Khong dai qua do dai phien, va khong qua gio chot - phien ket o gio chot ma vong
      * dem 30 giay moi kip cat thi may giay sau do khong phai la choi.
      *
@@ -346,18 +424,22 @@ class GateStore(context: Context) {
      * 21:55 giua phien, sang hom sau mo len moi cat phien vi reboot: khong co dong nay thi
      * ca doan toi qua vao so da choi cua sang nay. Thay tren may ao ngay 1/10/2026, khi mot
      * phien gia cua bo test (ngay 11/9) bi dong vao hom nay va thanh ghi "đã chơi 50".
+     *
+     * Khoang man hinh tat khong phai la choi: tru [khoangTat], hay [creditMs] ben goi dua vao
+     * neu no lon hon. Tru TRUOC khi cat theo do dai phien (28/12/2026): choi 10 phut cua phien
+     * 30 roi tat man hinh 60 phut thi da choi la 10, khong phai 0.
      */
-    private fun choiTrongDoan(nowWall: Long, nowElapsed: Long): Long {
+    private fun choiTrongDoan(nowWall: Long, nowElapsed: Long, creditMs: Long = 0L): Long {
         if (state != GateState.ACTIVE) return 0L
         if (dayKeyOf(grantedAtWall) != dayKeyOf(nowWall)) return 0L
-        val troi = if (nowElapsed >= grantedAtElapsed) {
-            nowElapsed - grantedAtElapsed
-        } else {
-            nowWall - grantedAtWall
-        }
         val chot = hardStopWall
         val tran = if (chot > 0L) minOf(durationMs, chot - grantedAtWall) else durationMs
-        return troi.coerceIn(0L, tran.coerceAtLeast(0L))
+        val choi = if (daKhoiDongLai(nowElapsed)) {
+            tieuTheoNhip(nowWall)
+        } else {
+            nowElapsed - grantedAtElapsed - maxOf(creditMs, khoangTat(nowWall))
+        }
+        return choi.coerceIn(0L, tran.coerceAtLeast(0L))
     }
 
     /**
@@ -383,16 +465,120 @@ class GateStore(context: Context) {
         nowElapsed: Long = SystemClock.elapsedRealtime()
     ): Long {
         if (state != GateState.ACTIVE) return 0L
-        // Dong ho tuong doi tut xuong nghia la may vua reboot.
-        if (nowElapsed < grantedAtElapsed) return 0L
+        // Vua reboot ma [tick] chua kip tam dung phien: chua ai bam Choi tiep.
+        if (daKhoiDongLai(nowElapsed)) return 0L
 
-        val byElapsed = durationMs - (nowElapsed - grantedAtElapsed)
-        val byWall = durationMs - (nowWall - grantedAtWall)
-        val byHardStop = hardStopWall - nowWall
-        return minOf(byElapsed, byWall, byHardStop).coerceAtLeast(0L)
+        return minOf(conCaMs(nowWall, nowElapsed), hardStopWall - nowWall).coerceAtLeast(0L)
     }
 
+    /**
+     * Doan dang chay da tieu bao lau, khong tinh khoang man hinh tat. Dong ho nao di xa hon thi
+     * theo dong ho do. Khoang tra lai khong bao gio qua ca doan, nen ket qua khong am.
+     */
+    private fun daTieuMs(nowWall: Long, nowElapsed: Long, creditMs: Long = 0L): Long {
+        val troi = maxOf(nowElapsed - grantedAtElapsed, nowWall - grantedAtWall, 0L)
+        return troi - maxOf(creditMs, khoangTat(nowWall)).coerceIn(0L, troi)
+    }
+
+    /**
+     * Phut chua choi cua phien, KHONG cat theo gio ngu. [remainingMs] la phan choi duoc truoc
+     * gio ngu, con day la phan Le Hoa dang co.
+     *
+     * Tach hai so tu 28/12/2026. Truoc do [start] va [resume] cat phien theo gio ngu ngay luc
+     * bam, nen bam Choi tiep roi Tam dung sat gio ngu la mat phan vuot: toi 27/12/2026 giu 16
+     * phut, bam Choi tiep luc 21:32 (gio ngu 21:45) roi tam dung thi chi con 12. Phan vuot bay
+     * gio van giu, choi duoc khi Ba Huy lui gio ngu hay doi sang laptop; toi gio ngu ma chua
+     * choi thi het hieu luc nhu truoc.
+     */
+    private fun conCaMs(nowWall: Long, nowElapsed: Long, creditMs: Long = 0L): Long =
+        (durationMs - daTieuMs(nowWall, nowElapsed, creditMs)).coerceIn(0L, durationMs)
+
     fun isOpen(): Boolean = remainingMs() > 0L
+
+    /**
+     * May da khoi dong lai tu luc doan nay bat dau chua.
+     *
+     * Dong ho tuong doi tut xuong la chac chan. Nhung doan bat dau luc may moi len vai phut thi
+     * reboot xong, Le Hoa de may o man khoa lau hon vai phut do la dong ho lai vuot qua moc cu,
+     * nen so them so lan khoi dong cua may. Doan do ban app cu ghi thi khong co so nay (-1).
+     */
+    private fun daKhoiDongLai(nowElapsed: Long): Boolean {
+        if (nowElapsed < grantedAtElapsed) return true
+        val luc = sp.getInt(K_LAN_BAT, -1)
+        val nay = lanBatMay()
+        return luc >= 0 && nay >= 0 && luc != nay
+    }
+
+    /** So lan may da khoi dong, -1 la khong doc duoc. */
+    private fun lanBatMay(): Int = lanBatThu
+        ?: runCatching {
+            Settings.Global.getInt(context.contentResolver, Settings.Global.BOOT_COUNT, -1)
+        }.getOrDefault(-1)
+
+    /**
+     * Ghi doan dang chay da tieu bao nhieu, de sau khi reboot con biet ma giu phan con lai.
+     *
+     * [tick] goi moi [NHIP_GHI_MS], va KhoaJokers goi [chac] = true luc may sap tat. Tat may
+     * dang hoang thi dung tung giay, het pin hay treo may thi lech nhieu nhat mot nhip, ve phia
+     * Le Hoa duoc loi.
+     */
+    fun ghiNhip(
+        nowWall: Long = System.currentTimeMillis(),
+        nowElapsed: Long = SystemClock.elapsedRealtime(),
+        chac: Boolean = false
+    ) {
+        if (state != GateState.ACTIVE || daKhoiDongLai(nowElapsed)) return
+        val tu = nowElapsed - lanGhiNhip
+        if (!chac && tu in 0 until NHIP_GHI_MS) return
+        lanGhiNhip = nowElapsed
+        val ed = nhip.edit().putLong(K_NHIP_DOAN, grantedAtWall)
+            .putLong(K_NHIP_TIEU, daTieuMs(nowWall, nowElapsed))
+        if (chac) ed.commit() else ed.apply()
+    }
+
+    /** Dat nhip ve 0 cho doan vua bat dau luc [now]. */
+    private fun datNhip(now: Long, nowElapsed: Long) {
+        lanGhiNhip = nowElapsed
+        nhip.edit().putLong(K_NHIP_DOAN, now).putLong(K_NHIP_TIEU, 0L).commit()
+    }
+
+    /**
+     * Doan dang chay da tieu bao nhieu truoc khi may tat. Khong co nhip cua dung doan nay (phien
+     * bat dau tu ban app cu) thi lay dong ho tuong, tinh ca luc may tat.
+     */
+    private fun tieuTheoNhip(nowWall: Long): Long =
+        if (nhip.getLong(K_NHIP_DOAN, 0L) == grantedAtWall) nhip.getLong(K_NHIP_TIEU, 0L)
+        else (nowWall - grantedAtWall).coerceAtLeast(0L)
+
+    /**
+     * May khoi dong lai giua phien thi tam dung phien, giu phan chua choi; Le Hoa bam Choi tiep.
+     * Anh Huy chot 28/12/2026: hom truoc do Le Hoa khoi dong lai tablet luc 18:21 dang choi va
+     * mat phan con lai.
+     *
+     * App.onCreate goi truoc moi thu khac, nen lenh cho phut toi ngay luc may vua len cung cong
+     * vao phan da giu. [tick] va [pause] goi lai phong khi luc do chua doc duoc so lan khoi dong.
+     *
+     * Mo may len ma da sang ngay khac hay toi gio ngu thi phien het hieu luc nhu mot lan tam
+     * dung thuong.
+     *
+     * @return so phut giu lai, 0 la phien da het, null la khong phai vua khoi dong lai.
+     */
+    fun giuQuaKhoiDongLai(
+        now: Long = System.currentTimeMillis(),
+        nowElapsed: Long = SystemClock.elapsedRealtime()
+    ): Int? {
+        if (state != GateState.ACTIVE || !daKhoiDongLai(nowElapsed)) return null
+        val conLai = (durationMs - tieuTheoNhip(now)).coerceIn(0L, durationMs)
+        val quaNgay = dayKeyOf(grantedAtWall) != dayKeyOf(now)
+        if (conLai <= 0L || quaNgay || now >= hardStopWall) {
+            endSession(if (conLai <= 0L) EndReason.RAN_OUT else EndReason.REBOOT, now, nowElapsed)
+            return 0
+        }
+        chuyenSangNghi(conLai, choiTrongDoan(now, nowElapsed), now, viTatManHinh = false)
+        val phut = (conLai / 60_000L).toInt()
+        DayLog.add(context, "Máy khởi động lại lúc đang chơi nên tạm dừng, giữ $phut phút")
+        return phut
+    }
 
     /**
      * Chay dinh ky (khoang 30 giay mot lan) va truoc moi quyet dinh chan app.
@@ -429,8 +615,10 @@ class GateStore(context: Context) {
 
         if (state != GateState.ACTIVE) return null
 
-        // Reboot: dong ho tuong doi khong bao gio tu giam.
-        if (nowElapsed < grantedAtElapsed) return endSession(EndReason.REBOOT, nowWall, nowElapsed)
+        // Reboot: giu phan chua choi, xem [giuQuaKhoiDongLai].
+        if (giuQuaKhoiDongLai(nowWall, nowElapsed) != null) {
+            return if (state == GateState.PAUSED) null else lastEndReason
+        }
 
         /*
          * Day lui dong ho he thong.
@@ -452,7 +640,10 @@ class GateStore(context: Context) {
             return endSession(EndReason.CLOCK_TAMPER, nowWall, nowElapsed)
         }
 
-        if (remainingMs(nowWall, nowElapsed) > 0L) return null
+        if (remainingMs(nowWall, nowElapsed) > 0L) {
+            ghiNhip(nowWall, nowElapsed)
+            return null
+        }
 
         val reason = if (nowWall >= hardStopWall) EndReason.HARD_STOP else EndReason.RAN_OUT
         return endSession(reason, nowWall, nowElapsed)
@@ -512,7 +703,8 @@ class GateStore(context: Context) {
     /**
      * Cong gio doi bang viec hoc tren tablet (kiem tra bai, do tu vung, Giai de): dang
      * choi thi cong vao phien, khong thi cap phieu. Tran rieng cua tung phan do ben goi
-     * tu chan truoc (xem [LuatCongGio]); o day chi ghi vao so dem cua ngay.
+     * tu chan truoc (xem [LuatCongGio]); o day chi ghi vao so dem cua ngay. Man hinh goi qua
+     * [CongSang.congHayGiu] de trong gio ngu phut khong mat.
      *
      * @return so phut con lai (dang choi) hay so phut cua phieu, null la khong cap duoc.
      */
@@ -642,21 +834,24 @@ class GateStore(context: Context) {
         val giuSan = state == GateState.PENDING && grantedMinutes > 0
         if (state != GateState.GRANTED && !giuSan) return null
 
-        val hardStop = hardStopWallFor(now)
-        val actual = minOf(grantedMinutes * 60_000L, hardStop - now)
+        val ca = grantedMinutes * 60_000L
+        val actual = minOf(ca, hardStopWallFor(now) - now)
         if (actual <= 0) {
             endSession(EndReason.HARD_STOP, now, nowElapsed)
             return null
         }
 
-        sp.edit()
+        // Ghi ca phieu, khong ghi phan da cat theo gio ngu: xem [conCaMs].
+        val ed = sp.edit()
             .putLong(K_GRANT_WALL, now)
             .putLong(K_GRANT_ELAPSED, nowElapsed)
-            .putLong(K_DURATION, actual)
-            .putLong(K_HARD_STOP_WALL, hardStop)
+            .putLong(K_DURATION, ca)
             .remove(K_END_REASON)
             .putString(K_STATE, GateState.ACTIVE.name)
-            .commit()
+        datMocTat(ed, now)
+        ed.putInt(K_LAN_BAT, lanBatMay())
+        datNhip(now, nowElapsed)
+        ed.commit()
 
         return (actual / 60_000L).toInt()
     }
@@ -692,7 +887,8 @@ class GateStore(context: Context) {
      *
      * [creditMs] la khoang thoi gian tra lai vi no khong dang bi tinh - dung cho
      * viec tu dung khi tat man hinh: luc phat hien ra thi man hinh da tat mot luc
-     * roi, va ca khoang do deu khong phai la choi.
+     * roi, va ca khoang do deu khong phai la choi. Khong dua vao cung duoc: [khoangTat] tu
+     * tinh khoang tat dang do, nen Ba Huy bam Tam dung luc tablet ngu cung khong mat phut.
      *
      * [viTatManHinh] chi vong dem cua GuardAccessibilityService dat true, khi no tu dung
      * phien vi man hinh tat lau: lan nghi do bat man hinh len la chay tiep (xem
@@ -727,6 +923,12 @@ class GateStore(context: Context) {
             return (pausedRemainingMs / 60_000L).toInt()
         }
         if (state != GateState.ACTIVE) return null
+        giuQuaKhoiDongLai(now, nowElapsed)?.let { return it }
+        // Da toi gio ngu thi phien het roi, chi la [tick] chua kip cat: tam dung khong giu lai duoc.
+        if (now >= hardStopWall) {
+            endSession(EndReason.HARD_STOP, now, nowElapsed)
+            return 0
+        }
 
         // Khong bao gio tra lai nhieu hon ca doan dang chay. [durationMs] la do dai doan
         // nay: so ms luc bam Bat dau hay Choi tiep, cong ca phut [extend] them hay bot giua
@@ -743,15 +945,23 @@ class GateStore(context: Context) {
         // con phan da giu, ma moc tat man hinh co tu truoc luc choi tiep (Ba Huy bam Choi
         // tiep tu dien thoai trong luc may van tat man hinh) thi khoang tra lai gom ca luc
         // nghi, la phut khong ai tieu ma van duoc tra (suy tu code, chua gap tren may that).
-        val tran = durationMs
-        val conLai = (remainingMs(now, nowElapsed) + creditMs).coerceIn(0L, tran)
+        //
+        // Tra khoang tat TRUOC khi cat ve 0 (28/12/2026). Truoc do cong [creditMs] vao so da
+        // cat: choi 10 phut cua phien 30, tat man hinh 60 phut thi phan con lai da ve 0, cong
+        // 60 roi cat theo phien thanh 30, tuc la 10 phut da choi cung duoc tra.
+        val conLai = conCaMs(now, nowElapsed, creditMs)
         if (conLai <= 0L) {
             endSession(EndReason.RAN_OUT, now, nowElapsed)
             return 0
         }
         // Khoang man hinh tat duoc tra lai thi cung khong phai la choi.
-        val choi = (choiTrongDoan(now, nowElapsed) - creditMs).coerceAtLeast(0L)
+        chuyenSangNghi(conLai, choiTrongDoan(now, nowElapsed, creditMs), now, viTatManHinh)
 
+        return (conLai / 60_000L).toInt()
+    }
+
+    /** Doi phien dang chay thanh dang nghi, giu [conLai] ms, gom [choi] ms vao so da choi. */
+    private fun chuyenSangNghi(conLai: Long, choi: Long, now: Long, viTatManHinh: Boolean) {
         val ed = sp.edit()
             .putLong(K_PAUSED_LEFT, conLai)
             .putLong(K_DURATION, 0L)
@@ -760,13 +970,14 @@ class GateStore(context: Context) {
             .putBoolean(K_DUNG_VI_TAT_MAN, viTatManHinh)
         gomDaChoi(ed, choi, now)
         ed.commit()
-
-        return (conLai / 60_000L).toInt()
     }
 
     /**
      * Chay tiep sau khi nghi. Van khong vuot qua gio chot trong ngay: nghi mot
      * tieng roi quay lai luc 21:05 thi gio nghi van la gio nghi.
+     *
+     * Tra ve so phut choi duoc truoc gio ngu. Phan vuot gio ngu van nam trong phien, xem
+     * [conCaMs].
      */
     fun resume(
         now: Long = System.currentTimeMillis(),
@@ -774,23 +985,39 @@ class GateStore(context: Context) {
     ): Int? {
         if (state != GateState.PAUSED) return null
 
-        val hardStop = hardStopWallFor(now)
-        val actual = minOf(pausedRemainingMs, hardStop - now)
+        val ca = pausedRemainingMs
+        val actual = minOf(ca, hardStopWallFor(now) - now)
         if (actual <= 0L) {
             endSession(EndReason.HARD_STOP, now, nowElapsed)
             return null
         }
 
-        sp.edit()
+        val ed = sp.edit()
             .putLong(K_GRANT_WALL, now)
             .putLong(K_GRANT_ELAPSED, nowElapsed)
-            .putLong(K_DURATION, actual)
-            .putLong(K_HARD_STOP_WALL, hardStop)
+            .putLong(K_DURATION, ca)
             .putLong(K_PAUSED_LEFT, 0L)
             .putString(K_STATE, GateState.ACTIVE.name)
-            .commit()
+        datMocTat(ed, now)
+        ed.putInt(K_LAN_BAT, lanBatMay())
+        datNhip(now, nowElapsed)
+        ed.commit()
 
         return (actual / 60_000L).toInt()
+    }
+
+    /**
+     * Ba Huy bam Choi tiep tu dien thoai (lenh TIEP, /tiep) luc tablet dang tat man hinh: chua
+     * chay dong ho, chi doi lan nghi giu thanh nghi vi tat man hinh, de bat man hinh len la
+     * phien tu chay ([manHinhSangLai]). Tra ve so phut dang giu, null la khong phai luc do -
+     * ben goi goi [resume] nhu thuong.
+     *
+     * Truoc 28/12/2026 lenh do goi thang [resume], va phut chay trong luc khong ai cam may.
+     */
+    fun henChayKhiSang(): Int? {
+        if (state != GateState.PAUSED || manHinhSang()) return null
+        sp.edit().putBoolean(K_DUNG_VI_TAT_MAN, true).commit()
+        return (pausedRemainingMs / 60_000L).toInt()
     }
 
     /**
@@ -831,8 +1058,16 @@ class GateStore(context: Context) {
      *
      * Dung yen trong suot phien, khac [remainingMs] tru dan tung giay. Ben dien
      * thoai Ba Huy lay so nay lam moc cua thanh chay.
+     *
+     * Cat theo gio ngu nhu [remainingMs]: phieu 60 phut bam luc con 10 phut toi gio ngu thi
+     * thanh chay phai day, khong phai chi mot phan sau.
      */
-    fun tongPhienMs(): Long = if (state == GateState.ACTIVE) durationMs else 0L
+    fun tongPhienMs(): Long =
+        if (state == GateState.ACTIVE) {
+            minOf(durationMs, hardStopWall - grantedAtWall).coerceAtLeast(0L)
+        } else {
+            0L
+        }
 
     /** So phut con lai khi dang nghi, de man hinh noi duoc "dang dung o 23 phut". */
     fun pausedMinutes(): Int = (pausedRemainingMs / 60_000L).toInt()
@@ -850,6 +1085,10 @@ class GateStore(context: Context) {
      *
      * Cong thi van khong vuot qua han chot trong ngay: 20:50 ma cong them mot gio
      * thi cung chi duoc toi 21:00. Bot ma het sach thi cat phien luon.
+     *
+     * Bot thi tru vao phan choi duoc truoc gio ngu, dung con so Ba Huy dang nhin thay. Tru vao
+     * ca phieu ([conCaMs]) thi con 10 phut toi gio ngu, phieu con 45, bam bot 5 la khong thay
+     * doi gi.
      *
      * Tra ve so phut con lai sau khi doi, hoac null neu khong co phien nao dang chay.
      */
@@ -871,8 +1110,10 @@ class GateStore(context: Context) {
                 .apply()
         }
 
-        val newDuration = durationMs + them * 60_000L
-        if (newDuration <= nowElapsed - grantedAtElapsed) {
+        val daTieu = daTieuMs(now, nowElapsed)
+        val truoc = if (them < 0) minOf(durationMs, daTieu + remainingMs(now, nowElapsed)) else durationMs
+        val newDuration = truoc + them * 60_000L
+        if (newDuration <= daTieu) {
             endSession(EndReason.PARENT_REVOKED, now, nowElapsed)
             return 0
         }
@@ -935,7 +1176,8 @@ class GateStore(context: Context) {
     /**
      * So phut tron con dang giu trong phieu hom nay, de doi sang Netflix tren laptop
      * (7/10/2026). Phieu chua bam Bat dau, dang tam dung hay dang chay deu doi duoc; phan
-     * le giay khong tinh.
+     * le giay khong tinh. Dang chay thi tinh ca phan vuot gio ngu ([conCaMs]), y nhu phieu chua
+     * bam va phan tam dung: tinh phan truoc gio ngu thoi thi "Đổi hết" cat phien va mat phan kia.
      */
     fun phutDoiDuoc(
         now: Long = System.currentTimeMillis(),
@@ -943,7 +1185,9 @@ class GateStore(context: Context) {
     ): Int = when (state) {
         GateState.GRANTED, GateState.PENDING -> grantedMinutes
         GateState.PAUSED -> (pausedRemainingMs / 60_000L).toInt()
-        GateState.ACTIVE -> (remainingMs(now, nowElapsed) / 60_000L).toInt()
+        GateState.ACTIVE ->
+            if (remainingMs(now, nowElapsed) <= 0L) 0
+            else (conCaMs(now, nowElapsed) / 60_000L).toInt()
         else -> 0
     }.coerceAtLeast(0)
 
@@ -983,7 +1227,7 @@ class GateStore(context: Context) {
                 return lay
             }
             GateState.PAUSED -> conMs = pausedRemainingMs - lay * 60_000L
-            GateState.ACTIVE -> conMs = remainingMs(now, nowElapsed) - lay * 60_000L
+            GateState.ACTIVE -> conMs = conCaMs(now, nowElapsed) - lay * 60_000L
             else -> return 0
         }
         if (het || conMs < 60_000L) {
@@ -1024,7 +1268,6 @@ class GateStore(context: Context) {
             .putLong(K_DURATION, 0L)
             .putLong(K_GRANT_WALL, 0L)
             .putLong(K_GRANT_ELAPSED, 0L)
-            .putLong(K_HARD_STOP_WALL, 0L)
             .putLong(K_PAUSED_LEFT, 0L)
             .putInt(K_GRANTED_MINUTES, 0)
             .putLong(K_APPROVED_WALL, 0L)
@@ -1087,6 +1330,37 @@ class GateStore(context: Context) {
         /** Dung sai cho phep khi dong ho he thong bi keo lui. */
         const val CLOCK_SLACK_MS = 90_000L
 
+        /** Man hinh tat tu day tro len thi khoang tat khong tinh la choi. */
+        const val TAT_MAN_DU_LAU_MS = 60_000L
+
+        /**
+         * Moc tat man hinh do CHINH tien trinh nay ghi, xem [khoangTat]. Moi GateStore la mot
+         * doi tuong rieng (dich vu, man chinh, luong nhan lenh) nen de chung o day.
+         */
+        @Volatile
+        private var mocTatCuaTienTrinh = 0L
+
+        /** Chi de test: thay cau tra loi "man hinh dang sang khong" cua may. */
+        @Volatile
+        internal var manHinhSangThu: Boolean? = null
+
+        /** Chi de test: thay so lan khoi dong cua may. */
+        @Volatile
+        internal var lanBatThu: Int? = null
+
+        /** Lan ghi nhip gan nhat, theo dong ho tuong doi. Chung cho moi GateStore, xem [ghiNhip]. */
+        @Volatile
+        private var lanGhiNhip = 0L
+
+        /** Man chinh goi [tick] moi giay, ghi dia thi vai lan moi phut la du. */
+        private const val NHIP_GHI_MS = 10_000L
+        private const val FILE_NHIP = "nhip_phien"
+        private const val K_NHIP_DOAN = "doan"
+        private const val K_NHIP_TIEU = "tieu"
+
+        /** So lan khoi dong cua may luc doan dang chay bat dau, xem [daKhoiDongLai]. */
+        private const val K_LAN_BAT = "lan_bat_may"
+
         private const val K_STATE = "gate_state"
         private const val K_NHAN_CHO = "nhan_cho"
         /**
@@ -1105,7 +1379,6 @@ class GateStore(context: Context) {
         private const val K_GRANT_WALL = "grant_wall"
         private const val K_GRANT_ELAPSED = "grant_elapsed"
         private const val K_DURATION = "grant_duration"
-        private const val K_HARD_STOP_WALL = "hard_stop_wall"
         private const val K_END_REASON = "end_reason"
         private const val K_DAY_KEY = "day_key"
 

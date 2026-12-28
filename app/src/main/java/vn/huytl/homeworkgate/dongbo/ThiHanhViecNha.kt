@@ -4,6 +4,7 @@ import android.content.Context
 import android.util.Log
 import com.google.firebase.firestore.DocumentSnapshot
 import vn.huytl.homeworkgate.R
+import vn.huytl.homeworkgate.data.CongSang
 import vn.huytl.homeworkgate.data.DayLog
 import vn.huytl.homeworkgate.data.GateState
 import vn.huytl.homeworkgate.data.GateStore
@@ -87,7 +88,10 @@ object ThiHanhViecNha {
                 donBan(d, moi.id)
                 Notifier.send(
                     context,
-                    "$con làm xong việc nhà ($ke), được $phut phút."
+                    "$con làm xong việc nhà ($ke), được $phut phút." +
+                        if (phut > 0 && gate.trongGioNgu()) {
+                            " Đang giờ ngủ nên ${CongSang.gioCong(context)} tablet mới cộng."
+                        } else ""
                 )
                 congGio(context, gate, phut, ke)
                 Log.i(TAG, "xong het, cong $phut phut")
@@ -148,13 +152,25 @@ object ThiHanhViecNha {
      * Khong tru vao tran phut moi ngay: day la gio lam ra bang viec that trong nha,
      * khong phai suat choi cua ngay hom do. Cung ly do voi gio Ba Huy chu dong cho.
      *
-     * Tra ve so phut cong duoc, hay null khi khong cap duoc - dang gio ngu chang han.
-     * Ca hai truong hop deu de lai mot dong nhat ky: bo qua im lang thi sau nay khong
+     * Trong gio ngu thi giu so phut toi luc het gio ngu, tablet tu cong (28/12/2026), y nhu
+     * nut Cho cua Ba Huy va bai lam xong trong gio ngu, xem [CongSang]. Truoc do nhat ky ghi
+     * "chưa cộng được" ma khong co cho nao cong lai, phut do mat han.
+     *
+     * Tra ve so phut cong duoc (0 khi giu toi sang), hay null khi khong cap duoc.
+     * Truong hop nao cung de lai mot dong nhat ky: bo qua im lang thi sau nay khong
      * ai doi chieu duoc "chau lam xong ma sao khong thay gio".
      */
     fun congGio(context: Context, gate: GateStore, phut: Int, ke: String): Int? {
         if (phut <= 0) {
             DayLog.add(context, "Xong việc nhà ($ke)")
+            return 0
+        }
+        if (gate.trongGioNgu()) {
+            CongSang.them(context, phut, viecNha = true)
+            DayLog.add(
+                context,
+                "Xong việc nhà ($ke) trong giờ ngủ: giữ $phut phút, ${CongSang.gioCong(context)} tablet cộng"
+            )
             return 0
         }
         val duoc = if (gate.state == GateState.ACTIVE) {

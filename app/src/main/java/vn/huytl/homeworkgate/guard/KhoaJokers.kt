@@ -106,6 +106,8 @@ object KhoaJokers {
     private val tatMay = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
             dangTat = true
+            // Le Hoa dang choi thi ghi lai da choi toi dau, mo may len giu dung phan con lai.
+            runCatching { GateStore(context).ghiNhip(chac = true) }
             tay.removeCallbacks(xet)
             val xong = goAsync()
             val c = context.applicationContext

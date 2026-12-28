@@ -2,6 +2,8 @@ package vn.huytl.homeworkgate.guard
 
 import android.content.Context
 import android.os.SystemClock
+import vn.huytl.homeworkgate.data.DayLog
+import vn.huytl.homeworkgate.data.GateStore
 import vn.huytl.homeworkgate.data.Prefs
 
 /**
@@ -28,8 +30,18 @@ object ParentMode {
 
     /**
      * Bat che do Ba Huy. [minutes] bang null la khong dat han.
+     *
+     * Le Hoa dang choi thi tam dung phien, giu phut lai (28/12/2026). Truoc do dong ho van
+     * chay trong luc Ba Huy cam may: thu tren may ao, 599 giay xuong 590 sau 9 giay. De o day
+     * chu khong de o tung cho goi, vi co sau duong bat che do nay. Tra may lai thi Le Hoa bam
+     * Choi tiep.
+     *
+     * @return so phut vua giu lai, null la khong co phien nao phai dung.
      */
-    fun enable(context: Context, minutes: Int? = null) {
+    fun enable(context: Context, minutes: Int? = null): Int? {
+        val giu = GateStore(context).pause()?.takeIf { it > 0 }
+        if (giu != null) DayLog.add(context, "Mở toàn bộ máy lúc đang chơi nên tạm dừng, giữ $giu phút")
+
         val sp = Prefs.get(context).raw()
         val batDauElapsed = SystemClock.elapsedRealtime()
         val ms = minutes?.coerceIn(1, 12 * 60)?.times(60_000L)
@@ -40,7 +52,12 @@ object ParentMode {
             .putLong(K_UNTIL_ELAPSED, if (ms == null) 0L else batDauElapsed + ms)
             .putLong(K_UNTIL_WALL, if (ms == null) 0L else System.currentTimeMillis() + ms)
             .apply()
+        return giu
     }
+
+    /** Cau noi them vao tin tra loi Ba Huy khi [enable] vua tam dung mot phien. */
+    fun cauTamDung(giu: Int?): String =
+        if (giu == null) "" else " Lê Hòa đang chơi nên máy tạm dừng, giữ $giu phút."
 
     fun disable(context: Context) {
         Prefs.get(context).raw().edit()

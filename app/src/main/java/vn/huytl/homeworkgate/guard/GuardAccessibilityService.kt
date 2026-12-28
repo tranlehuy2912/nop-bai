@@ -251,6 +251,9 @@ class GuardAccessibilityService : AccessibilityService() {
                 Intent.ACTION_SCREEN_OFF -> {
                     if (gate.state == GateState.ACTIVE) {
                         gate.screenOffAtWall = System.currentTimeMillis()
+                        // Phien vua chay lai bang lenh tu dien thoai thi chua co su kien cua
+                        // so nao bat vong dem, ma vong dem moi la cai tu dung phien.
+                        syncTicker()
                     }
                     dongSuDung()
                     // Tat man hinh la con khong go tiep nua. Chot ngay o day, khong
@@ -364,6 +367,7 @@ class GuardAccessibilityService : AccessibilityService() {
             "man hinh chinh=${goiManHinhChinh.size} goi, " +
             "danh sach trang=${prefs.allowedPackages.size} app, state=${gate.state}")
         baoNeuVuaVangMat()
+        gate.nhanLaiMocTat()
         syncTicker()
         // Dich vu vua bi giet giua luc dang co nhac thi nhip dem da mat theo. Hoi
         // lai ngay o day, khong doi den lan doi bai tiep theo.
@@ -583,6 +587,7 @@ class GuardAccessibilityService : AccessibilityService() {
 
     private fun donDepKhiRoi(): Boolean {
         runCatching { unregisterReceiver(manHinhReceiver) }
+        gate.quenMocTat()
         mainHandler.removeCallbacks(gopCuaSoRunnable)
         mainHandler.removeCallbacks(xetLaiRunnable)
         mainHandler.removeCallbacks(nhipNhacRunnable)
@@ -1914,7 +1919,7 @@ class GuardAccessibilityService : AccessibilityService() {
         private const val REPORT_ABSENCE_MS = 60_000L
 
         /** Man hinh tat lau hon the thi ngung dem gio. */
-        private const val PAUSE_AFTER_SCREEN_OFF_MS = 60_000L
+        private const val PAUSE_AFTER_SCREEN_OFF_MS = GateStore.TAT_MAN_DU_LAU_MS
 
         /** Cung mot goi thi it nhat chung nay moi day lai lan nua. */
         private const val CHAN_LAI_SAU_MS = 4_000L

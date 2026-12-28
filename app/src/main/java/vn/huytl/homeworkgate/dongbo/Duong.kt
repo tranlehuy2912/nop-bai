@@ -347,10 +347,11 @@ object Duong {
 
     /**
      * Phut tablet dang giu toi luc het gio ngu (8/11/2026, anh Huy chot), xem CongSang ben
-     * nop-bai. Map { cho, bai, luc }: "cho" la phut Ba Huy bam Cho trong gio ngu, "bai" la phut
-     * lam bai (Claude cham, cham lai, lam tren may) xong trong gio ngu, "luc" la luc tablet se
+     * nop-bai. Map { cho, bai, viec, luc }: "cho" la phut Ba Huy bam Cho trong gio ngu, "bai" la
+     * phut lam bai (Claude cham, cham lai, lam tren may) xong trong gio ngu, "viec" la phut viec
+     * nha xong trong gio ngu (them 28/12/2026, tablet ban cu khong gui), "luc" la luc tablet se
      * cong. "luc" bang 0 la da qua gio ngu ma tablet chua cong duoc, lan xet sau cong tiep.
-     * Khong giu gi thi ca hai so bang 0.
+     * Khong giu gi thi ca ba so phut bang 0.
      *
      * Truoc ngay do dien thoai chi biet phan giu qua cau tra loi lenh (hien mot lan roi mat),
      * con the Gio choi van ghi "Khoá, chưa có phiên chơi nào": sang 8/11/2026 Ba Huy cho 30

@@ -128,18 +128,20 @@ class CatMangVpnTest {
     }
 
     @Test
-    fun toi_gio_ngu_thi_cat_ca_khi_phien_con_chay() {
+    fun doi_gio_ngu_phu_lay_luc_nay_thi_phien_dung_va_cat_mang() {
         prefs.catMangPackages = setOf(appThu)
         val gate = GateStore(ct)
         gate.approve()
         gate.start()
-        // Doi gio ngu phu lay luc nay. Phien van con, vi moc dung da tinh luc bam Bat dau.
+        assertTrue(gate.isOpen())
+        // Doi gio ngu phu lay luc nay. Tu 28/12/2026 phien theo gio ngu dang cai, khong theo gio
+        // ngu luc bam Bat dau, nen phien het ngay.
         val bayGio = Calendar.getInstance().let {
             it.get(Calendar.HOUR_OF_DAY) * 60 + it.get(Calendar.MINUTE)
         }
         prefs.hardStopMinuteOfDay = (bayGio + 24 * 60 - 1) % (24 * 60)
         prefs.gioDayMinuteOfDay = (bayGio + 60) % (24 * 60)
-        assertTrue(gate.isOpen())
+        assertFalse(gate.isOpen())
         assertEquals(setOf(appThu), CatMangVpn.canCat(ct))
     }
 

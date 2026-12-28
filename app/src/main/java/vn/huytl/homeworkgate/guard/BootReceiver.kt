@@ -11,7 +11,7 @@ import vn.huytl.homeworkgate.telegram.Notifier
 /**
  * Sau khi may khoi dong lai.
  *
- * Goi [GateStore.tick] o day de phien dang do bi cat dung luc, chu khong doi den
+ * Goi [GateStore.tick] o day de phien dang do duoc tam dung dung luc, chu khong doi den
  * khi con mo game roi moi phat hien. Neu khong, khoang thoi gian tu luc bat may
  * den luc co su kien cua so dau tien la mot khe ho choi mien phi.
  */

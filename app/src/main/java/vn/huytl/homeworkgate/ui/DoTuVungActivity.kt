@@ -11,6 +11,7 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updatePadding
 import vn.huytl.homeworkgate.R
+import vn.huytl.homeworkgate.data.CongSang
 import vn.huytl.homeworkgate.data.DayLog
 import vn.huytl.homeworkgate.data.GateStore
 import vn.huytl.homeworkgate.data.LuatTuVung
@@ -385,6 +386,7 @@ class DoTuVungActivity : AppCompatActivity() {
         daGhi = 0
         tuDaTra.clear()
         phutVuaTra = 0
+        phutGiu = 0
         muc.clear()
         hang.clear()
         chon.forEach { (tu, _, soPhienXong) ->
@@ -724,6 +726,10 @@ class DoTuVungActivity : AppCompatActivity() {
         b.txtXong.text = "$soXong / ${muc.size} từ xong"
         b.txtXongPhu.text = buildString {
             when {
+                phutVuaTra > 0 && phutGiu > 0 -> append(
+                    "Được thêm $phutVuaTra phút chơi, đang giờ ngủ nên " +
+                        "${CongSang.gioCong(this@DoTuVungActivity)} máy mới cộng."
+                )
                 phutVuaTra > 0 -> append("Được thêm $phutVuaTra phút chơi.")
                 soDuocGio == 0 -> append("Chưa được phút nào. Xem lại rồi làm tiếp nhé.")
                 // Mot tu tron mot phut, nen co tu xong ma khong ra phut chi con mot
@@ -746,6 +752,9 @@ class DoTuVungActivity : AppCompatActivity() {
     // ------------------------------------------------------------------- chot
 
     private var phutVuaTra = 0
+
+    /** Phan cua [phutVuaTra] phai giu toi het gio ngu, xem [CongSang.congHayGiu]. */
+    private var phutGiu = 0
 
     /**
      * Ghi ca buoi xuong so va cap gio. Goi bao nhieu lan cung chi an mot lan.
@@ -793,13 +802,16 @@ class DoTuVungActivity : AppCompatActivity() {
         val ten = boDangLam?.ten.orEmpty()
         // Tinh vao tran ngay, khac gio viec nha: day la gio doi bang viec hoc, cung
         // mot ho voi bai tap, nen no phai nam trong cung mot cai tran.
-        gate.congGioHoc(phut, nhanCho = "Kiểm tra từ vựng")
-        DayLog.add(this, "Kiểm tra từ vựng $ten: $soTu từ xong, +$phut phút")
+        // Trong gio ngu thi giu toi sang, y nhu Kiem tra bai (28/12/2026).
+        val giu = CongSang.congHayGiu(this, gate, phut, nhanCho = "Kiểm tra từ vựng")
+        if (giu) phutGiu += phut
+        val sang = if (giu) ", đang giờ ngủ nên ${CongSang.gioCong(this)} tablet mới cộng" else ""
+        DayLog.add(this, "Kiểm tra từ vựng $ten: $soTu từ xong, +$phut phút$sang")
         runCatching {
             Notifier.send(
                 this,
                 "${getString(R.string.child_name)} kiểm tra từ vựng $ten: $soTu từ xong, " +
-                    "được $phut phút."
+                    "được $phut phút$sang."
             )
         }
         runCatching { DongBo.dayNgay() }

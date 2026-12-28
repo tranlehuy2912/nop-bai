@@ -39,7 +39,7 @@ object Notifier {
             when (reason) {
                 EndReason.RAN_OUT -> "Hết giờ, máy khoá lại"
                 EndReason.HARD_STOP -> "Tới giờ nghỉ, máy khoá lại"
-                EndReason.REBOOT -> "Máy khởi động lại giữa phiên, cắt phiên"
+                EndReason.REBOOT -> "Máy khởi động lại lúc đang chơi, mở lên thì đã hết giờ chơi của ngày"
                 EndReason.CLOCK_TAMPER -> "Đồng hồ bị đẩy lùi, cắt phiên"
                 EndReason.PARENT_REVOKED -> "Phiên bị thu hồi"
                 EndReason.NEVER_STARTED -> "Phiếu duyệt hết hạn, Lê Hòa không bấm Bắt đầu"
@@ -48,7 +48,7 @@ object Notifier {
         val text = when (reason) {
             EndReason.RAN_OUT -> "Hết giờ chơi, tablet khoá lại."
             EndReason.HARD_STOP -> "Tới giờ nghỉ, tablet khoá lại."
-            EndReason.REBOOT -> "Tablet khởi động lại giữa phiên nên cắt phiên."
+            EndReason.REBOOT -> "Tablet khởi động lại lúc đang chơi, mở lên thì đã hết giờ chơi của ngày nên cắt phiên."
             EndReason.CLOCK_TAMPER -> "⚠️ Đồng hồ tablet bị đẩy lùi giữa phiên, đã cắt phiên."
             EndReason.PARENT_REVOKED -> "Đã dừng phiên chơi."
             EndReason.NEVER_STARTED -> "Lê Hòa không bấm Bắt đầu, phiếu hết hạn. Số phút đó trả lại vào hạn mức hôm nay."

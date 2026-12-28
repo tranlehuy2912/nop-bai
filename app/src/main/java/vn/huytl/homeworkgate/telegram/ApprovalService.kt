@@ -931,18 +931,8 @@ class ApprovalService : Service() {
             }
 
             "tiep" -> {
-                val phut = gate.resume()
-                if (phut == null) {
-                    client.sendMessage(
-                        chatId,
-                        if (gate.state == GateState.LOCKED) "Không còn phiên nào đang tạm dừng."
-                        else "$con đang không tạm dừng."
-                    )
-                } else {
-                    DayLog.add(this, "Ba Huy cho chơi tiếp $phut phút")
-                    client.sendMessage(chatId, "Chơi tiếp, còn $phut phút.")
-                    refreshUi()
-                }
+                client.sendMessage(chatId, ThiHanhLenh.choiTiep(this, gate))
+                refreshUi()
             }
 
             "khoa", "tat" -> {
@@ -979,13 +969,13 @@ class ApprovalService : Service() {
             "bo", "chedobo", "bahuy" -> {
                 // Khong ghi so phut thi khong dat han: anh Huy tu nho tat.
                 val minutes = arg.toIntOrNull()
-                ParentMode.enable(this, minutes)
+                val giu = ParentMode.enable(this, minutes)
                 ensureRunning(this)
                 DayLog.add(this, "Mở toàn bộ máy (${ParentMode.moTa(this)})")
                 client.sendMessage(
                     chatId,
-                    "Đã mở toàn bộ máy, ${ParentMode.moTa(this)}. " +
-                        "Gõ /khoa hoặc gạt công tắc trên tablet để khoá lại."
+                    "Đã mở toàn bộ máy, ${ParentMode.moTa(this)}." + ParentMode.cauTamDung(giu) +
+                        " Gõ /khoa hoặc gạt công tắc trên tablet để khoá lại."
                 )
             }
 

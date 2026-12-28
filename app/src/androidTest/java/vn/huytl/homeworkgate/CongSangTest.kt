@@ -158,7 +158,7 @@ class CongSangTest {
         val daDuyet = gate.phutDaDuyetHomNay()
         val bao = CongSang.congNeuDenLuc(context)
         if (bao != null) {
-            assertTrue(bao, bao.contains("10 phút giữ từ lúc chấm"))
+            assertTrue(bao, bao.contains("10 phút học giữ từ trong giờ ngủ"))
             assertTrue(bao, bao.contains("15 phút anh cho"))
         }
         assertEquals(25, gate.grantedMinutes)
