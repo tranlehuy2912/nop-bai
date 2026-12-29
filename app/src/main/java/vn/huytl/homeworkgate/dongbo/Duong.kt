@@ -974,6 +974,59 @@ object CaiDatPin {
     const val PHUT_DUNG_MAC_DINH = 5
 }
 
+/**
+ * Muc toi da moi ngay cua tung phan kiem gio choi, va mot so phan tram chung (29/12/2026, anh Huy
+ * chot). [TEN] la ten muc lenh [Lenh.CAI_DAT] va truong hop/caidat (tablet la nguon su that): mot
+ * Map ten phan -> so. Lenh chi can mang truong doi, truong thieu thi tablet giu so cu. Vang truong
+ * nay trong hop/caidat la tablet ban cu: Bang dieu khien an nhom "Kiếm giờ chơi".
+ *
+ * [PHAN_TRAM] nhan vao MUC TOI DA, khong nhan vao gia moi cau: On lai toi da 30, de 50% thi trong
+ * ngay cong toi da 15 phut, lam ra 80 phut thi 65 phut con lai vao quy. Rieng bai chup anh thi phan
+ * vuot khong tinh, khong vao quy. Truoc ngay do cac so nay viet cung trong tablet.
+ */
+object MucKiem {
+    const val TEN = "mucKiemGio"
+
+    const val PHAN_TRAM = "phanTram"
+    const val TREN_MAY = "trenMay"
+    const val ON_LAI = "onLai"
+    const val TU_VUNG = "tuVung"
+    const val KIEM_TRA_BAI = "kiemTraBai"
+    const val CHUP_ANH = "chupAnh"
+
+    /** So phut toi da go duoc cho mot phan. */
+    const val PHUT_TOI_DA = 240
+
+    /** Ten tung phan, theo thu tu dong tren man Cai dat. */
+    val TEN_PHAN: Map<String, String> = linkedMapOf(
+        TREN_MAY to "Luyện tập, bài SGK, đề thi",
+        ON_LAI to "Ôn lại câu đến hẹn",
+        TU_VUNG to "Kiểm tra từ vựng",
+        KIEM_TRA_BAI to "Kiểm tra bài",
+        CHUP_ANH to "Bài chụp ảnh"
+    )
+
+    /** Gia tri luc moi cai, la cac so dang chay truoc khi cho chinh. */
+    val MAC_DINH: Map<String, Int> = linkedMapOf(
+        PHAN_TRAM to 100, TREN_MAY to 120, ON_LAI to 30, TU_VUNG to 30, KIEM_TRA_BAI to 20, CHUP_ANH to 45
+    )
+
+    fun hopLe(ten: String, so: Int): Boolean =
+        ten in MAC_DINH && so in 0..(if (ten == PHAN_TRAM) 100 else PHUT_TOI_DA)
+
+    /** Doc truong [TEN]. null khi khong co; so thieu hay sai thi lay [MAC_DINH]. */
+    fun doc(o: Any?): Map<String, Int>? {
+        val m = o as? Map<*, *> ?: return null
+        return MAC_DINH.mapValues { (ten, md) ->
+            (m[ten] as? Number)?.toInt()?.takeIf { hopLe(ten, it) } ?: md
+        }
+    }
+
+    /** So phut toi da that su cong trong ngay cua [phan], da nhan phan tram, le thi lam tron xuong. */
+    fun thuc(ds: Map<String, Int>, phan: String): Int =
+        (ds[phan] ?: MAC_DINH.getValue(phan)) * (ds[PHAN_TRAM] ?: 100) / 100
+}
+
 /** Trang thai cong, y het GateState ben tablet. */
 /**
  * Cac kieu lenh Bang dieu khien gui laptop (8/10/2026), xem [Duong.F_SO_LAN]. Laptop doc cung

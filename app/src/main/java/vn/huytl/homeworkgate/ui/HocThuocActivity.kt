@@ -16,6 +16,7 @@ import vn.huytl.homeworkgate.data.DayLog
 import vn.huytl.homeworkgate.data.GateStore
 import vn.huytl.homeworkgate.data.HocThuoc
 import vn.huytl.homeworkgate.data.LuatTuVung
+import vn.huytl.homeworkgate.data.MucKiemGio
 import vn.huytl.homeworkgate.data.PhimKiemTra
 import vn.huytl.homeworkgate.databinding.ActivityHocThuocBinding
 import vn.huytl.homeworkgate.dongbo.DongBo
@@ -341,6 +342,7 @@ class HocThuocActivity : AppCompatActivity() {
         daGhi = 0
         daTraXong = 0
         phutVuaTra = 0
+        quyVuaTra = 0
         phutGiu = 0
         muc.clear()
         hang.clear()
@@ -538,11 +540,12 @@ class HocThuocActivity : AppCompatActivity() {
         b.txtXong.text = "$soXong / ${muc.size} câu xong"
         b.txtXongPhu.text = buildString {
             when {
-                phut > 0 && phutGiu > 0 -> append(
-                    "Được thêm $phut phút chơi, đang giờ ngủ nên " +
-                        "${CongSang.gioCong(this@HocThuocActivity)} máy mới cộng."
+                phut > 0 || quyVuaTra > 0 -> append(
+                    MucKiemGio.cauTongKet(
+                        phut, quyVuaTra,
+                        if (phutGiu > 0) CongSang.gioCong(this@HocThuocActivity) else null
+                    )
                 )
-                phut > 0 -> append("Được thêm $phut phút chơi.")
                 soDuocGio == 0 -> append("Chưa được phút nào. Xem lại rồi làm tiếp nhé.")
                 // Mot cau tron mot phut, nen co cau xong ma khong ra phut chi con mot
                 // nghia: phan kiem tra bai cua hom nay da day.
@@ -566,6 +569,9 @@ class HocThuocActivity : AppCompatActivity() {
     // ------------------------------------------------------------------- chot
 
     private var phutVuaTra = 0
+
+    /** Phan cua luot vuot muc toi da nen vao quy, de noi cho Le Hoa o cau tong ket. */
+    private var quyVuaTra = 0
 
     /** Phan cua [phutVuaTra] phai giu toi het gio ngu, xem [CongSang.congHayGiu]. */
     private var phutGiu = 0
@@ -602,6 +608,7 @@ class HocThuocActivity : AppCompatActivity() {
         // 29/9/2026), khong mat nhu truoc. Xem [vn.huytl.homeworkgate.data.QuyGio].
         val vuot = ((giayTruoc + giayLuot) / 60 - giayTruoc / 60 - phut).coerceAtLeast(0)
         if (vuot > 0) vn.huytl.homeworkgate.data.QuyGio.them(this, vuot, "Kiểm tra bài")
+        quyVuaTra += vuot
 
         /*
          * Cot phut ghi so phut LAM RA, khong phai so phut cong duoc that.

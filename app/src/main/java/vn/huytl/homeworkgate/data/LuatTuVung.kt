@@ -1,5 +1,6 @@
 package vn.huytl.homeworkgate.data
 
+import vn.huytl.homeworkgate.dongbo.MucKiem
 import vn.huytl.homeworkgate.kho.BuoiDo
 import vn.huytl.homeworkgate.kho.Chieu
 import vn.huytl.homeworkgate.kho.HocToi
@@ -87,7 +88,8 @@ object LuatTuVung {
         SO_TU_HANG_NGAY * GIAY_MOI_TU + SO_CAU_NGU_PHAP_HANG_NGAY * GIAY_MOI_CAU_NGU_PHAP
 
     /**
-     * Tran ngay cua duong tu vung: dung bang MOT buoi.
+     * Tran ngay cua duong tu vung. Luc moi cai la 30 phut, dung bang MOT buoi; Ba Huy chinh duoc
+     * tu 29/12/2026, xem [MucKiemGio]. Phan vuot vao quy gio choi.
      *
      * Mot ngay mot buoi, het buoi la het phan tu vung cua ngay. Noi long ra thi
      * buoi thu hai boc phai chinh nhung tu vua do xong nam phut truoc - trong so
@@ -95,7 +97,15 @@ object LuatTuVung {
      * tra gio cho viec go lai cai vua nhin. Muon them gio thi con qua duong khac,
      * moi duong mot cai tran rieng la co y.
      */
-    const val GIAY_TRAN_MOI_NGAY = GIAY_TOI_DA_HANG_NGAY
+    val GIAY_TRAN_MOI_NGAY: Int
+        get() = MucKiemGio.phut(MucKiem.TU_VUNG) * 60
+
+    /**
+     * Lam ra bay nhieu giay thi coi nhu phan tu vung hom nay da xong, de trang Luyen tap danh dau.
+     * It nhat la mot buoi: Ba Huy ha tran xuong 0 thi van con buoi de lam, phut vao quy.
+     */
+    val GIAY_XONG_HOM_NAY: Int
+        get() = maxOf(GIAY_TRAN_MOI_NGAY, GIAY_TOI_DA_HANG_NGAY)
 
     /**
      * Doi giay sang phut de cap gio.

@@ -21,6 +21,7 @@ import vn.huytl.homeworkgate.data.LuatGhep
 import vn.huytl.homeworkgate.data.Prefs
 import vn.huytl.homeworkgate.data.QuyGio
 import vn.huytl.homeworkgate.data.SoCaiBai
+import vn.huytl.homeworkgate.dongbo.MucKiem
 import vn.huytl.homeworkgate.kho.Ghep
 import vn.huytl.homeworkgate.kho.HocToi
 import vn.huytl.homeworkgate.kho.KhoBai
@@ -469,6 +470,55 @@ class LamTrenMayTest {
         assertEquals(v - 1, ghi.phutQuy)
         assertEquals(quyTruoc + v - 1, QuyGio.so(context))
         assertEquals(LuatCongGio.TRAN_TREN_MAY, SoCaiBai.phutTrenMayHomNay(context, bayGio))
+    }
+
+    /** Chay [viec] voi muc kiem gio da doi, xong tra lai: Ba Huy chinh duoc tu 29/12/2026. */
+    private fun voiMuc(vararg doi: Pair<String, Int>, viec: () -> Unit) {
+        val p = Prefs.get(context)
+        val cu = p.mucKiemGio
+        p.mucKiemGio = MucKiem.MAC_DINH + doi
+        try {
+            viec()
+        } finally {
+            p.mucKiemGio = cu
+        }
+    }
+
+    @Test
+    fun ba_huy_de_0_phan_tram_thi_ca_cau_vao_quy_ma_van_ghi_so() = voiMuc(MucKiem.PHAN_TRAM to 0) {
+        datMocToan(3)
+        val m = LamTrenMay.cauLamThem(context, "Toán").first()
+        val quyTruoc = QuyGio.so(context)
+
+        val ghi = LamTrenMay.ghi(context, m, luot(m.ghep.sao), "x", LamTrenMay.Loai.LAM_THEM)
+
+        assertEquals(0, ghi.phutCap)
+        assertEquals(m.ghep.sao, ghi.phutQuy)
+        assertEquals(quyTruoc + m.ghep.sao, QuyGio.so(context))
+        assertEquals(0, GateStore(context).grantedMinutes)
+        // Cau da xong: khong giao lai chi vi khong duoc phut nao trong ngay.
+        assertFalse(LamTrenMay.cauLamThem(context, "Toán").any { it.cau.id == m.cau.id })
+    }
+
+    /** Muc 2 phut, 50% la 1 phut; On lai va Luyen tap giu hai muc rieng. */
+    @Test
+    fun ha_muc_thi_on_lai_va_luyen_tap_cat_theo_muc_rieng() = voiMuc(
+        MucKiem.TREN_MAY to 2, MucKiem.ON_LAI to 0, MucKiem.PHAN_TRAM to 50
+    ) {
+        datMocToan(3)
+        val m = LamTrenMay.cauLamThem(context, "Toán").first { it.ghep.sao >= 2 }
+        val v = m.ghep.sao
+        val t0 = System.currentTimeMillis()
+
+        val lan1 = LamTrenMay.ghi(context, m, luot(v, sai = 1), "x", LamTrenMay.Loai.LAM_THEM, bayGio = t0)
+        assertEquals(1, lan1.phutCap)
+        assertEquals(v - 2, lan1.phutQuy)
+
+        val hen = t0 + 3 * ngay + gio
+        val on = LamTrenMay.cauOn(context, bayGio = hen).first { it.cau.id == m.cau.id }
+        val lan2 = LamTrenMay.ghi(context, on, luot(v), "x", LamTrenMay.Loai.ON, bayGio = hen)
+        assertEquals(0, lan2.phutCap)
+        assertEquals(v, lan2.phutQuy)
     }
 
     @Test

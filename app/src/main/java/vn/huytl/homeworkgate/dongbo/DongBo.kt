@@ -784,6 +784,8 @@ object DongBo {
             Duong.F_NHAC_DI_HOC to prefs.nhacDiHoc,
             // Khoang Le Hoa tu lay quy (28/12/2026), xem GioLayQuy.
             Duong.F_GIO_LAY_QUY to GioLayQuy.thanhMap(prefs.gioLayQuy),
+            // Muc toi da tung phan kiem gio (29/12/2026), xem MucKiemGio.
+            MucKiem.TEN to prefs.mucKiemGio,
             // Tiet kiem pin (5/11/2026), xem TietKiemPin. Hai truong cuoi la tinh trang, khong
             // phai cau hinh: Bang dieu khien doc de bao vi sao tablet chua tiet kiem duoc.
             CaiDatPin.BAT to prefs.pinBat,

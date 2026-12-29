@@ -284,7 +284,7 @@ class LuyenTapActivity : AppCompatActivity() {
             hetTu = tu.isNotEmpty() && !daHocAnh.isNullOrEmpty() &&
                 tu.none { it.denLuot && LuatTuVung.daHoc(it.tu.unit, daHocAnh) }
             kiemTraXong = hetTu || runCatching {
-                kho.giayTuVungTu(moc0Gio()) >= LuatTuVung.GIAY_TRAN_MOI_NGAY
+                kho.giayTuVungTu(moc0Gio()) >= LuatTuVung.GIAY_XONG_HOM_NAY
             }.getOrDefault(false)
         } else {
             val bang = runCatching { BoThe.bang(ct, mon, lop) }.getOrDefault(emptyList())

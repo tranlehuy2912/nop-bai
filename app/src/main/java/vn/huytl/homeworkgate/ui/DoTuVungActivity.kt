@@ -15,6 +15,7 @@ import vn.huytl.homeworkgate.data.CongSang
 import vn.huytl.homeworkgate.data.DayLog
 import vn.huytl.homeworkgate.data.GateStore
 import vn.huytl.homeworkgate.data.LuatTuVung
+import vn.huytl.homeworkgate.data.MucKiemGio
 import vn.huytl.homeworkgate.data.PhimKiemTra
 import vn.huytl.homeworkgate.databinding.StActivityDoTuBinding
 import vn.huytl.homeworkgate.databinding.StTheBoBinding
@@ -291,7 +292,7 @@ class DoTuVungActivity : AppCompatActivity() {
             // Dong cuoi da noi lop chua hoc Unit nao, o day noi he qua cua no.
             chuaHoc -> "Chưa có từ để hỏi"
             hetTu -> "Hôm nay xong rồi"
-            !conGio -> "Đủ phút hôm nay, kiểm tra thêm vẫn được"
+            !conGio -> "Phút kiểm tra thêm vào quỹ giờ chơi"
             else -> "từ buổi này, trong ${HocToi.moTa(bo.mon, daHoc.orEmpty(), bo.lop)}"
         }
         val mauSo = when {
@@ -386,6 +387,7 @@ class DoTuVungActivity : AppCompatActivity() {
         daGhi = 0
         tuDaTra.clear()
         phutVuaTra = 0
+        quyVuaTra = 0
         phutGiu = 0
         muc.clear()
         hang.clear()
@@ -726,11 +728,12 @@ class DoTuVungActivity : AppCompatActivity() {
         b.txtXong.text = "$soXong / ${muc.size} từ xong"
         b.txtXongPhu.text = buildString {
             when {
-                phutVuaTra > 0 && phutGiu > 0 -> append(
-                    "Được thêm $phutVuaTra phút chơi, đang giờ ngủ nên " +
-                        "${CongSang.gioCong(this@DoTuVungActivity)} máy mới cộng."
+                phutVuaTra > 0 || quyVuaTra > 0 -> append(
+                    MucKiemGio.cauTongKet(
+                        phutVuaTra, quyVuaTra,
+                        if (phutGiu > 0) CongSang.gioCong(this@DoTuVungActivity) else null
+                    )
                 )
-                phutVuaTra > 0 -> append("Được thêm $phutVuaTra phút chơi.")
                 soDuocGio == 0 -> append("Chưa được phút nào. Xem lại rồi làm tiếp nhé.")
                 // Mot tu tron mot phut, nen co tu xong ma khong ra phut chi con mot
                 // nghia: phan tu vung cua hom nay da day.
@@ -752,6 +755,9 @@ class DoTuVungActivity : AppCompatActivity() {
     // ------------------------------------------------------------------- chot
 
     private var phutVuaTra = 0
+
+    /** Phan cua buoi vuot muc toi da nen vao quy, de noi cho Le Hoa o cau tong ket. */
+    private var quyVuaTra = 0
 
     /** Phan cua [phutVuaTra] phai giu toi het gio ngu, xem [CongSang.congHayGiu]. */
     private var phutGiu = 0
@@ -786,6 +792,7 @@ class DoTuVungActivity : AppCompatActivity() {
         val vuot = (LuatTuVung.phutTu(giayTruoc + giayBuoi) - LuatTuVung.phutTu(giayTruoc) - phut)
             .coerceAtLeast(0)
         if (vuot > 0) vn.huytl.homeworkgate.data.QuyGio.them(this, vuot, "Kiểm tra từ vựng")
+        quyVuaTra += vuot
 
         // Gan giay vao dong DUNG CUOI CUNG cua moi tu vua xong: mot tu mot lan, du no
         // co bao nhieu dong trong buoi.

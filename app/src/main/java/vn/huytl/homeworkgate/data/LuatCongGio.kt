@@ -1,5 +1,7 @@
 package vn.huytl.homeworkgate.data
 
+import vn.huytl.homeworkgate.dongbo.MucKiem
+
 /**
  * Luat quy bai lam ra so phut choi, va tran rieng cua tung phan.
  *
@@ -11,6 +13,9 @@ package vn.huytl.homeworkgate.data
  *  - bai lam tren may (luyen tap, luyen cho hay vap, Giai de, bai tap SGK): [TRAN_TREN_MAY];
  *  - on lai theo hen, cung lam tren may: [TRAN_ON_MOI_NGAY];
  *  - Kiem tra bai: [HocThuoc.TRAN_PHUT_MOI_NGAY]; Do tu vung: tran cua [LuatTuVung].
+ *
+ * Tu 29/12/2026 Ba Huy chinh duoc tung tran tren Bang dieu khien, kem mot so phan tram chung nhan
+ * vao moi tran, xem [MucKiemGio]. Cac so ghi o day la gia tri luc moi cai.
  *
  * Phut lam tren may ma bi tran cat thi vao "Quỹ giờ chơi" ([QuyGio]); duong chup anh thi
  * khong. Gio sao cua bai lam tren may o [LuatGhep]; file nay chi con luat cua duong chup
@@ -38,8 +43,11 @@ object LuatCongGio {
      * Truoc 30/9/2026 day cung la gia tron goi vo dan do, va tinh le voi tron goi chung tran
      * nay. Bo tron goi thi giu nguyen tran. Truoc 29/9/2026 bai lam them chup anh co tran
      * rieng 90 phut; tu do bai lam them chi con tren may.
+     *
+     * 45 phut luc moi cai.
      */
-    const val TRAN_ANH = 45
+    val TRAN_ANH: Int
+        get() = MucKiemGio.phut(MucKiem.CHUP_ANH)
 
     /**
      * Bai chup anh tinh le: mot dong lam bai duoc mot phut, ca bai tap lan bai viet dai.
@@ -63,7 +71,8 @@ object LuatCongGio {
      * 120 phut tu 2/10/2026 (Ba Huy chot, truoc do 90): bai SGK co giao chuyen tu chup anh sang
      * lam tren may va chung tran nay, nen tran nang them 30 phut cho phan bai co giao.
      */
-    const val TRAN_TREN_MAY = 120
+    val TRAN_TREN_MAY: Int
+        get() = MucKiemGio.phut(MucKiem.TREN_MAY)
 
     /**
      * Tran rieng cho duong ON LAI tren may, moi ngay.
@@ -73,7 +82,8 @@ object LuatCongGio {
      * so cau den hen cua mot ngay binh thuong (lich hen 3/10/20/30 ngay - xem
      * [vn.huytl.homeworkgate.kho.KhoBai.KHOANG_HEN_NGAY]), khong du de thay bai moi.
      */
-    const val TRAN_ON_MOI_NGAY = 30
+    val TRAN_ON_MOI_NGAY: Int
+        get() = MucKiemGio.phut(MucKiem.ON_LAI)
 
     /**
      * Tran ngay: tong tran cua moi phan. Chi de hien ra man hinh, khong chan gi, vi tung
@@ -84,8 +94,7 @@ object LuatCongGio {
      * 30 thi ghi "Hôm nay được chơi 90/275 phút". Xem [vn.huytl.homeworkgate.ui.ThanhNgay].
      */
     val TRAN_NGAY: Int
-        get() = TRAN_ANH + TRAN_TREN_MAY + TRAN_ON_MOI_NGAY + HocThuoc.TRAN_PHUT_MOI_NGAY +
-            LuatTuVung.phutTrongNgay(LuatTuVung.GIAY_TRAN_MOI_NGAY)
+        get() = MucKiemGio.tong()
 
     /**
      * So phut cua mot muc chup anh lam dung, theo so dong lam bai.
@@ -149,7 +158,8 @@ object LuatCongGio {
          */
         val ket = goc.copy(cac = goc.cac.map { if (it.coDe) it else it.copy(dung = false) })
 
-        val conTran = (TRAN_ANH - daCongAnhHomNay).coerceAtLeast(0)
+        val tranAnh = TRAN_ANH
+        val conTran = (tranAnh - daCongAnhHomNay).coerceAtLeast(0)
 
         val tinhLe = ket.cac.filter { it.dung }
         val thieuDong = tinhLe.filter(::thieuSoDong)
@@ -196,7 +206,7 @@ object LuatCongGio {
         }
 
         if (biCat) {
-            dong += "Bài chụp ảnh mỗi ngày tối đa $TRAN_ANH phút, hôm nay đã đủ"
+            dong += "Bài chụp ảnh mỗi ngày tối đa $tranAnh phút, hôm nay đã đủ"
         }
 
         val sai = ket.cac.filter { !it.dung }

@@ -108,6 +108,15 @@ class Prefs private constructor(private val sp: SharedPreferences) {
         set(v) = sp.edit().putString(KEY_GIO_LAY_QUY, GioLayQuy.thanhJson(v)).commit().let {}
 
     /**
+     * Muc toi da moi ngay cua tung phan kiem gio va phan tram chung (29/12/2026), Ba Huy dat tren
+     * Bang dieu khien. Luu JSON, xem [MucKiemGio]. Nam o file chinh: doi so la DongBo day trang thai
+     * moi, vi "còn kiếm được" tinh theo cac muc nay.
+     */
+    var mucKiemGio: Map<String, Int>
+        get() = MucKiemGio.docJson(sp.getString(KEY_MUC_KIEM_GIO, null))
+        set(v) = sp.edit().putString(KEY_MUC_KIEM_GIO, MucKiemGio.thanhJson(v)).commit().let {}
+
+    /**
      * Danh sach trang: nhung app con duoc dung ca khi het gio, vi du tu dien,
      * may tinh, app hoc tieng Anh. Tru gio ngu va gio di hoc: luc do ca danh sach
      * nay cung khoa, xem GuardAccessibilityService.lyDoChan.
@@ -484,6 +493,7 @@ class Prefs private constructor(private val sp: SharedPreferences) {
         /** [QuyGio.traVe] ghi thang khoa nay, chung mot lan ghi voi lan cat phien. */
         internal const val KEY_QUY_GIO = "quy_gio"
         private const val KEY_GIO_LAY_QUY = "gio_lay_quy"
+        private const val KEY_MUC_KIEM_GIO = "muc_kiem_gio"
         private const val KEY_ALLOWED = "allowed_packages"
         private const val KEY_MOI_LUC = "moi_luc_packages"
         private const val KEY_AI_PKG = "ai_packages"

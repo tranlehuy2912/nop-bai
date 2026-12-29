@@ -569,12 +569,13 @@ class HomeActivity : AppCompatActivity() {
      * dung chung voi man Cach kiem gio de con chi phai hoc mot kieu thanh.
      */
     private fun veHanNgay() {
-        // Tran ngay bang tong tran rieng cua moi phan (29/9/2026).
-        if (LuatCongGio.TRAN_NGAY <= 0) {
+        // Tran ngay bang tong tran rieng cua moi phan (29/9/2026). Ba Huy ha het ve 0 (29/12/2026) ma
+        // van cho gio tay thi van con thanh de ve, nen xet ca tong chu khong chi xet tran.
+        val so = ThanhNgay.so(gate)
+        if (so.tong <= 0) {
             binding.khungHanNgay.visibility = View.GONE
             return
         }
-        val so = ThanhNgay.so(gate)
         binding.khungHanNgay.visibility = View.VISIBLE
         ThanhNgay.ve(binding.khungThanh, binding.phanDaChoi, binding.phanDangGiu, so)
 

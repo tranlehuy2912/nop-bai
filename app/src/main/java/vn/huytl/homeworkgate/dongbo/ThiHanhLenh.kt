@@ -23,6 +23,7 @@ import vn.huytl.homeworkgate.data.SoCaiBai
 import vn.huytl.homeworkgate.data.SuaCham
 import vn.huytl.homeworkgate.data.LuatCongGio
 import vn.huytl.homeworkgate.data.KhoaHoc
+import vn.huytl.homeworkgate.data.MucKiemGio
 import vn.huytl.homeworkgate.data.NgayNghi
 import vn.huytl.homeworkgate.data.ThoiKhoaBieu
 import vn.huytl.homeworkgate.guard.CatMangVpn
@@ -936,6 +937,13 @@ object ThiHanhLenh {
                 if (moi == null) return loi ?: "Giá trị không đúng dạng."
                 prefs.gioLayQuy = moi
                 "${GioLayQuy.moTa(moi)}."
+            }
+            // Muc toi da tung phan kiem gio va phan tram chung (anh Huy chot 29/12/2026), xem MucKiemGio.
+            MucKiem.TEN -> {
+                val (moi, cauTra) = MucKiemGio.tuLenh(giaTri, prefs.mucKiemGio)
+                if (moi == null) return cauTra
+                prefs.mucKiemGio = moi
+                cauTra
             }
             // Mo phan lop 9 (30/11/2026, Ba Huy chot), xem kho/Lop. Nhat ky ghi "Ba Huy mở phần lớp 9."
             // trong Lop.datMoLop9, nen tra ve truoc dong "Ba Huy đổi cài đặt" chung o cuoi ham.

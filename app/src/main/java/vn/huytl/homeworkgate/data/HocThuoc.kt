@@ -1,6 +1,7 @@
 package vn.huytl.homeworkgate.data
 
 import java.text.Normalizer
+import vn.huytl.homeworkgate.dongbo.MucKiem
 import vn.huytl.homeworkgate.kho.TheHoc
 
 /**
@@ -52,11 +53,15 @@ object HocThuoc {
      * Co tran rieng chu khong chi dua vao tran chung: tran chung 90 phut la cho CA
      * phan lam them, ma hoc thuoc chi nen la mot phan trong do. Khong co dong nay
      * thi ngoi go mot tram the la an tron tran ngay, va bai tap that khong con cho.
+     *
+     * 20 phut luc moi cai, Ba Huy chinh duoc tu 29/12/2026, xem [MucKiemGio].
      */
-    const val TRAN_PHUT_MOI_NGAY = 20
+    val TRAN_PHUT_MOI_NGAY: Int
+        get() = MucKiemGio.phut(MucKiem.KIEM_TRA_BAI)
 
     /** Cung mot tran, doi ra giay de tinh chung mot don vi voi [GIAY_MOI_THE]. */
-    const val GIAY_TRAN_MOI_NGAY = TRAN_PHUT_MOI_NGAY * 60
+    val GIAY_TRAN_MOI_NGAY: Int
+        get() = TRAN_PHUT_MOI_NGAY * 60
 
     /** Mot luot hoi toi da bay nhieu the. Dai hon thi thanh viec vat, khong ai ngoi het. */
     const val SO_THE_MOI_LUOT = 12

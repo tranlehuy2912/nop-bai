@@ -5,6 +5,7 @@ import vn.huytl.homeworkgate.data.GateState
 import vn.huytl.homeworkgate.data.GateStore
 import vn.huytl.homeworkgate.data.GioiHanApp
 import vn.huytl.homeworkgate.data.KhoangHoc
+import vn.huytl.homeworkgate.data.LuatCongGio
 import vn.huytl.homeworkgate.data.Prefs
 import vn.huytl.homeworkgate.data.TinhLoiNhac
 
@@ -113,6 +114,8 @@ object LuatChanApp {
             gate.state == GateState.PENDING -> "Đã gửi bài rồi, đang chờ ba Huy duyệt"
             gate.state == GateState.PAUSED -> "Đang tạm dừng. Mở app Nộp bài, bấm Chơi tiếp"
             gate.state == GateState.GRANTED -> "Ba Huy duyệt rồi. Mở app Nộp bài, bấm Bắt đầu"
+            // Ba Huy de cac muc kiem gio ve 0 (29/12/2026): lam bai van co phut, nhung vao quy.
+            LuatCongGio.TRAN_NGAY <= 0 -> "Hôm nay làm bài thì phút vào quỹ giờ chơi"
             gate.phutConLaiHomNay() <= 0 -> "Hôm nay đủ giờ chơi rồi, mai nộp bài tiếp nhé"
             else -> "Nộp bài tập để được chơi tiếp nhé"
         }
