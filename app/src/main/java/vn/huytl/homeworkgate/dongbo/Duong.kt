@@ -121,6 +121,17 @@ object Duong {
     const val F_TOI_THU = "toiThu"
 
     /**
+     * The nhac "Còn 41 phút nữa phải chuẩn bị đi học" tren tablet hien truoc gio khoa bao nhieu phut
+     * (29/12/2026, anh Huy chot), mot trong [CAC_MUC_NHAC_DI_HOC], chung cho moi thu; 0 la khong nhac.
+     * Hai cho dung chung ten nay: ten muc lenh [Lenh.CAI_DAT] va truong hop/caidat (tablet la nguon
+     * su that). Truoc do la 60 phut viet cung trong tablet. Vang truong nay la tablet ban cu: Bang
+     * dieu khien an dong "Nhắc trước giờ đi học".
+     */
+    const val F_NHAC_DI_HOC = "nhacDiHoc"
+    val CAC_MUC_NHAC_DI_HOC = listOf(0, 15, 30, 45, 60)
+    const val NHAC_DI_HOC_MAC_DINH = 60
+
+    /**
      * Mo phan lop 9 tren tablet (30/11/2026, Ba Huy chot), Boolean. Hai cho dung chung ten nay: ten
      * muc lenh [Lenh.CAI_DAT] (Bang dieu khien bat tat o the Cai dat) va truong hop/caidat (tablet la
      * nguon su that, ghi lai sau moi lan doi, ke ca khi Ba Huy gat cong tac tren tablet). Bat thi lop

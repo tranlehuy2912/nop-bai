@@ -923,6 +923,13 @@ object ThiHanhLenh {
                 prefs.khoaHoc = moi
                 "Giờ đi học của tablet: ${KhoaHoc.moTa(moi)}."
             }
+            // The nhac hien truoc gio khoa bao nhieu phut (anh Huy chot 29/12/2026), 0 la khong nhac.
+            Duong.F_NHAC_DI_HOC -> {
+                val v = so?.takeIf { it in Duong.CAC_MUC_NHAC_DI_HOC } ?: return "Số phút không có trong danh sách."
+                prefs.nhacDiHoc = v
+                if (v == 0) "Không nhắc trước giờ đi học."
+                else "Nhắc trước giờ đi học $v phút."
+            }
             // Khoang Le Hoa tu lay phut tu quy (anh Huy chot 28/12/2026), xem GioLayQuy.
             Duong.F_GIO_LAY_QUY -> {
                 val (moi, loi) = GioLayQuy.tuLenh(giaTri, prefs.gioLayQuy)

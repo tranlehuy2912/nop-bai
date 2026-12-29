@@ -780,6 +780,8 @@ object DongBo {
             "tiLeNetflix" to prefs.tiLeNetflix,
             // Gio di hoc theo tung thu (14/11/2026), xem KhoaHoc.
             Duong.F_KHOA_HOC to KhoaHoc.thanhMap(prefs.khoaHoc),
+            // The nhac hien truoc gio khoa bao nhieu phut (29/12/2026), xem Duong.F_NHAC_DI_HOC.
+            Duong.F_NHAC_DI_HOC to prefs.nhacDiHoc,
             // Khoang Le Hoa tu lay quy (28/12/2026), xem GioLayQuy.
             Duong.F_GIO_LAY_QUY to GioLayQuy.thanhMap(prefs.gioLayQuy),
             // Tiet kiem pin (5/11/2026), xem TietKiemPin. Hai truong cuoi la tinh trang, khong

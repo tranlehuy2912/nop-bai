@@ -1,5 +1,6 @@
 package vn.huytl.homeworkgate.data
 
+import vn.huytl.homeworkgate.dongbo.Duong
 import java.util.Calendar
 
 enum class LoaiNhac {
@@ -42,10 +43,10 @@ data class KhoangHoc(val thu: Int, val tu: Int, val toi: Int, val buoi: BuoiHoc?
  */
 object TinhLoiNhac {
 
-    /** Bao truoc bao lau so voi moc buong may. */
-    private const val BAO_TRUOC_PHUT = 60
-
-    /** Duoi nguong nay thi coi la gap. */
+    /**
+     * Duoi nguong nay thi coi la gap: the doi mau, dem tung giay, khong tu rut. Khong chinh duoc tren
+     * dien thoai; Ba Huy dat nhac truoc 15 phut thi the vua hien la gap luon.
+     */
     private const val GAP_KHI_CON_PHUT = 15
 
     /** Tim toi da bao nhieu ngay toi de ra buoi hoc ke tiep. */
@@ -54,12 +55,15 @@ object TinhLoiNhac {
     /**
      * @param soBaiCho so bai trong vo dan do han dung mot buoi, xem [NhacBai]. Loi nhac soan
      *   tap ke kem so bai, de soan tap thi nho ca bai phai nop (Ba Huy chon 30/9/2026).
+     * @param nhacDiHocPhut the nhac sap di hoc hien truoc gio khoa bao nhieu phut, 0 la khong nhac
+     *   (ca doan dem tung giay cuoi cung), xem [Prefs.nhacDiHoc]. Truoc 29/12/2026 la 60 viet cung.
      */
     fun tinh(
         now: Calendar,
         maBuoiDaSoan: Set<String>,
         batManChan: Boolean = false,
         buoiDuocMoSom: String = "",
+        nhacDiHocPhut: Int = Duong.NHAC_DI_HOC_MAC_DINH,
         soBaiCho: (Calendar, BuoiHoc) -> Int = { _, _ -> 0 }
     ): LoiNhac? {
         val phutHienTai = now.get(Calendar.HOUR_OF_DAY) * 60 + now.get(Calendar.MINUTE)
@@ -101,9 +105,10 @@ object TinhLoiNhac {
         // Sap toi gio khoa di hoc. Tu 14/11/2026 dem toi gio khoa Ba Huy dat cho thu do ([KhoaHoc]),
         // khong dem toi moc buong may trong ban lich nua: bao "con 10 phut" ma 10 phut sau may
         // khong khoa thi Le Hoa thoi tin loi nhac. Thu Ba Huy tat khoa thi khong bao.
-        khoaKeTiep(now)?.let { (calKhoa, k) ->
+        // Chua toi moc nhac, hay Ba Huy chon khong nhac, thi xet tiep loi nhac soan tap ben duoi.
+        if (nhacDiHocPhut > 0) khoaKeTiep(now)?.let { (calKhoa, k) ->
             val phutToiKhoa = phutConLai(now, calKhoa, k.tu)
-            if (phutToiKhoa > BAO_TRUOC_PHUT) return@let
+            if (phutToiKhoa > nhacDiHocPhut) return@let
             val gap = phutToiKhoa <= GAP_KHI_CON_PHUT
             // Vao nguong gap thi dem tung giay, cho Le Hoa thay thoi gian dang chay
             // chu khong phai mot con so dung yen.

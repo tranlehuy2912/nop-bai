@@ -5,6 +5,7 @@ import android.content.SharedPreferences
 import androidx.security.crypto.EncryptedSharedPreferences
 import androidx.security.crypto.MasterKey
 import vn.huytl.homeworkgate.dongbo.CaiDatPin
+import vn.huytl.homeworkgate.dongbo.Duong
 import java.security.MessageDigest
 import java.security.SecureRandom
 
@@ -359,6 +360,14 @@ class Prefs private constructor(private val sp: SharedPreferences) {
         set(v) = sp.edit().putString(KEY_KHOA_HOC, KhoaHoc.thanhJson(v)).commit().let {}
 
     /**
+     * The nhac chuan bi di hoc hien truoc gio khoa bao nhieu phut (29/12/2026), 0 la khong nhac. Ba
+     * Huy dat tren Bang dieu khien (lenh CAIDAT [Duong.F_NHAC_DI_HOC]), chung cho moi thu.
+     */
+    var nhacDiHoc: Int
+        get() = sp.getInt(KEY_NHAC_DI_HOC, Duong.NHAC_DI_HOC_MAC_DINH)
+        set(v) = sp.edit().putInt(KEY_NHAC_DI_HOC, v).commit().let {}
+
+    /**
      * Ma buoi hoc ma Ba Huy da cho mo som. Man chan bo qua dung buoi nay thoi,
      * sang buoi sau lai chan binh thuong, khoi phai nho bat lai.
      */
@@ -504,6 +513,7 @@ class Prefs private constructor(private val sp: SharedPreferences) {
         private const val KEY_MO_SOM = "buoi_duoc_mo_som"
         private const val KEY_NGHI_THEM = "ngay_nghi_them"
         private const val KEY_KHOA_HOC = "khoa_hoc"
+        private const val KEY_NHAC_DI_HOC = "nhac_di_hoc_phut"
         private const val KEY_DA_SOAN = "buoi_da_soan"
         private const val KEY_VUA_SOAN = "buoi_vua_soan"
 

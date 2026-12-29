@@ -415,6 +415,7 @@ class ApprovalService : Service() {
             prefs.buoiDaSoan,
             prefs.batManChan,
             prefs.buoiDuocMoSom,
+            nhacDiHocPhut = prefs.nhacDiHoc,
             soBaiCho = { cal, buoi ->
                 runCatching { NhacBai.choBuoi(this, cal, buoi).count { it.laBaiTap } }.getOrDefault(0)
             }

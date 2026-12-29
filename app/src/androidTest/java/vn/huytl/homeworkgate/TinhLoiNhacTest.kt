@@ -335,6 +335,52 @@ class TinhLoiNhacTest {
         assertEquals(-1, TinhLoiNhac.tinh(luc(15, 10, 30), emptySet())!!.giayConLai)
     }
 
+    // ---- nhac truoc gio khoa bao nhieu phut, Ba Huy dat (29/12/2026) ----
+
+    /** Thu ba khoa 11h00. Tap da soan roi, de het the nhac di hoc la im han. */
+    private fun nhacTruoc(phut: Int, gio: Int, ph: Int) = TinhLoiNhac.tinh(
+        luc(15, gio, ph), setOf("20260915-CHIEU"), nhacDiHocPhut = phut
+    )
+
+    @Test
+    fun dat_30_phut_thi_10h29_chua_nhac_10h30_moi_nhac() {
+        assertNull(nhacTruoc(30, 10, 29))
+        val nhac = nhacTruoc(30, 10, 30)!!
+        assertEquals(LoaiNhac.SAP_DI_HOC, nhac.loai)
+        assertEquals("Còn 30 phút nữa phải chuẩn bị đi học", nhac.tieuDe)
+        assertTrue(!nhac.gap)
+    }
+
+    @Test
+    fun khong_dat_gi_thi_van_nhac_truoc_60_phut() {
+        assertNull(TinhLoiNhac.tinh(luc(15, 9, 59), setOf("20260915-CHIEU")))
+        assertEquals(
+            LoaiNhac.SAP_DI_HOC, TinhLoiNhac.tinh(luc(15, 10, 0), setOf("20260915-CHIEU"))!!.loai
+        )
+    }
+
+    @Test
+    fun dat_15_phut_thi_vua_hien_la_dem_tung_giay() {
+        assertNull(nhacTruoc(15, 10, 44))
+        val nhac = nhacTruoc(15, 10, 45)!!
+        assertTrue(nhac.gap)
+        assertEquals(15 * 60, nhac.giayConLai)
+    }
+
+    @Test
+    fun khong_nhac_thi_im_ca_doan_dem_giay_nhung_toi_gio_van_chan() {
+        assertNull(nhacTruoc(0, 10, 30))
+        assertNull(nhacTruoc(0, 10, 55))
+        val chan = TinhLoiNhac.tinh(luc(15, 11, 0), emptySet(), batManChan = true, nhacDiHocPhut = 0)!!
+        assertEquals(LoaiNhac.CHAN, chan.loai)
+    }
+
+    @Test
+    fun chua_toi_moc_nhac_ma_chua_soan_tap_thi_nhac_soan_tap() {
+        val nhac = TinhLoiNhac.tinh(luc(15, 10, 20), emptySet(), nhacDiHocPhut = 30)!!
+        assertEquals(LoaiNhac.SOAN_VO, nhac.loai)
+    }
+
     // ---- gio di hoc Ba Huy dat (14/11/2026) ----
 
     private fun voiKhoa(thu: Int, k: NgayKhoa, viec: () -> Unit) {

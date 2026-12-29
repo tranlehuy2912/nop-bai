@@ -8,6 +8,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import vn.huytl.homeworkgate.data.BuoiHoc
 import vn.huytl.homeworkgate.data.NgayNghi
+import vn.huytl.homeworkgate.data.Prefs
 import vn.huytl.homeworkgate.data.ThoiKhoaBieu
 import vn.huytl.homeworkgate.data.TinhLoiNhac
 import java.util.Calendar
@@ -35,6 +36,10 @@ import java.util.Calendar
  */
 @RunWith(AndroidJUnit4::class)
 class ManualLich {
+
+    /** The nhac di hoc hien truoc gio khoa bao nhieu phut, dung so may ao dang dat (29/12/2026). */
+    private val nhacDiHoc: Int
+        get() = Prefs.get(InstrumentationRegistry.getInstrumentation().targetContext).nhacDiHoc
 
     private val args by lazy { InstrumentationRegistry.getArguments() }
 
@@ -102,7 +107,7 @@ class ManualLich {
                     set(Calendar.SECOND, 0)
                     set(Calendar.MILLISECOND, 0)
                 }
-                val nhac = TinhLoiNhac.tinh(luc, daSoan, batManChan)
+                val nhac = TinhLoiNhac.tinh(luc, daSoan, batManChan, nhacDiHocPhut = nhacDiHoc)
                 val dau = if (nhac == null) "-" else "${nhac.loai}|${nhac.maBuoi}|${nhac.gap}"
                 if (dau == truoc) continue
                 truoc = dau
@@ -129,7 +134,8 @@ class ManualLich {
             now,
             if (args.getString("dasoan") == "tatca") moiMaBuoiTrong(now, 1) else emptySet(),
             args.getString("chan") != "0",
-            args.getString("mosom") ?: ""
+            args.getString("mosom") ?: "",
+            nhacDiHocPhut = nhacDiHoc
         )
         val ke = TinhLoiNhac.buoiKeTiep(now)
         ra(JSONObject().apply {
@@ -200,7 +206,8 @@ class ManualLich {
             now,
             if (args.getString("dasoan") == "tatca") moiMaBuoiTrong(now, 1) else emptySet(),
             args.getString("chan") != "0",
-            args.getString("mosom") ?: ""
+            args.getString("mosom") ?: "",
+            nhacDiHocPhut = nhacDiHoc
         )
         ke("LUC ${ngayGon(now)} ${gio(now)} (${ThoiKhoaBieu.tenThu(now.get(Calendar.DAY_OF_WEEK))})")
         if (nhac == null) {
@@ -253,7 +260,7 @@ class ManualLich {
                 set(Calendar.SECOND, 0)
                 set(Calendar.MILLISECOND, 0)
             }
-            val nhac = TinhLoiNhac.tinh(luc, daSoan, batManChan)
+            val nhac = TinhLoiNhac.tinh(luc, daSoan, batManChan, nhacDiHocPhut = nhacDiHoc)
             // Tieu de cua the "sap di hoc" dem nguoc tung phut, lay no lam moc doi
             // thi in ra sau muoi dong dem nguoc. Chi coi la doi khi doi LOAI hay
             // doi BUOI hay bat dau gap.

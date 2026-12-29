@@ -11,6 +11,7 @@ import org.junit.runner.RunWith
 import vn.huytl.homeworkgate.data.GioiHanApp
 import vn.huytl.homeworkgate.data.Prefs
 import vn.huytl.homeworkgate.dongbo.DongBo
+import vn.huytl.homeworkgate.dongbo.Duong
 import vn.huytl.homeworkgate.dongbo.ThiHanhLenh
 
 /**
@@ -26,17 +27,20 @@ class CaiDatLenhTest {
     private lateinit var context: Context
     private var nhacCu: Set<String> = emptySet()
     private var hanCu: Map<String, Int> = emptyMap()
+    private var nhacDiHocCu = 0
 
     @Before
     fun setUp() {
         context = InstrumentationRegistry.getInstrumentation().targetContext
         nhacCu = Prefs.get(context).nhacPackages
         hanCu = GioiHanApp.tatCa(context)
+        nhacDiHocCu = Prefs.get(context).nhacDiHoc
     }
 
     @After
     fun tearDown() {
         Prefs.get(context).nhacPackages = nhacCu
+        Prefs.get(context).nhacDiHoc = nhacDiHocCu
         GioiHanApp.tatCa(context).keys.forEach { GioiHanApp.datHan(context, it, 0) }
         hanCu.forEach { (goi, phut) -> GioiHanApp.datHan(context, goi, phut) }
     }
@@ -84,6 +88,21 @@ class CaiDatLenhTest {
 
         assertEquals(listOf(SPOTIFY, ZING), ban["appNhac"])
         assertEquals(mapOf(NETFLIX to 60), ban["gioiHanApp"])
+    }
+
+    /** Nhac truoc gio di hoc (29/12/2026): chi nhan cac muc trong Duong, ban sao co truong nay. */
+    @Test
+    fun lenh_nhac_truoc_gio_di_hoc() {
+        val ten = Duong.F_NHAC_DI_HOC
+        assertEquals("Nhắc trước giờ đi học 30 phút.", ThiHanhLenh.doiCaiDat(context, ten, 30L))
+        assertEquals(30, Prefs.get(context).nhacDiHoc)
+        assertEquals(30, DongBo.banCaiDat(context)[ten])
+
+        assertEquals("Số phút không có trong danh sách.", ThiHanhLenh.doiCaiDat(context, ten, 20L))
+        assertEquals(30, Prefs.get(context).nhacDiHoc)
+
+        assertEquals("Không nhắc trước giờ đi học.", ThiHanhLenh.doiCaiDat(context, ten, 0L))
+        assertEquals(0, Prefs.get(context).nhacDiHoc)
     }
 
     private companion object {
